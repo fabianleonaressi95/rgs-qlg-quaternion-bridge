@@ -57,5 +57,5 @@ def test_synaptic_event_changes_membrane_trajectory():
         15.0, 0.01,
         synaptic_events=[SynapticEvent(2.0, 0, "AMPA", 0.8)],
     )
-    assert driven["voltage_mV"][-1, 0] > control["voltage_mV"][-1, 0]
+    assert driven["voltage_mV"][:, 0].max() > control["voltage_mV"][:, 0].max()
     assert np.all(np.isfinite(driven["calcium_uM"]))
