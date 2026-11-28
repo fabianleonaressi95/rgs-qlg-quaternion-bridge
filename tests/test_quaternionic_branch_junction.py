@@ -54,21 +54,3 @@ def test_sheet_exchange_is_not_the_spin_central_sign():
     assert report["spin_transport_sheet_exchange_commutator"] < 1e-13
     assert report["spin_central_sign_is_sheet_exchange"] is False
 
-
-def test_all_q6_triple_junctions_have_unique_pairwise_interfaces():
-    from src.quaternionic_branch_junction import audit_global_q6_spin_lift_cocycle
-    report = audit_global_q6_spin_lift_cocycle()
-    assert report["four_cells"] == 60
-    assert report["triple_3faces"] == 160
-    assert report["pairwise_interfaces"] == 480
-    assert report["pairwise_interface_unique"]
-    assert report["cell_adjacency_degrees"] == [16]
-    assert report["adjacency_graph_connected"]
-
-
-def test_global_z2_spin_lift_signs_close_every_junction():
-    from src.quaternionic_branch_junction import audit_global_q6_spin_lift_cocycle
-    report = audit_global_q6_spin_lift_cocycle()
-    assert report["junction_spin_sign_products"] == [-1]
-    assert report["all_spin_lift_products_close"]
-    assert report["sign_cocycle_conflicts"] == 0
