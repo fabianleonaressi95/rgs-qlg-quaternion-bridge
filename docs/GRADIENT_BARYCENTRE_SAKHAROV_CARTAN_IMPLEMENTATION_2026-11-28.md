@@ -78,3 +78,10 @@ The primary theorem repository now contains T162 and its executable audit:
 The audit deterministically splits the 240 combinatorial Q6 squares into 480 triangles, compares the T130 six-neighbour weighted least-squares gradient against the area-weighted vertex projection of triangle P1 gradients, and reports the arbitrary-field operator residual. The affine patch identity is exact under the stated rank/nondegeneracy assumptions.
 
 It also implements the conditional Minkowski tangent lift (g_4=B(B^T\eta B)^{-1}g_2), rejecting a degenerate induced 2-plane. This only lifts into a selected two-plane; it does not manufacture the missing two spacetime directions or solve the Q6 4D cell-resolution problem. No 4D Lorentzian Sakharov coefficient is claimed from this audit.
+
+
+## T163: extension of the gradient/barycentre bridge to the projected 4D carrier
+
+The primary repository now has T163 and `audits/q6_lorentzian_4d_cut_project.py`. The golden 6D frame is augmented by a reproducible internal time row, producing a rank-four 4x6 cut-project frame. The 60 coordinate 4-faces are split into 1440 4-simplices; each 4D simplex carries its own exact barycentre and normalized covariance (Sigma_sigma=\frac1{30}\sum_{i=0}^4(X_i-c)(X_i-c)^T). The six-neighbour Q6 gradient in the projected 4D chart and the 4-volume-weighted P1 gradient agree on affine fields to about (1.1\times10^{-14}) in an independent numerical reconstruction.
+
+The complex is branched: each of its 160 3-faces has incidence three. Thus the 4D affine carrier is constructed, but a 4-manifold resolution, PSU–Anti-Twin throat gluing, discrete Cartan field equations and spinorial operator remain open. No (G_{\rm ind}) update is claimed.
