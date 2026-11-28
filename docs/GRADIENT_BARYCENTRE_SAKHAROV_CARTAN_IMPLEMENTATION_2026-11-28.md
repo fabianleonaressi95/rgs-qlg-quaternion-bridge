@@ -65,3 +65,16 @@ where `f` is affine P1 on the triangle and `grad_F f` is reconstructed exactly f
 
 
 **Relation to T130:** `triangle_p1_gradient` is the exact affine P1 gradient on one triangle. It is not the six-neighbour weighted least-squares Q6 gradient in T130. The two are separate local operators; their compatibility/commuting projection on a chosen Q6 cell complex remains an explicit test obligation. The scalar-gradient term here is therefore a cell-action prototype, not a claim that the full T130-to-4D derivative bridge is complete.
+
+
+## Q6-to-barycentric operator bridge and Lorentzian tangent lift
+
+The primary theorem repository now contains T162 and its executable audit:
+
+- `fabianleonaressi95/theorem/theorems/T162-q6-barycentric-gradient-lorentzian-lift.md`
+- `audits/q6_barycentric_gradient_bridge.py`
+- `tests/test_q6_barycentric_gradient_bridge.py`
+
+The audit deterministically splits the 240 combinatorial Q6 squares into 480 triangles, compares the T130 six-neighbour weighted least-squares gradient against the area-weighted vertex projection of triangle P1 gradients, and reports the arbitrary-field operator residual. The affine patch identity is exact under the stated rank/nondegeneracy assumptions.
+
+It also implements the conditional Minkowski tangent lift (g_4=B(B^T\eta B)^{-1}g_2), rejecting a degenerate induced 2-plane. This only lifts into a selected two-plane; it does not manufacture the missing two spacetime directions or solve the Q6 4D cell-resolution problem. No 4D Lorentzian Sakharov coefficient is claimed from this audit.
