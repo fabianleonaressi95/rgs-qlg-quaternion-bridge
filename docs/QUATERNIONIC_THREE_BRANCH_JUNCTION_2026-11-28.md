@@ -64,3 +64,6 @@ gives boosts. The combined (A_B U(q_*)) is the explicit Lorentzian spin lift.
 The implementation and tests are `src/lorentzian_biquaternion_lift.py` and `tests/test_lorentzian_biquaternion_lift.py`. Independent manufactured checks give Lorentz metric residual below (9\times10^{-16}), Minkowski norm residual below (3\times10^{-15}), and identical vector Lorentz maps for (A) and (-A).
 
 This is the exact group representation, not yet a globally assigned SL(2,C) connection on the resolved Q6 cells. The independent Cartan coframe and torsion/curvature equations remain to be assembled.
+
+
+For the Lorentzian local model, the common 2D core is timelike with signature ((+,-)), spanned by time and the spatial axis (n=(1,1,1)/\sqrt3). The normal 2-plane is spacelike; (q_*) rotates this plane by (120^\circ). Thus the local product is (\mathbb R^{1,1}\times D^2_{\rm spacelike}), rather than a rotation in a timelike plane.
