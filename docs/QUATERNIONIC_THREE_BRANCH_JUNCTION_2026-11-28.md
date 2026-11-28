@@ -51,3 +51,16 @@ Status: exact local quaternion algebra and global incidence-level sign solution;
 The deterministic Q6 enumeration now verifies that the 60 four-cells form a connected 16-regular adjacency graph. The 160 triple 3-faces produce 480 pairwise interfaces; no pair of four-cells is repeated across junctions. Assigning one negative spin-lift sign to the first edge of each cyclic triple cancels (q_*^3=-1) at all 160 junctions. There are zero incidence-level sign conflicts.
 
 This is a global solution of the Z2 lift-sign constraints on the adjacency graph, not yet a proof of globally compatible geometric interface subdivisions or (S^3) vertex links.
+
+
+## Lorentzian completion (T165)
+
+Minkowski vectors are Hermitian matrices (X=x^0I+x^i\sigma_i), with (det X=x^T\eta x). The action (X\mapsto AXA^\dagger) for (A\in SL(2,\mathbb C)) preserves the Lorentz norm. Unit quaternions (U(q)\in SU(2)) give the spatial rotations, and
+[
+A_B(n,\chi)=\cosh(\chi/2)I+\sinh(\chi/2)n\cdot\sigma
+]
+gives boosts. The combined (A_B U(q_*)) is the explicit Lorentzian spin lift.
+
+The implementation and tests are `src/lorentzian_biquaternion_lift.py` and `tests/test_lorentzian_biquaternion_lift.py`. Independent manufactured checks give Lorentz metric residual below (9\times10^{-16}), Minkowski norm residual below (3\times10^{-15}), and identical vector Lorentz maps for (A) and (-A).
+
+This is the exact group representation, not yet a globally assigned SL(2,C) connection on the resolved Q6 cells. The independent Cartan coframe and torsion/curvature equations remain to be assembled.
