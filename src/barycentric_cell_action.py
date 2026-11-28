@@ -61,7 +61,7 @@ def _coframe_affine_data(vertices, coframes):
     return area, centre, sigma, e_centre, derivatives
 
 
-def _scalar_gradient(vertices, scalar_values):
+def triangle_p1_gradient(vertices, scalar_values):
     v = np.asarray(vertices, dtype=float)
     f = np.asarray(scalar_values)
     if f.shape != (3,) or not np.isfinite(f).all():
@@ -75,7 +75,7 @@ def _effective_potential(vertices, scalar_values, potential, gradient_coupling):
         raise ValueError("potential and gradient coupling must be finite")
     if scalar_values is None:
         return potential
-    grad = _scalar_gradient(vertices, scalar_values)
+    grad = triangle_p1_gradient(vertices, scalar_values)
     # Bilinear contraction (not Hermitian) preserves holomorphic complex-step
     # differentiation for the real scalar field's analytic extension.
     return potential + 0.5 * gradient_coupling * (grad @ grad)
@@ -167,7 +167,7 @@ def central_difference_coframe_gradient(vertices, coframes, lapse, potential,
     return grad
 
 
-def complex_step_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
+def complex_steptriangle_p1_gradient(vertices, coframes, scalar_values, lapse, potential,
                                  gradient_coupling=1.0, step=1e-30):
     """Complex-step derivative with respect to the three P1 scalar nodal values."""
     f = np.asarray(scalar_values, dtype=float)
@@ -181,7 +181,7 @@ def complex_step_scalar_gradient(vertices, coframes, scalar_values, lapse, poten
     return grad
 
 
-def central_difference_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
+def central_differencetriangle_p1_gradient(vertices, coframes, scalar_values, lapse, potential,
                                         gradient_coupling=1.0, step=1e-6):
     """Independent centred finite-difference derivative in the scalar nodal values."""
     f = np.asarray(scalar_values, dtype=float)
@@ -210,9 +210,9 @@ def audit_barycentric_coframe_variation(vertices, coframes, lapse=1.2, potential
                                                    scalar_values, gradient_coupling)
     scalar_error = None
     if scalar_values is not None:
-        scalar_cs = complex_step_scalar_gradient(vertices, coframes, scalar_values,
+        scalar_cs = complex_steptriangle_p1_gradient(vertices, coframes, scalar_values,
                                                   lapse, potential, gradient_coupling)
-        scalar_fd = central_difference_scalar_gradient(vertices, coframes, scalar_values,
+        scalar_fd = central_differencetriangle_p1_gradient(vertices, coframes, scalar_values,
                                                         lapse, potential, gradient_coupling)
         scalar_error = float(np.max(np.abs(scalar_cs - scalar_fd)))
     return {
