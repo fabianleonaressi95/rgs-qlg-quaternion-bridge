@@ -8,16 +8,13 @@ between all Q6 faces is a separate theorem obligation.
 """
 from __future__ import annotations
 
-from itertools import product
 import math
 import numpy as np
 
 from src.binary_icosahedral import binary_icosahedral_elements
-from src.su2_lifts import quaternion_to_su2
 
 
 Q_STAR = np.array([0.5, 0.5, 0.5, 0.5], dtype=float)
-PURE_AXES = np.eye(4, dtype=float)[1:]
 SECTORS = (0, 1, 2)
 INTERFACES = ((0, 1), (1, 2), (2, 0))
 
@@ -194,18 +191,16 @@ def audit_global_q6_spin_lift_cocycle():
     edge_owner = {}
     degree = [0] * len(cells)
     all_junction_products = []
-    signed_edges = {}
     for j_index, junction in enumerate(junctions):
         a, b, c = junction["incident_cells"]
         cycle = ((a, b), (b, c), (c, a))
         signs = (-1, 1, 1)
         product_sign = 1
-        for edge_index, ((u, v), sign) in enumerate(zip(cycle, signs)):
+        for (u, v), sign in zip(cycle, signs):
             key = tuple(sorted((u, v)))
             if key in edge_owner:
                 raise ArithmeticError("a pairwise interface belongs to multiple junctions")
             edge_owner[key] = j_index
-            signed_edges[(u, v)] = sign
             degree[u] += 1
             degree[v] += 1
             product_sign *= sign
