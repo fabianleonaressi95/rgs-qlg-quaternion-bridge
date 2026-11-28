@@ -61,12 +61,34 @@ def _coframe_affine_data(vertices, coframes):
     return area, centre, sigma, e_centre, derivatives
 
 
-def barycentric_coframe_action(vertices, coframes, lapse, potential):
-    """Second-order barycentre/Hessian approximation to integral N*V*det(E(x))."""
-    if not np.isfinite(lapse) or lapse <= 0 or not np.isfinite(potential):
-        raise ValueError("lapse must be positive and potential finite")
+def _scalar_gradient(vertices, scalar_values):
+    v = np.asarray(vertices, dtype=float)
+    f = np.asarray(scalar_values)
+    if f.shape != (3,) or not np.isfinite(f).all():
+        raise ValueError("scalar_values must be a finite vector of length 3")
+    jac = np.column_stack((v[1] - v[0], v[2] - v[0]))
+    return np.linalg.solve(jac.T, np.array([f[1] - f[0], f[2] - f[0]]))
+
+
+def _effective_potential(vertices, scalar_values, potential, gradient_coupling):
+    if not np.isfinite(potential) or not np.isfinite(gradient_coupling):
+        raise ValueError("potential and gradient coupling must be finite")
+    if scalar_values is None:
+        return potential
+    grad = _scalar_gradient(vertices, scalar_values)
+    # Bilinear contraction (not Hermitian) preserves holomorphic complex-step
+    # differentiation for the real scalar field's analytic extension.
+    return potential + 0.5 * gradient_coupling * (grad @ grad)
+
+
+def barycentric_coframe_action(vertices, coframes, lapse, potential,
+                               scalar_values=None, gradient_coupling=1.0):
+    """Assemble N det(E) [V + lambda_g |grad f|^2/2] with Hessian correction."""
+    if not np.isfinite(lapse) or lapse <= 0:
+        raise ValueError("lapse must be positive")
     area, _, sigma, e_centre, derivatives = _coframe_affine_data(vertices, coframes)
-    scale = lapse * potential
+    effective = _effective_potential(vertices, scalar_values, potential, gradient_coupling)
+    scale = lapse * effective
     value = scale * np.linalg.det(e_centre)
     hessian = np.empty((2, 2), dtype=np.result_type(e_centre, derivatives))
     for a in range(2):
@@ -77,10 +99,11 @@ def barycentric_coframe_action(vertices, coframes, lapse, potential):
     return area * (value + 0.5 * np.sum(hessian * sigma))
 
 
-def exact_cubic_coframe_action(vertices, coframes, lapse, potential):
-    """Exact integral of N*V*det(E(x)); det of affine 3x3 E is cubic."""
-    if not np.isfinite(lapse) or lapse <= 0 or not np.isfinite(potential):
-        raise ValueError("lapse must be positive and potential finite")
+def exact_cubic_coframe_action(vertices, coframes, lapse, potential,
+                               scalar_values=None, gradient_coupling=1.0):
+    """Exact cubic integral of the affine-coframe determinant times P1 gradient energy."""
+    if not np.isfinite(lapse) or lapse <= 0:
+        raise ValueError("lapse must be positive")
     v = np.asarray(vertices, dtype=float)
     e = np.asarray(coframes)
     if e.shape != (3, 3, 3) or not np.isfinite(e).all():
@@ -93,14 +116,16 @@ def exact_cubic_coframe_action(vertices, coframes, lapse, potential):
         (0.2, 0.2, 0.6),
     )
     weights = (-27.0 / 48.0, 25.0 / 48.0, 25.0 / 48.0, 25.0 / 48.0)
-    integral = 0.0 + 0.0j if np.iscomplexobj(e) else 0.0
+    effective = _effective_potential(v, scalar_values, potential, gradient_coupling)
+    integral = 0.0 + 0.0j if (np.iscomplexobj(e) or np.iscomplexobj(effective)) else 0.0
     for lam, weight in zip(bary, weights):
         local_e = np.einsum("i,ijk->jk", np.asarray(lam), e)
         integral += weight * np.linalg.det(local_e)
-    return area * lapse * potential * integral
+    return area * lapse * effective * integral
 
 
-def complex_step_coframe_gradient(vertices, coframes, lapse, potential, step=1e-30):
+def complex_step_coframe_gradient(vertices, coframes, lapse, potential,
+                                  scalar_values=None, gradient_coupling=1.0, step=1e-30):
     """Numerically evaluate the analytic derivative using complex-step differentiation."""
     e = np.asarray(coframes, dtype=float)
     if e.shape != (3, 3, 3) or not np.isfinite(e).all():
@@ -114,12 +139,14 @@ def complex_step_coframe_gradient(vertices, coframes, lapse, potential, step=1e-
                 ec = e.astype(complex)
                 ec[i, a, b] += 1j * step
                 grad[i, a, b] = np.imag(
-                    barycentric_coframe_action(vertices, ec, lapse, potential)
+                    barycentric_coframe_action(vertices, ec, lapse, potential,
+                                               scalar_values, gradient_coupling)
                 ) / step
     return grad
 
 
-def central_difference_coframe_gradient(vertices, coframes, lapse, potential, step=1e-6):
+def central_difference_coframe_gradient(vertices, coframes, lapse, potential,
+                                        scalar_values=None, gradient_coupling=1.0, step=1e-6):
     """Independent centred finite-difference derivative for audit/testing."""
     e = np.asarray(coframes, dtype=float)
     if e.shape != (3, 3, 3) or not np.isfinite(e).all():
@@ -132,18 +159,62 @@ def central_difference_coframe_gradient(vertices, coframes, lapse, potential, st
             for b in range(3):
                 d = np.zeros_like(e)
                 d[i, a, b] = step
-                plus = barycentric_coframe_action(vertices, e + d, lapse, potential)
-                minus = barycentric_coframe_action(vertices, e - d, lapse, potential)
+                plus = barycentric_coframe_action(vertices, e + d, lapse, potential,
+                                                  scalar_values, gradient_coupling)
+                minus = barycentric_coframe_action(vertices, e - d, lapse, potential,
+                                                   scalar_values, gradient_coupling)
                 grad[i, a, b] = (plus - minus) / (2.0 * step)
     return grad
 
 
-def audit_barycentric_coframe_variation(vertices, coframes, lapse=1.2, potential=0.37):
-    """Compare corrected action, exact cubic integral and two independent gradients."""
-    approx = barycentric_coframe_action(vertices, coframes, lapse, potential)
-    exact = exact_cubic_coframe_action(vertices, coframes, lapse, potential)
-    grad_cs = complex_step_coframe_gradient(vertices, coframes, lapse, potential)
-    grad_fd = central_difference_coframe_gradient(vertices, coframes, lapse, potential)
+def complex_step_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
+                                 gradient_coupling=1.0, step=1e-30):
+    """Complex-step derivative with respect to the three P1 scalar nodal values."""
+    f = np.asarray(scalar_values, dtype=float)
+    grad = np.zeros(3)
+    for i in range(3):
+        fc = f.astype(complex)
+        fc[i] += 1j * step
+        grad[i] = np.imag(barycentric_coframe_action(
+            vertices, coframes, lapse, potential, fc, gradient_coupling
+        )) / step
+    return grad
+
+
+def central_difference_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
+                                        gradient_coupling=1.0, step=1e-6):
+    """Independent centred finite-difference derivative in the scalar nodal values."""
+    f = np.asarray(scalar_values, dtype=float)
+    grad = np.zeros(3)
+    for i in range(3):
+        d = np.zeros(3)
+        d[i] = step
+        plus = barycentric_coframe_action(vertices, coframes, lapse, potential,
+                                          f + d, gradient_coupling)
+        minus = barycentric_coframe_action(vertices, coframes, lapse, potential,
+                                           f - d, gradient_coupling)
+        grad[i] = (plus - minus) / (2.0 * step)
+    return grad
+
+
+def audit_barycentric_coframe_variation(vertices, coframes, lapse=1.2, potential=0.37,
+                                        scalar_values=None, gradient_coupling=1.0):
+    """Compare corrected action, exact cubic integral and independent field variations."""
+    approx = barycentric_coframe_action(vertices, coframes, lapse, potential,
+                                         scalar_values, gradient_coupling)
+    exact = exact_cubic_coframe_action(vertices, coframes, lapse, potential,
+                                       scalar_values, gradient_coupling)
+    grad_cs = complex_step_coframe_gradient(vertices, coframes, lapse, potential,
+                                             scalar_values, gradient_coupling)
+    grad_fd = central_difference_coframe_gradient(vertices, coframes, lapse, potential,
+                                                   scalar_values, gradient_coupling)
+    scalar_error = None
+    if scalar_values is not None:
+        scalar_cs = complex_step_scalar_gradient(vertices, coframes, scalar_values,
+                                                  lapse, potential, gradient_coupling)
+        scalar_fd = central_difference_scalar_gradient(vertices, coframes, scalar_values,
+                                                        lapse, potential, gradient_coupling)
+        scalar_error = float(np.max(np.abs(scalar_cs - scalar_fd)))
     return {
         "barycentric_corrected_action": float(np.real(approx)),
         "exact_cubic_cell_action": float(np.real(exact)),
@@ -151,5 +222,6 @@ def audit_barycentric_coframe_variation(vertices, coframes, lapse=1.2, potential
         "gradient_complex_step_fd_max_abs": float(np.max(np.abs(grad_cs - grad_fd))),
         "gradient_complex_step": grad_cs.tolist(),
         "gradient_central_difference": grad_fd.tolist(),
+        "scalar_gradient_fd_max_abs": scalar_error,
         "scope": "2D triangle with affine 3x3 spatial coframe; not 4D Lorentzian Cartan gravity",
     }
