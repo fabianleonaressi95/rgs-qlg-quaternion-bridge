@@ -45,7 +45,7 @@ def test_quadratic_correction_and_cubic_remainder_are_explicit():
     assert np.isfinite(exact)
     # The determinant of an affine 3x3 coframe is cubic: the Hessian rule
     # captures its terms through degree two, while the cubic moment remains.
-    assert abs(exact - approximate) < 1e-2
+    assert 1e-12 < abs(exact - approximate) < 1e-6
 
 
 def test_complex_step_variation_matches_independent_central_difference():
