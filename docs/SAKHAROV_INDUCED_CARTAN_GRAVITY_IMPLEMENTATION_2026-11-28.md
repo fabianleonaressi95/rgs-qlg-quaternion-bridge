@@ -41,3 +41,8 @@ Every coefficient must include its regulator, field-content and renormalization-
 - WQ6-14: semiclassical wormhole backreaction from \(S_{\mathrm{PC}}+\Gamma_1+S_\Sigma\).
 
 All six are open workstreams. Existing finite-dimensional audits are inputs for reproducibility, not completed continuum calculations. The companion research specification gives the numerical historical values and evidence classifications.
+
+
+## Q6 4D carrier update (T163)
+
+A concrete affine Lorentzian 4-complex carrier is now available in the primary theorem repository: 60 projected Q6 4-cells, 1440 Freudenthal 4-simplices, with nondegenerate Lorentzian simplex Gram matrices. It is branched because each 3-face has three incident 4-cells. This is sufficient to define a next-stage discrete operator prototype only after branch matching and spin/connection data are specified. It is **not** yet a smooth 4D manifold, Dirac operator, heat-kernel problem or Sakharov coefficient calculation. The (a_0,a_2,a_4) continuum baseline remains conditional on those missing constructions.
