@@ -90,7 +90,7 @@ def barycentric_coframe_action(vertices, coframes, lapse, potential,
     effective = _effective_potential(vertices, scalar_values, potential, gradient_coupling)
     scale = lapse * effective
     value = scale * np.linalg.det(e_centre)
-    hessian = np.empty((2, 2), dtype=np.result_type(e_centre, derivatives))
+    hessian = np.empty((2, 2), dtype=np.result_type(e_centre, derivatives, scale))
     for a in range(2):
         for b in range(2):
             hessian[a, b] = scale * _mixed_det_derivative(
