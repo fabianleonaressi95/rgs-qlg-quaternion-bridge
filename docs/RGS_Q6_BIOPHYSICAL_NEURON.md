@@ -45,23 +45,27 @@ The cable graph is an explicit connected tree, appropriate for the first anatomi
 
 **No bijection or weighting between the 13 anatomical compartments and the 64 Q6 vertices is imposed.** The Q6 complex is a candidate structural substrate for a later field/cochain discretization, not a substitute for neuronal anatomy. Its coupling to membrane variables requires a derived map and calibration.
 
-## 4. RGS / two-sector extension: deliberately open
+## 4. Bidomain two-potential layer and RGS extension
 
-The next stage is a bidomain formulation with intracellular and extracellular potentials (phi_i, phi_e), transmembrane voltage V_m = phi_i - phi_e, and independently specified intracellular/extracellular conductance operators. The discrete system must preserve charge balance and fix the extracellular gauge. Only after this is derived should an Anti-Twin/Möbius involution be tested as a structural symmetry.
+A first standalone finite-graph bidomain solver is included in src/bidomain_neuron.py. It evolves the transmembrane voltage through separate intracellular and extracellular conductance Laplacians, uses backward Euler for the membrane step, fixes the extracellular gauge, and reports the linear-system residual. The equations are a discrete bidomain benchmark; they are not yet coupled to the Hodgkin–Huxley gate update in the multicompartment simulator.
+
+The RGS/Anti-Twin question remains open: only after a biologically and geometrically justified map is specified should an Anti-Twin/Möbius involution be tested as a structural symmetry. The intracellular/extracellular pair is not asserted to be the two Möbius sheets.
 
 The following are **not** claimed by this first implementation:
 - a physical identification of the Möbius sheets with intracellular/extracellular spaces;
 - a neuron-specific torsion or PSU-scale effect;
 - a rotating magnetic-field mechanism;
 - a Q6-derived ion-channel law;
+- a direct Anti-Twin/Möbius identification;
+- a fully coupled HH–bidomain solver;
 - experimental validation.
 
 ## 5. Numerical limitations and reproduction
 
-The current solver uses forward Euler with dt <= 0.02 ms. This is a conservative explicit benchmark, not a production solver. Time-step convergence, cable-geometry calibration, temperature dependence, realistic dendritic branching, stochastic channel noise, chloride homeostasis, calcium-buffer kinetics, and a bidomain solver remain open.
+The current solver uses forward Euler with dt <= 0.02 ms. This is a conservative explicit benchmark, not a production solver. Time-step convergence, cable-geometry calibration, temperature dependence, realistic dendritic branching, stochastic channel noise, chloride homeostasis, calcium-buffer kinetics, coupling the bidomain step to HH gates, and deriving a Q6-to-field map remain open.
 
 Run:
 
-    PYTHONPATH=. python -m pytest tests/test_biophysical_neuron.py -q
+    PYTHONPATH=. python -m pytest tests/test_biophysical_neuron.py tests/test_bidomain_neuron.py -q
 
 A passing test establishes only software-level finite checks (including a single-compartment spike and synaptic perturbation), not physiological validity.
