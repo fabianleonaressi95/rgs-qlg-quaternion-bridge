@@ -1,0 +1,45 @@
+# Implementation contract — gradient/barycentre law in the PSU–Cartan–Sakharov programme
+
+**Date:** 2026-11-28  
+**Status:** integration contract only; no new numerical run is claimed.
+
+## Existing sources to reuse
+
+Central repository records:
+- T130: Q6 six-neighbour weighted least-squares gradient and affine recovery.
+- T068/T070: exact uniform and Dirichlet-weighted barycentres, covariance and Taylor remainder.
+- T098: two-circle mean-gradient / opposite-orientation barycentre duality.
+- T077/T079: left-fluid/right-gauge observables and Morandotti structured-gradient mismatch.
+
+The integration record is in research/GRADIENT_BARYCENTRE_SAKHAROV_CARTAN_BRIDGE_2026-11-28.md in fabianleonaressi95/theorem.
+
+## Minimal implementation sequence
+
+1. **Reuse T130 scalar operator.** Inputs are the 64 Q6 labels, calibrated shape coordinates x_v = Phi(v), edge weights and scalar values. For each vertex assemble
+   G_v = sum_w omega_vw dx_vw dx_vw.T,
+   b_v = sum_w omega_vw dx_vw (f_w-f_v),
+   and solve G_v grad_f(v)=b_v only if G_v is positive definite. Record rank, condition number and residual. Do not silently regularize a singular star.
+2. **Reuse T068/T070 cell moments.** Compute c_F and Sigma_F from the exact same geometric/weighted measure used in the cell integral. Keep triangle covariance separate from Q6 vertex and antipodal covariances.
+3. **Assemble cell action.** For a C3 cell density L_F, use
+   S_F = area(F) * (L_F(c_F) + 0.5 * Hessian(L_F)(c_F):Sigma_F) + remainder.
+   For Dirichlet sampling use the exact Z_F(a) normalization. Check quadratic exactness and the T068/T070 cubic remainder.
+4. **Bundle fields.** Before differencing spinors or gauge sections at distinct vertices, parallel-transport them to one fibre. Implement the transported difference U_vw Psi_w - Psi_v only as a separate covariant extension and test local gauge covariance. T130 scalar-gradient tests do not certify this extension.
+5. **Cartan variations.** Differentiate the assembled cell action independently with respect to coframe variables and Lorentz links. Compare analytic derivatives with central finite differences on small test complexes.
+6. **Sakharov operators.** Derive gauge-fixed boson, fermion and ghost operators from the same varied action. Apply Seeley–DeWitt only after the operators are in a specified positive Euclidean Laplace-type form. Do not insert Sigma_F into curvature scalars by hand.
+7. **Continuum gate.** The Q6 2D shape gradient is not a Lorentzian 4D derivative. Its extension requires the actual T162 four-dimensional manifold-like refinement, compatible coframes and refinement estimates.
+
+## Acceptance tests
+
+- affine scalar fields reproduced to floating-point tolerance on every full-rank star;
+- rank-deficient stars rejected and condition numbers exposed;
+- Sigma_F symmetric positive semidefinite and tangent to the cell;
+- reflection test: c_- = R(c_+), Sigma_- = Q Sigma_+ Q.T, gradient push-forward grad_- = Q grad_+;
+- quadratic density integrated exactly by the barycentre-plus-covariance formula;
+- cubic remainder bounded by the stated diameter/third-derivative estimate;
+- transported bundle gradient transforms covariantly under independent vertex gauge transformations;
+- coframe/link action derivatives agree with finite differences;
+- spectral and induced-coupling comparisons deferred until operator and refinement convergence are established.
+
+## Scope guard
+
+This contract does not claim a new physical wormhole solution, a 4D Q6 gradient theorem, a gauge-covariant implementation, or a numerical change in G_ind. It only fixes the exact existing laws and the auditable route by which they enter the common action.
