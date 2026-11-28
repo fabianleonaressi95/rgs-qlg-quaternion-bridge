@@ -44,3 +44,10 @@ They commute, but the central spin sign is not the sheet exchange. The compact S
 - primary theorem: `theorems/T164-quaternionic-three-branch-spin-resolution.md`
 
 Status: exact local quaternion algebra and global incidence-level sign solution; global PL geometry, Lorentzian boost connection, Cartan equations and continuum limit remain open.
+
+
+## Global incidence-level result
+
+The deterministic Q6 enumeration now verifies that the 60 four-cells form a connected 16-regular adjacency graph. The 160 triple 3-faces produce 480 pairwise interfaces; no pair of four-cells is repeated across junctions. Assigning one negative spin-lift sign to the first edge of each cyclic triple cancels (q_*^3=-1) at all 160 junctions. There are zero incidence-level sign conflicts.
+
+This is a global solution of the Z2 lift-sign constraints on the adjacency graph, not yet a proof of globally compatible geometric interface subdivisions or (S^3) vertex links.
