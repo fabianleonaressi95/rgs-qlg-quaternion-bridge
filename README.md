@@ -168,3 +168,6 @@ The Cartan prototype now also implements the exact affine Poincare boundary iden
   PYTHONPATH=. python -m pytest tests/test_cartan_refinement_consistency.py -q
   ```
 - The synthetic noncommuting Lorentz connection has nonzero curvature and torsion. The audit checks face-area scaling and observed convergence orders. The companion note now proves the local face-consistency proposition by a radial-gauge remainder argument under exact smooth sampling; the numerical audit is supporting evidence for one manufactured field. Neither establishes Q6-to-4D Lorentzian reconstruction or convergence of discrete solutions.
+### Icosahedral matching orbits in GEC-6
+
+The six-axis icosahedral action splits the 15 perfect matchings into a distinguished orbit of five and a generic orbit of ten. The diagonal trigram matching is special; the five special matchings have five distinct A4 stabilizers. Each lower/upper 3+3 split has two special cross-matchings, not one. The full signed A5 action does not descend to the GEC-6 contraction quotient; only a six-element subgroup does. [Dossier and reproduction](docs/research/GEC6_ICOSAHEDRAL_MATCHING_ORBITS.md).
