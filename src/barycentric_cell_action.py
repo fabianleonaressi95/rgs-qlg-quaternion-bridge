@@ -167,7 +167,7 @@ def central_difference_coframe_gradient(vertices, coframes, lapse, potential,
     return grad
 
 
-def complex_steptriangle_p1_gradient(vertices, coframes, scalar_values, lapse, potential,
+def complex_step_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
                                  gradient_coupling=1.0, step=1e-30):
     """Complex-step derivative with respect to the three P1 scalar nodal values."""
     f = np.asarray(scalar_values, dtype=float)
@@ -181,7 +181,7 @@ def complex_steptriangle_p1_gradient(vertices, coframes, scalar_values, lapse, p
     return grad
 
 
-def central_differencetriangle_p1_gradient(vertices, coframes, scalar_values, lapse, potential,
+def central_difference_scalar_gradient(vertices, coframes, scalar_values, lapse, potential,
                                         gradient_coupling=1.0, step=1e-6):
     """Independent centred finite-difference derivative in the scalar nodal values."""
     f = np.asarray(scalar_values, dtype=float)
@@ -210,9 +210,9 @@ def audit_barycentric_coframe_variation(vertices, coframes, lapse=1.2, potential
                                                    scalar_values, gradient_coupling)
     scalar_error = None
     if scalar_values is not None:
-        scalar_cs = complex_steptriangle_p1_gradient(vertices, coframes, scalar_values,
+        scalar_cs = complex_step_scalar_gradient(vertices, coframes, scalar_values,
                                                   lapse, potential, gradient_coupling)
-        scalar_fd = central_differencetriangle_p1_gradient(vertices, coframes, scalar_values,
+        scalar_fd = central_difference_scalar_gradient(vertices, coframes, scalar_values,
                                                         lapse, potential, gradient_coupling)
         scalar_error = float(np.max(np.abs(scalar_cs - scalar_fd)))
     return {
