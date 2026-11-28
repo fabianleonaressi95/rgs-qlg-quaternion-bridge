@@ -56,7 +56,7 @@ def _coframe_affine_data(vertices, coframes):
     jac = np.column_stack((v[1] - v[0], v[2] - v[0]))
     # E(x)=E0 + (x-x0)_a D_a, with D_a = dE/dx_a.
     delta = np.stack((e[1] - e[0], e[2] - e[0]), axis=0)
-    derivatives = np.einsum("ab,bij->aij", np.linalg.inv(jac), delta)
+    derivatives = np.einsum("ia,ijk->ajk", np.linalg.inv(jac), delta)
     e_centre = e.mean(axis=0)
     return area, centre, sigma, e_centre, derivatives
 
