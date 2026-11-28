@@ -60,6 +60,13 @@ The flat periodic P1 Mosco theorem is proved under its stated hypotheses. The cu
 
 The finite OU Green–Kubo integral is an exact result for the declared stochastic process. A physical viscosity still requires a physical-time dynamics, equilibrium/FDT identification and suitable limits.
 
+### Biophysical neuron and discrete bidomain benchmark
+
+- [RGS–Q6 biophysical neuron specification](docs/RGS_Q6_BIOPHYSICAL_NEURON.md) — a 13-compartment dendrite/soma/myelinated-axon Hodgkin–Huxley benchmark with AMPA/NMDA/GABA synapses, calcium proxy and STDP increment.
+- Implementation: src/biophysical_neuron.py; discrete intracellular/extracellular graph solver: src/bidomain_neuron.py.
+- Tests: tests/test_biophysical_neuron.py and tests/test_bidomain_neuron.py.
+- Evidence boundary: Q6 is audited separately and is not identified with the anatomical tree. The standalone bidomain layer is not yet coupled to HH gates; Anti-Twin/Möbius identification, Q6-to-field map, calibration and experimental validation remain open.
+
 ## Focused open problem for external review: curved Ellis–RGS Mosco convergence
 
 We invite independent proof, counterexample or missing-hypothesis analysis for the scalar Riemannian P1 forms on
