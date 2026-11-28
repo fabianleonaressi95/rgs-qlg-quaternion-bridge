@@ -62,3 +62,6 @@ The cubic remainder is explicitly returned because the determinant of an affine 
 The cell density is now
 `L_F(x) = N det(E(x)) [V + lambda_g |grad_F f|^2/2]`,
 where `f` is affine P1 on the triangle and `grad_F f` is reconstructed exactly from the three nodal values. The code checks affine-gradient recovery and independently compares both coframe and scalar nodal variations (complex-step versus centred finite differences). The gradient coupling `lambda_g` is explicit and is not claimed to have been derived from the continuum PSU action.
+
+
+**Relation to T130:** `triangle_p1_gradient` is the exact affine P1 gradient on one triangle. It is not the six-neighbour weighted least-squares Q6 gradient in T130. The two are separate local operators; their compatibility/commuting projection on a chosen Q6 cell complex remains an explicit test obligation. The scalar-gradient term here is therefore a cell-action prototype, not a claim that the full T130-to-4D derivative bridge is complete.
