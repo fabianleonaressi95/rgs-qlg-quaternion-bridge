@@ -43,3 +43,15 @@ The integration record is in research/GRADIENT_BARYCENTRE_SAKHAROV_CARTAN_BRIDGE
 ## Scope guard
 
 This contract does not claim a new physical wormhole solution, a 4D Q6 gradient theorem, a gauge-covariant implementation, or a numerical change in G_ind. It only fixes the exact existing laws and the auditable route by which they enter the common action.
+
+
+## Executable cell-action module added
+
+- Source: `src/barycentric_cell_action.py`
+- Tests: `tests/test_barycentric_cell_action.py`
+- Model: affine spatial (3\times3) coframe on a 2D triangle, density (N V\det E(x)).
+- Assembly: barycentre value plus the exact Hessian/covariance correction.
+- Reference: exact cubic integral of the affine-coframe determinant, evaluated with a degree-three barycentric quadrature rule.
+- Variation: complex-step derivative of the corrected cell action, independently checked against centred finite differences for all 27 coframe entries.
+
+The cubic remainder is explicitly returned because the determinant of an affine (3\times3) coframe is cubic; the second-order barycentric rule is not generally exact. The local manufactured fixture gave a maximum absolute gradient discrepancy of approximately (3.65\times10^{-11}). This is a finite-dimensional spatial-cell check only. It does not claim a 4D Lorentzian Cartan action, a wormhole solution, or a change in the Sakharov coefficient.
