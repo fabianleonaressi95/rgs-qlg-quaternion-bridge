@@ -48,3 +48,10 @@ Clifford-valued Dirac operator.
 Tests check the Clifford anticommutators, nontrivial SO(4) spin intertwining,
 inverse-edge transport, all 192 Q6 edges, orientation/non-degeneracy checks,
 and explicit reporting of metric mismatch.
+
+
+## Quaternionic branch-junction extension (T164)
+
+The companion quaternionic module now uses (q_*=(1+i+j+k)/2\in2I) to implement the cyclic order-three vector action and order-six spin lift at a triple Q6 junction. The 60 four-cells, 160 triple faces and 480 pairwise interface edges form a connected 16-regular incidence graph; each pairwise edge belongs to exactly one junction. A one-negative-sign lift assignment per junction closes every SU(2) spin product. This is an incidence-level Z2 solution, not yet a globally compatible PL subdivision or proof that all vertex links are (S^3).
+
+The previous Spin(4) implementation remains Euclidean. T164's compact quaternionic SU(2) action supplies spatial rotations only; a Lorentzian spin connection still requires (SL(2,\mathbb C)) / biquaternionic boosts.
