@@ -63,11 +63,11 @@ def test_complete_cell_action_variation_audit():
 
 
 def test_affine_scalar_gradient_is_recovered_exactly():
-    from src.barycentric_cell_action import _scalar_gradient
+    from src.barycentric_cell_action import triangle_p1_gradient
     vertices, _ = _fixture()
     target = np.array([0.73, -1.21])
     values = vertices @ target + 0.44
-    assert np.allclose(_scalar_gradient(vertices, values), target, atol=1e-14)
+    assert np.allclose(triangle_p1_gradient(vertices, values), target, atol=1e-14)
 
 
 def test_scalar_gradient_variation_matches_central_difference():
