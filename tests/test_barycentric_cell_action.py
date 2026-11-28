@@ -60,3 +60,38 @@ def test_complete_cell_action_variation_audit():
     report = audit_barycentric_coframe_variation(vertices, coframes)
     assert report["gradient_complex_step_fd_max_abs"] < 2e-8
     assert np.isfinite(report["cubic_quadrature_remainder"])
+
+
+def test_affine_scalar_gradient_is_recovered_exactly():
+    from src.barycentric_cell_action import _scalar_gradient
+    vertices, _ = _fixture()
+    target = np.array([0.73, -1.21])
+    values = vertices @ target + 0.44
+    assert np.allclose(_scalar_gradient(vertices, values), target, atol=1e-14)
+
+
+def test_scalar_gradient_variation_matches_central_difference():
+    from src.barycentric_cell_action import (
+        central_difference_scalar_gradient,
+        complex_step_scalar_gradient,
+    )
+    vertices, coframes = _fixture()
+    values = np.array([0.2, 1.4, -0.3])
+    analytic = complex_step_scalar_gradient(
+        vertices, coframes, values, 1.2, 0.37, gradient_coupling=0.8
+    )
+    numeric = central_difference_scalar_gradient(
+        vertices, coframes, values, 1.2, 0.37,
+        gradient_coupling=0.8, step=2e-6
+    )
+    assert np.allclose(analytic, numeric, rtol=2e-7, atol=2e-8)
+
+
+def test_complete_audit_checks_coframe_and_scalar_variations():
+    vertices, coframes = _fixture()
+    values = np.array([0.2, 1.4, -0.3])
+    report = audit_barycentric_coframe_variation(
+        vertices, coframes, scalar_values=values, gradient_coupling=0.8
+    )
+    assert report["gradient_complex_step_fd_max_abs"] < 2e-8
+    assert report["scalar_gradient_fd_max_abs"] < 2e-8
