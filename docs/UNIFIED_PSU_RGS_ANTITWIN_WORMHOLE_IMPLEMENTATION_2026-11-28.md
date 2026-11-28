@@ -99,3 +99,8 @@ This is a kinematic manufactured ansatz for testing throat transport and finite 
 **Still open:** a Q6-derived manifold-like 4D refinement; Lorentzian coframe/time selector; throat gluing; full discrete action and independent variations; an actual traversable solution and its energy analysis; Schwarzschild–Kruskal degeneration theorem; Spin+(1,3) spinor construction; convergence of discrete solutions.
 
 The implementation and theorem graph must point to this same construction. A family/topic edge is not automatically a proof dependency.
+
+
+## T163 — explicit 4D cut-project carrier
+
+The primary theorem repository now defines T163, an explicit 6D-to-Lorentzian-4D projection using the golden physical 3-frame and a reproducibly selected internal time row ((1,1,2)P_\perp/\sqrt6). The Q6 4-skeleton gives 60 nondegenerate projected 4-cells and a conforming Freudenthal split into 1440 4-simplices. Its 160 coordinate 3-faces each have incidence three, so it is a branched 4-complex, not a 4-manifold. The 4D six-neighbour gradient and barycentric P1 projection pass the affine patch test. The internal time choice and branch resolution remain open physical/model inputs; no continuum wormhole or Sakharov coefficient follows yet.
