@@ -220,7 +220,7 @@ class MulticompartmentNeuron:
         self,
         duration_ms: float,
         dt_ms: float = 0.01,
-        injected_current: Iterable[tuple[float, float, int]] = (),
+        injected_current: Iterable[tuple[float, float, int, float]] = (),
         synaptic_events: Iterable[SynapticEvent] = (),
     ) -> dict[str, np.ndarray]:
         """Run forward Euler integration.
