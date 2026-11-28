@@ -55,3 +55,10 @@ This contract does not claim a new physical wormhole solution, a 4D Q6 gradient 
 - Variation: complex-step derivative of the corrected cell action, independently checked against centred finite differences for all 27 coframe entries.
 
 The cubic remainder is explicitly returned because the determinant of an affine (3\times3) coframe is cubic; the second-order barycentric rule is not generally exact. The local manufactured fixture gave a maximum absolute gradient discrepancy of approximately (3.65\times10^{-11}). This is a finite-dimensional spatial-cell check only. It does not claim a 4D Lorentzian Cartan action, a wormhole solution, or a change in the Sakharov coefficient.
+
+
+### P1 gradient term included in the executable cell action
+
+The cell density is now
+`L_F(x) = N det(E(x)) [V + lambda_g |grad_F f|^2/2]`,
+where `f` is affine P1 on the triangle and `grad_F f` is reconstructed exactly from the three nodal values. The code checks affine-gradient recovery and independently compares both coframe and scalar nodal variations (complex-step versus centred finite differences). The gradient coupling `lambda_g` is explicit and is not claimed to have been derived from the continuum PSU action.
