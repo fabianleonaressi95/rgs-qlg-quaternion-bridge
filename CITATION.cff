@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RGS–QLG Quaternion Bridge"
+authors:
+  - family-names: Naressi
+    given-names: Fabian Leo
+type: software
+repository-code: https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge
+license: MIT
+version: 0.1.0
