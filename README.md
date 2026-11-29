@@ -134,4 +134,20 @@ This repository contains source code, focused mathematical specifications, tests
 
 ### Icosahedral matching orbits in GEC-6
 
+Run: `PYTHONPATH=. python -m pytest tests/test_q6_gibbs_dynamics.py -q`.
+
+## Ecosystem
+
+Part of the RGS–PSU–PRISM–Q6 research ecosystem:
+
+- [theorem](https://github.com/fabianleonaressi95/theorem) — theorem register, proofs and audits
+- [theroem](https://github.com/fabianleonaressi95/theroem) — mathematical library and manuscripts
+- [rgs-qlg-quaternion-bridge](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge) — geometric/algebraic core (Q6, PRISM)
+- [biverse](https://github.com/fabianleonaressi95/biverse) — PSU/Anti-Twin programme archive
+- [ASTRAQ](https://github.com/fabianleonaressi95/ASTRAQ) — scaling-law analysis framework and app
+- [astra-q-core](https://github.com/fabianleonaressi95/astra-q-core) — ASTRA-Q core modules
+- [kilaw](https://github.com/fabianleonaressi95/kilaw) — computational research notebooks
+- [naressi-zuliani-law-quantum-morphodynamics](https://github.com/fabianleonaressi95/naressi-zuliani-law-quantum-morphodynamics) — quantum morphodynamics demonstrations
+- [q-proof](https://github.com/fabianleonaressi95/q-proof) — Q-Proof simulations (Apache-2.0)
+- [cosmodex](https://github.com/fabianleonaressi95/cosmodex) / [cosmodex-pwa](https://github.com/fabianleonaressi95/cosmodex-pwa) — applications
 The six-axis icosahedral action splits the 15 perfect matchings into a distinguished orbit of five and a generic orbit of ten. The diagonal trigram matching is special; the five special matchings have five distinct A4 stabilizers. Each lower/upper 3+3 split has two special cross-matchings, not one. The full signed A5 action does not descend to the GEC-6 contraction quotient; only a six-element subgroup does. [Dossier and reproduction](docs/research/GEC6_ICOSAHEDRAL_MATCHING_ORBITS.md).
