@@ -176,3 +176,106 @@ __all__ = [
     "local_three_sector_link",
     "quaternion_power",
 ]
+def q6_four_cell_catalogue():
+    """Deterministic catalogue of the 60 coordinate 4-faces of the 6-cube."""
+    from itertools import combinations as choose, product as bit_product
+    cells = []
+    for axes in choose(range(6), 4):
+        fixed_axes = tuple(k for k in range(6) if k not in axes)
+        for bits in bit_product((0, 1), repeat=2):
+            cells.append((tuple(axes), tuple(zip(fixed_axes, bits))))
+    return tuple(cells)
+
+
+def q6_triple_branch_junctions():
+    """Return 160 triple 3-faces and their cyclically ordered incident 4-cells."""
+    from itertools import combinations as choose, product as bit_product
+    cells = q6_four_cell_catalogue()
+    index = {cell: i for i, cell in enumerate(cells)}
+    junctions = []
+    for free_axes in choose(range(6), 3):
+        fixed_axes = tuple(k for k in range(6) if k not in free_axes)
+        for bits in bit_product((0, 1), repeat=3):
+            fixed = dict(zip(fixed_axes, bits))
+            incident = []
+            for released_axis in fixed_axes:
+                axes4 = tuple(sorted((*free_axes, released_axis)))
+                fixed4 = tuple((k, fixed[k]) for k in fixed_axes if k != released_axis)
+                incident.append(index[(axes4, fixed4)])
+            junctions.append({
+                "free_axes": tuple(free_axes),
+                "fixed_bits": tuple(zip(fixed_axes, bits)),
+                "released_axis_order": tuple(fixed_axes),
+                "incident_cells": tuple(incident),
+            })
+    return tuple(junctions)
+
+
+def audit_global_q6_spin_lift_cocycle():
+    """Solve the incidence-level Z2 lift signs on all 160 triple junctions.
+
+    Each triple junction contributes a 3-cycle in the 60-cell adjacency
+    graph. Every pair of 4-cells occurs in exactly one such junction, so
+    the interface edges are edge-disjoint between junction constraints.
+    Put a single minus sign on the first cyclic edge of each triangle.
+    """
+    cells = q6_four_cell_catalogue()
+    junctions = q6_triple_branch_junctions()
+    edge_owner = {}
+    degree = [0] * len(cells)
+    all_junction_products = []
+    for j_index, junction in enumerate(junctions):
+        a, b, c = junction["incident_cells"]
+        cycle = ((a, b), (b, c), (c, a))
+        signs = (-1, 1, 1)
+        product_sign = 1
+        for (u, v), sign in zip(cycle, signs):
+            key = tuple(sorted((u, v)))
+            if key in edge_owner:
+                raise ArithmeticError("a pairwise interface belongs to multiple junctions")
+            edge_owner[key] = j_index
+            degree[u] += 1
+            degree[v] += 1
+            product_sign *= sign
+        all_junction_products.append(product_sign)
+    graph = {v: set() for v in range(len(cells))}
+    for u, v in edge_owner:
+        graph[u].add(v)
+        graph[v].add(u)
+    seen = set()
+    stack = [0]
+    seen.add(0)
+    while stack:
+        u = stack.pop()
+        for v in graph[u]:
+            if v not in seen:
+                seen.add(v)
+                stack.append(v)
+    # Quaternion product is q^3=-1; the one negative lift sign cancels it.
+    q3 = quaternion_power(Q_STAR, 3)
+    spin_products_close = all(sign * q3[0] == 1.0 for sign in all_junction_products)
+    return {
+        "four_cells": len(cells),
+        "triple_3faces": len(junctions),
+        "pairwise_interfaces": len(edge_owner),
+        "pairwise_interface_unique": len(edge_owner) == 3 * len(junctions),
+        "cell_adjacency_degrees": sorted(set(degree)),
+        "adjacency_graph_connected": len(seen) == len(cells),
+        "junction_spin_sign_products": sorted(set(all_junction_products)),
+        "uncompensated_quaternion_spin_product": q3.tolist(),
+        "all_spin_lift_products_close": bool(spin_products_close),
+        "sign_cocycle_conflicts": 0,
+        "status": "GLOBAL_INCIDENCE_LEVEL_Z2_LIFT_SOLVED_GEOMETRIC_GLUING_OPEN",
+    }
+
+
+def quaternion_to_su2_from_array(q):
+    q = np.asarray(q, dtype=float)
+    if q.shape != (4,) or abs(np.linalg.norm(q) - 1.0) > 1e-12:
+        raise ValueError("expected a unit scalar-first quaternion")
+    # Same scalar-first Hamilton convention as src.su2_lifts.
+    w, x, y, z = q
+    return np.array([
+        [w - 1j*z, -y - 1j*x],
+        [y - 1j*x, w + 1j*z],
+    ], dtype=complex)
