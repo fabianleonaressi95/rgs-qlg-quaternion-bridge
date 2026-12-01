@@ -11,13 +11,14 @@ abstract 3+3 decomposition. The audit therefore labels this as a candidate.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
-from .rgs_ellis_refinement import load_rgs_seed_data
-from .rgs_psu_carrier_connection_audit import _minimal_rotation, _radial_frame
+from .rgs_ellis_refinement import SOURCE_ARRAY_SHA256, load_rgs_seed_data
+from .rgs_psu_carrier_connection_audit import EXPECTED_EDGE_SHA256, _minimal_rotation, _radial_frame
 from .rgs_psu_cut_project import build_cut_project_data
 
 
@@ -97,6 +98,11 @@ def audit_rgs_psu_golden_berry_intertwiner(seed: int = 20261201) -> dict:
     cut = build_cut_project_data()
     if edges.shape != (192, 3) or x.shape != (64, 3):
         raise AssertionError("unexpected Q6/RGS seed dimensions")
+    edge_digest = hashlib.sha256(
+        np.ascontiguousarray(edges, dtype="<i8").tobytes(order="C")
+    ).hexdigest()
+    if edge_digest != EXPECTED_EDGE_SHA256:
+        raise AssertionError("RGS Q6 edge-order hash mismatch")
     faces = _faces_little_endian()
 
     # Declared complexification: pair physical and internal coordinates by row.
@@ -177,6 +183,12 @@ def audit_rgs_psu_golden_berry_intertwiner(seed: int = 20261201) -> dict:
     report = {
         "audit": "RGS_PSU_GOLDEN_BERRY_U1_INTERTWINER_V1",
         "status": "INDEPENDENT_GOLDEN_BERRY_CANDIDATE_CONSTRUCTED; COMPATIBILITY_TESTED",
+        "source_hashes": {
+            "rgs_coordinate_array_sha256": SOURCE_ARRAY_SHA256["X_Oh_reconstructed_float64"],
+            "rgs_q6_edge_array_sha256": SOURCE_ARRAY_SHA256["Q6_edges_int64"],
+            "reconstructed_edge_sha256": edge_digest,
+            "archived_psu_edge_sha256": EXPECTED_EDGE_SHA256,
+        },
         "candidate_definition": {
             "vertex_state": "z_g = normalize(q_parallel(g) + i*q_internal(g))",
             "inner_product": "Hermitian, conjugate-linear in first argument",
@@ -205,6 +217,15 @@ def audit_rgs_psu_golden_berry_intertwiner(seed: int = 20261201) -> dict:
             "principal_face_phase_rms": float(np.sqrt(np.mean(np.angle(psu_h)**2))),
             "nontrivial_face_count": int(np.count_nonzero(np.abs(np.angle(psu_h)) > 1e-10)),
         },
+        "per_face_holonomies": [
+            {
+                "face_vertices": list(face),
+                "psu_principal_phase": float(np.angle(hp)),
+                "berry_principal_phase": float(np.angle(hb)),
+                "circular_phase_difference": float(np.angle(hb * np.conjugate(hp))),
+            }
+            for face, hp, hb in zip(faces, psu_h, berry_h)
+        ],
         "holonomy_comparison": {
             "max_facewise_circular_phase_mismatch": max_face_mismatch,
             "all_240_face_holonomies_match": facewise_compatible,
