@@ -8,6 +8,8 @@ def test_golden_flat_control_closes_exactly_on_all_q6_squares():
     assert report["combinatorics"] == {
         "vertices": 64, "edges": 192, "faces": 240, "first_cycle_rank": 129
     }
+    assert report["chain_complex"]["B1B2_exact_zero"]
+    assert report["source_hashes"]["reconstructed_edge_sha256"] == report["source_hashes"]["archived_psu_edge_sha256"]
     assert report["golden_frame"]["orthogonality_residual"] < 1e-12
     assert report["golden_frame"]["all_240_increment_closures_zero"]
     assert report["golden_flat_target"]["all_face_holonomies_identity"]
