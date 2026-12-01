@@ -8,6 +8,7 @@ PSU U(1) connection on all 240 Q6 squares.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import numpy as np
 
 from .q6_complex import build_q6_complex
 from .rgs_ellis_refinement import SOURCE_ARRAY_SHA256, load_rgs_seed_data
-from .rgs_psu_carrier_connection_audit import (\n    EXPECTED_EDGE_SHA256, _minimal_rotation, _radial_frame,\n)
+from .rgs_psu_carrier_connection_audit import EXPECTED_EDGE_SHA256, _minimal_rotation, _radial_frame
 from .rgs_psu_cut_project import golden_cut_project_frame
 
 
@@ -48,6 +49,11 @@ def audit_rgs_psu_golden_flat_connection(seed: int = 20261201) -> dict:
     edges = np.asarray(data.q6_edges, dtype=np.int64)
     if x.shape != (64, 3) or edges.shape != (192, 3):
         raise AssertionError("unexpected RGS seed dimensions")
+    edge_digest = hashlib.sha256(
+        np.ascontiguousarray(edges, dtype="<i8").tobytes(order="C")
+    ).hexdigest()
+    if edge_digest != EXPECTED_EDGE_SHA256:
+        raise AssertionError("RGS Q6 edge-order hash mismatch")
 
     p_parallel, p_internal, frame = golden_cut_project_frame()
     if frame.shape != (6, 6):
@@ -155,6 +161,7 @@ def audit_rgs_psu_golden_flat_connection(seed: int = 20261201) -> dict:
             "rgs_coordinate_array_sha256": SOURCE_ARRAY_SHA256["X_Oh_reconstructed_float64"],
             "rgs_q6_edge_array_sha256": SOURCE_ARRAY_SHA256["Q6_edges_int64"],
             "archived_psu_edge_sha256": EXPECTED_EDGE_SHA256,
+            "reconstructed_edge_sha256": edge_digest,
         },
         "chain_complex": {
             "B1B2_exact_zero": bool(np.count_nonzero(boundary_residual) == 0),
