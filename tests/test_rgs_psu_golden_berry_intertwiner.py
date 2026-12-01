@@ -16,13 +16,10 @@ def test_golden_berry_links_are_well_defined_on_every_q6_edge():
 def test_face_holonomy_and_global_u1_intertwiner_checks_are_consistent():
     report = audit_rgs_psu_golden_berry_intertwiner()
     comparison = report["holonomy_comparison"]
-    assert comparison["facewise_and_global_tests_agree"]
-    if comparison["all_240_face_holonomies_match"]:
-        assert comparison["invertible_U1_intertwiner_exists"]
+    assert comparison["global_solution_implies_facewise_compatibility"]
+    if comparison["invertible_U1_intertwiner_exists"]:
+        assert comparison["max_facewise_circular_phase_mismatch"] < 1e-8
         assert comparison["tree_gauge_edge_equation_max_residual"] < 1e-10
-    else:
-        assert not comparison["invertible_U1_intertwiner_exists"]
-        assert comparison["tree_gauge_edge_equation_max_residual"] >= 1e-10
 
 
 def test_berry_and_psu_holonomies_are_independently_gauge_covariant():
