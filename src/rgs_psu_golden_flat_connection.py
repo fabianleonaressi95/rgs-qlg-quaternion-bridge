@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 
 from .q6_complex import build_q6_complex
-from .rgs_ellis_refinement import load_rgs_seed_data
-from .rgs_psu_carrier_connection_audit import _minimal_rotation, _radial_frame
+from .rgs_ellis_refinement import SOURCE_ARRAY_SHA256, load_rgs_seed_data
+from .rgs_psu_carrier_connection_audit import (\n    EXPECTED_EDGE_SHA256, _minimal_rotation, _radial_frame,\n)
 from .rgs_psu_cut_project import golden_cut_project_frame
 
 
@@ -64,8 +64,16 @@ def audit_rgs_psu_golden_flat_connection(seed: int = 20261201) -> dict:
     faces = _little_endian_q6_faces()
     if len(golden_increments) != 192:
         raise AssertionError("expected 192 distinct Q6 edges")
-    if len(build_q6_complex().faces) != len(faces):
-        raise AssertionError("big-endian and RGS Q6 face counts disagree")
+    q6 = build_q6_complex()
+    if len(q6.faces) != len(faces) or len(q6.edges) != len(edges):
+        raise AssertionError("canonical and RGS Q6 combinatorics disagree")
+    canonical_pairs = {(int(a), int(b)) for a, b in q6.edges}
+    rgs_pairs = {(int(a), int(b)) for a, b, _axis in edges}
+    if canonical_pairs != rgs_pairs:
+        raise AssertionError("canonical and RGS Q6 edge sets disagree")
+    boundary_residual = (
+        q6.boundary_1.astype(np.int64) @ q6.boundary_2.astype(np.int64)
+    )
 
     golden_closures = []
     for face in faces:
@@ -143,6 +151,15 @@ def audit_rgs_psu_golden_flat_connection(seed: int = 20261201) -> dict:
     return {
         "audit": "RGS_PSU_GOLDEN_FLAT_U1_CONTROL_V1",
         "status": "FLAT_GOLDEN_CONTROL_CONSTRUCTED; CURVED_GOLDEN_TARGET_OPEN",
+        "source_hashes": {
+            "rgs_coordinate_array_sha256": SOURCE_ARRAY_SHA256["X_Oh_reconstructed_float64"],
+            "rgs_q6_edge_array_sha256": SOURCE_ARRAY_SHA256["Q6_edges_int64"],
+            "archived_psu_edge_sha256": EXPECTED_EDGE_SHA256,
+        },
+        "chain_complex": {
+            "B1B2_exact_zero": bool(np.count_nonzero(boundary_residual) == 0),
+            "B1B2_max_abs": int(np.max(np.abs(boundary_residual))),
+        },
         "conventions": {
             "Q6_vertex_labels": "RGS integer labels 0..63; axis a flips bit 1<<a",
             "golden_channel_axis": "column 5-a of stacked [P_parallel; P_internal]",
@@ -220,7 +237,7 @@ def main() -> None:
     report = audit_rgs_psu_golden_flat_connection(seed=args.seed)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+    output.write_text(json.dumps(report, indent=2, sort_keys=True) + chr(10))
     print(json.dumps({
         "output": str(output),
         "pass": report["pass"],
