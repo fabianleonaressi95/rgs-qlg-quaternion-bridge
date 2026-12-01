@@ -7,6 +7,10 @@ PSU U(1) connection on all 240 Q6 squares.
 """
 from __future__ import annotations
 
+import argparse
+import json
+from pathlib import Path
+
 import numpy as np
 
 from .q6_complex import build_q6_complex
@@ -203,3 +207,28 @@ def audit_rgs_psu_golden_flat_connection(seed: int = 20261201) -> dict:
             and circular_max(golden_h, gauge_golden_h) < 1e-10
         ),
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output", default="results/rgs_psu_golden_flat_connection.json",
+        help="path for the deterministic JSON audit report",
+    )
+    parser.add_argument("--seed", type=int, default=20261201)
+    args = parser.parse_args()
+    report = audit_rgs_psu_golden_flat_connection(seed=args.seed)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+    print(json.dumps({
+        "output": str(output),
+        "pass": report["pass"],
+        "psu_nontrivial_faces": report["psu_source"]["nontrivial_face_count"],
+        "psu_phase_rms": report["psu_source"]["principal_phase_rms"],
+        "flat_target_matches_psu": report["comparison"]["flat_target_matches_psu_face_holonomies"],
+    }, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
