@@ -137,7 +137,7 @@ Failure of facewise conjugacy is a rigorous no-go for an invertible intertwiner 
 
 ## 9. Implementation sequence
 
-- [ ] Add a deterministic golden flat-frame transport and verify all face holonomies.
+- [x] Add a deterministic golden flat-frame control, all 240 face holonomies, an independent PSU reconstruction, and seeded gauge-invariance checks (implementation committed; CI pending).
 - [ ] Add a gauge-invariant holonomy comparison utility with explicit (SO(2)\)/(SU(2)\) conventions.
 - [ ] Implement the vertex-wise linear system for (1), with sparse/structured rank diagnostics.
 - [ ] Add randomized gauge-covariance and negative-control tests.
