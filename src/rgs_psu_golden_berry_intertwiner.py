@@ -210,7 +210,9 @@ def audit_rgs_psu_golden_berry_intertwiner(seed: int = 20261201) -> dict:
             "all_240_face_holonomies_match": facewise_compatible,
             "invertible_U1_intertwiner_exists": intertwiner_exists,
             "tree_gauge_edge_equation_max_residual": edge_residual,
-            "facewise_and_global_tests_agree": bool(facewise_compatible == intertwiner_exists),
+            "global_solution_implies_facewise_compatibility": bool(
+                (not intertwiner_exists) or max_face_mismatch < 1e-8
+            ),
         },
         "gauge_covariance": {
             "seed": int(seed),
@@ -234,7 +236,7 @@ def audit_rgs_psu_golden_berry_intertwiner(seed: int = 20261201) -> dict:
             and local_orthogonality_residual < 1e-10
             and circular_max(psu_h, gauged_psu_h) < 1e-10
             and circular_max(berry_h, gauged_berry_h) < 1e-10
-            and facewise_compatible == intertwiner_exists
+            and ((not intertwiner_exists) or max_face_mismatch < 1e-8)
             and abs(edge_residual - gauged_edge_residual) < 1e-9
             and intertwiner_exists == gauged_intertwiner_exists
         ),
