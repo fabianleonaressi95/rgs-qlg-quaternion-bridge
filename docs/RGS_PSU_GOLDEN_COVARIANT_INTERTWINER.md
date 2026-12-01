@@ -83,7 +83,33 @@ Use these as a control local frame and derive its edge transition matrices. Sinc
 
 This control is important: it establishes whether the golden channel labels alone carry any nontrivial connection. A flat control cannot intertwine with a non-flat PSU connection through invertible (I_g\).
 
-### 5.2 Curved target candidate
+### 5.2 Discrete Berry candidate (implemented; uniqueness OPEN)
+
+A concrete independent candidate is obtained by declaring a row-wise complexification of the two projected three-vectors:
+\[
+z_g=\frac{q_g^\parallel+i q_g^\perp}{\sqrt{3/2}}\in\mathbb C^3,
+\qquad
+S_{gh}=\frac{\langle z_g,z_h\rangle}{|\langle z_g,z_h\rangle|}.
+\]
+The Hermitian inner product is conjugate-linear in its first argument. The row-wise identification pairs coordinate (i) of physical and internal \\(\mathbb R^3\\); this is an explicit extra structure and is **not** implied by the abstract orthogonal 3+3 split.
+
+For adjacent centred-cube vertices, orthogonality of the stacked projection gives
+\[
+\operatorname{Re}\langle z_g,z_h\rangle
+=\frac{b_g\cdot b_h}{3/2}=\frac{1}{3/2}=\frac23.
+\]
+Consequently every nearest-neighbour overlap is nonzero and the discrete Berry link is well-defined. The implementation is in `src/rgs_psu_golden_berry_intertwiner.py`; it compares all 240 Berry and PSU plaquette holonomies and solves the scalar edge equations on a spanning tree, then checks every one of the 192 edges. A successful tree solve is accepted only if the residual is small on all edges. The Berry phases are not fitted to PSU data.
+
+Reproduce with:
+
+```bash
+python -m src.rgs_psu_golden_berry_intertwiner --output results/rgs_psu_golden_berry_intertwiner.json
+pytest -q tests/test_rgs_psu_golden_berry_intertwiner.py
+```
+
+This candidate can be falsified: if its face holonomies disagree with PSU, no invertible U(1) intertwiner exists for this particular complexification.
+
+### 5.3 Curved target candidate
 
 A non-flat target is admissible only if its connection is derived independently from a declared geometric structure on the golden data. Candidate constructions may use:
 - a specified metric on the physical/internal projected data;
@@ -140,9 +166,10 @@ Failure of facewise conjugacy is a rigorous no-go for an invertible intertwiner 
 - [x] Add a deterministic golden flat-frame control, all 240 face holonomies, an independent PSU reconstruction, and seeded gauge-invariance checks (implementation committed; CI pending).
 - [ ] Add a gauge-invariant holonomy comparison utility with explicit (SO(2)\)/(SU(2)\) conventions.
 - [ ] Implement the vertex-wise linear system for (1), with sparse/structured rank diagnostics.
-- [ ] Add randomized gauge-covariance and negative-control tests.
-- [ ] Add one independently motivated curved target only after its geometric prescription is specified.
-- [ ] Export the JSON audit and CI evidence.
+- [x] Add seeded independent vertex-gauge tests and flat-target negative control (CI pending).
+- [x] Add one explicit discrete Berry U(1) target candidate from the golden 3+3 split; its compatibility/canonicality remain under test/open.
+- [ ] Develop further curved targets only if this candidate is falsified or lacks the required covariance.
+- [x] Add deterministic JSON exports for the flat control and Berry candidate; CI evidence pending.
 - [ ] Only after passing the finite tests, formulate a separate continuum/convergence project.
 
 **No theorem or physical claim is asserted by this protocol. The central open question is whether golden geometry supplies an independent curved target connection whose holonomy representation is globally equivalent to the RGS–PSU one.**
