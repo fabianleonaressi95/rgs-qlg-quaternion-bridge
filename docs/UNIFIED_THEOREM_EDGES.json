@@ -9884,5 +9884,26 @@
       "caveat": "This edge connects an existing result/interface to the unified construction; it does not assert that the open work package is proved.",
       "source": "docs/UNIFIED_PSU_RGS_ANTITWIN_WORMHOLE_IMPLEMENTATION_2026-11-28.md"
     }
-  ]
+  ],
+  "live_inventory_reconciliation": {
+    "as_of": "2026-12-04",
+    "primary_repository": "fabianleonaressi95/theorem",
+    "primary_main_commit": "e2c894ed4d45774b0e5d549857a008bf7bbc45cc",
+    "primary_theorem_markdown_files": 311,
+    "primary_generated_register_unique_paths": 284,
+    "primary_unregistered_live_files": 27,
+    "companion_repository": "fabianleonaressi95/rgs-qlg-quaternion-bridge",
+    "companion_main_commit": "7842c60ff2cf6ce5554fe6d6c528355545293489",
+    "companion_formal_suite_records": 51,
+    "companion_catalogue_summary_entries": 14,
+    "graph_v5_snapshot": {
+      "nodes": 420,
+      "edges": 804,
+      "primary_records": 284
+    },
+    "declared_dependency_edges_provisional": 306,
+    "ambiguous_dependency_tokens": 101,
+    "unresolved_dependency_tokens": 3,
+    "note": "This live inventory audit does not mutate historical v5 graph coverage or promote provisional edges to proof dependencies. The 14 catalogue entries overlap the suite and primary theorem corpus; do not add them as independent theorem records."
+  }
 }
