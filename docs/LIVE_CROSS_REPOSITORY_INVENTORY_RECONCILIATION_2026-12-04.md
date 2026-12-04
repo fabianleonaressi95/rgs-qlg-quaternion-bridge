@@ -48,3 +48,8 @@ The primary human-readable register has 284 unique file paths, while the live pr
 6. Reclassify every new primary record from its full card; do not infer proof dependencies from filenames or topic hubs.
 
 No proof status, CI status or theorem dependency has been promoted by this inventory audit.
+
+
+## Generated-register integrity defect
+
+The primary human-readable Markdown register has 564 table rows but 284 unique theorem paths, indicating that two generated tables were concatenated. The CSV has two concatenated headers (18-column legacy and 19-column current) and 564 data rows; the union contains the same 284 unique theorem paths. This is not a valid single-generation output. The current primary generator writes one 19-column schema in overwrite mode. Regenerate both files from the current 311-file tree; require exactly one header, one row per path, 311 unique paths and parity between Markdown/CSV.
