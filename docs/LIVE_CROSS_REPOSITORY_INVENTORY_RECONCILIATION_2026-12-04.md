@@ -53,3 +53,8 @@ No proof status, CI status or theorem dependency has been promoted by this inven
 ## Generated-register integrity defect
 
 The primary human-readable Markdown register has 564 table rows but 284 unique theorem paths, indicating that two generated tables were concatenated. The CSV has two concatenated headers (18-column legacy and 19-column current) and 564 data rows; the union contains the same 284 unique theorem paths. This is not a valid single-generation output. The current primary generator writes one 19-column schema in overwrite mode. Regenerate both files from the current 311-file tree; require exactly one header, one row per path, 311 unique paths and parity between Markdown/CSV.
+
+
+## Article-side proof integration update
+
+The primary repository's open draft PR [#941](https://github.com/fabianleonaressi95/theorem/pull/941) now carries article version 0.7. Its Appendix I transcribes companion suite S14 (rank-at-most-three pullback metric), S17 (flat periodic P1 Mosco M1/M2 proof) and S46 (finite Green–Kubo spectral-projector integral). The curved RGS Mosco limit and physical viscosity remain explicitly open; the stationary OU interpretation additionally requires the Lyapunov covariance equation.
