@@ -12,16 +12,16 @@ This repository develops finite mathematical constructions and computational aud
 
 ## Record-level theorem dependency reconciliation
 
-- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** imports 306 uniquely declared theorem dependencies from the primary register as explicitly unreviewed graph edges. It also records 101 ambiguous references, 3 unresolved references, and the four main-tree cards missing from the generated register. These are not promoted to proof dependencies.
+- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** is a historical 27-November v5 snapshot. Its 306 imported references, 101 ambiguities and 3 unresolved tokens have been superseded by the v6.1 audit below; do not treat those historical counts as current.
 
 ## Live cross-repository inventory audit
 
-- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v6 inventory overlay contains 442 nodes / 804 edges; the historical v5 edge set is preserved without inferred dependencies.
-- [Primary register dependency-reference audit](docs/PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md) — all 30 ambiguous display IDs, candidate full paths, source cards, and the unresolved T095 reference; no targets inferred.
+- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v6.1 graph contains 442 nodes / 839 edges. It replaces 306 legacy unreviewed register edges with 341 uniquely resolved declaration-provenance edges; 173 ambiguous occurrences (30 display-ID tokens) and three unresolved T095 references remain unlinked. These edges are not mathematical proof implications.
+- [Primary register dependency-reference audit](docs/PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md) — all 30 ambiguous display IDs, candidate full paths, source cards, and the unresolved T095 references; no ambiguous target is inferred.
 
 ## T161 programme-wide geometric integration
 
-- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v6](docs/UNIFIED_THEOREM_EDGES.json) now include 311 live primary-main theorem records in the 4-December snapshot, the 51 formal suite records S01–S51, and the proposed T161 Q6–golden cut-and-project–rhombic triacontahedron–IVM–Lorentzian spin node. The 27 records missing from the prior graph layer are included as unclassified nodes without inferred edges; the historical 804-edge set is preserved unchanged. Filename/range classifications remain provisional navigation links, not proof dependencies. T161 is distinct from the existing T150 Fibonacci/two-sheet theorem.
+- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v6.1](docs/UNIFIED_THEOREM_EDGES.json) now include 311 live primary-main theorem records in the 4-December snapshot, the 51 formal suite records S01–S51, and the 311 current primary theorem records and all 51 formal suite records. The 27 records missing from the prior graph layer remain unclassified and have no inferred edges. v6.1 dependency edges record uniquely resolved register declarations only; they are not proof implications. Filename/range classifications remain provisional navigation links. T161 is distinct from the existing T150 Fibonacci/two-sheet theorem.
 
 ## Canonical suite formalization
 
