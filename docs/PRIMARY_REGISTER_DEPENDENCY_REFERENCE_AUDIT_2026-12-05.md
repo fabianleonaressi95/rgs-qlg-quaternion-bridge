@@ -1,6 +1,6 @@
 # Superseded broad theorem-ID mention scan — 5 December 2026
 
-<badge>Superseded</badge>
+**Superseded.**
 
 This document is retained only as an audit trail for an earlier, incorrect method. It treated every `T###` occurrence in the full text of each theorem card as a dependency reference. That included prose, comparisons, examples and bibliography mentions. The counts and candidate lists below must **not** be used as dependency counts or to create graph edges.
 
