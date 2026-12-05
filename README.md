@@ -12,7 +12,7 @@ This repository develops finite mathematical constructions and computational aud
 
 ## Record-level theorem dependency reconciliation
 
-- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** is a historical 27-November v5 snapshot. Its 306 imported references, 101 ambiguities and 3 unresolved tokens have been superseded by the v7.2 audit below; do not treat those historical counts as current.
+- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** is a historical 27-November v5 snapshot. Its 306 imported references, 101 ambiguities and 3 unresolved tokens have been superseded by the v8.0 explicit dependency-path audit below; do not treat those historical counts as current.
 
 ## Live cross-repository inventory audit
 
