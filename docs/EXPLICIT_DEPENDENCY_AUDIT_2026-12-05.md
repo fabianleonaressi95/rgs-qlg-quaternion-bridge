@@ -22,6 +22,7 @@ The corrected generator reads only explicit header metadata (`Dependencies`, `De
 - 683 edges total.
 - 185 explicit dependency-path provenance edges.
 - 498 other thematic, classification, implementation and cross-repository edges preserved unchanged.
+- 27 primary theorem nodes formerly marked unregistered/branch-proposal are now reclassified as live-main-registered and use canonical filename-stem graph IDs; their topic/hub assignments remain unclassified where no reviewed classification exists.
 - 0 ambiguous explicit dependency references.
 - 3 unresolved T095 references, left unlinked.
 
