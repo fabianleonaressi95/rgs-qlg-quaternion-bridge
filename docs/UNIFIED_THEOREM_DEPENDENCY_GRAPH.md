@@ -142,7 +142,7 @@ flowchart TD
 The theorem-side copy of this graph is maintained at [the theorem repository graph](https://github.com/fabianleonaressi95/theorem/blob/docs/unified-two-repository-theorem-program/docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md). Machine-readable edges: [UNIFIED_THEOREM_EDGES.json](UNIFIED_THEOREM_EDGES.json).
 
 
-## 5. Full-coverage inventory and interpretation
+## 5. Historical 24-November-2026 inventory snapshot (superseded)
 
 The machine-readable edge registry now contains **292 nodes and 323 directed edges**:
 
@@ -193,7 +193,7 @@ The six directed edges to T161 are typed in the JSON registry with their shared 
 
 ## v6 live inventory reconciliation
 
-The primary main snapshot `e2c894ed4d45774b0e5d549857a008bf7bbc45cc` contains 311 theorem Markdown records. All 311 now have `kind: theorem-record` nodes. The 27 records absent from the v5 primary-main theorem layer are handled without guessing relationships: 22 are newly inserted nodes and five formerly marked as branch proposals are reclassified as live-main theorem records. Each receives `inventory_status: live-main-unregistered-at-audit` and `topic_assignment: unclassified-no-edge-inferred`. This is intentionally conservative: the graph has 442 nodes and retains exactly 804 edges. The old 306 dependency declarations, 101 ambiguous references and 3 unresolved references remain historical metadata until recomputed from the regenerated register on the exact current primary main commit.
+The primary main snapshot `e2c894ed4d45774b0e5d549857a008bf7bbc45cc` contains 311 theorem Markdown records. All 311 have `kind: theorem-record` nodes. The 27 records absent from the v5 primary-main theorem layer were added/reclassified without inferred topic or dependency edges. This paragraph records the historical v6 inventory overlay only; its 804-edge count and the old 306/101/3 dependency figures are superseded. Current dependency provenance is defined exclusively by the v8.0 exact-path layer below.
 
 
 ## v8.0 explicit dependency-path reconciliation
