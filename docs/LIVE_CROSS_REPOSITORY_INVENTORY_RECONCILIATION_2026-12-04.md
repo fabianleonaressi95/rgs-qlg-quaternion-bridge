@@ -36,7 +36,7 @@ The graph's 284 primary count is now stale: the 4-December primary main tree has
 
 ## Exact primary register gap
 
-The primary main register still has 284 unique paths against 311 live theorem files. A separate primary rebuild branch and draft PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) now contains 311 unique paths, with zero missing paths and exact CSV/Markdown parity. The 27 paths and the 51-row companion evidence matrix are recorded in the [cross-repository theorem and law coverage ledger](https://github.com/fabianleonaressi95/theorem/blob/fix/regenerate-theorem-register-2026-12-05/manuscripts/Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md).
+The primary main register still has 284 unique paths against 311 live theorem files. A separate primary rebuild branch and draft PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) now contains 311 unique paths, with zero missing paths and exact CSV/Markdown parity. Official workflow run #107 succeeded and confirmed the committed CSV/Markdown outputs are byte-current with the generator; the checker reports 0 errors and 73 non-fatal source-reference/duplicate-ID warnings. The 27 paths and the 51-row companion evidence matrix are recorded in the [cross-repository theorem and law coverage ledger](https://github.com/fabianleonaressi95/theorem/blob/fix/regenerate-theorem-register-2026-12-05/manuscripts/Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md).
 
 ## Required regeneration protocol
 
@@ -52,7 +52,7 @@ No proof status, CI status or theorem dependency has been promoted by this inven
 
 ## Generated-register integrity defect
 
-The original primary main outputs were concatenated: Markdown 564 table rows / 284 unique paths; CSV two headers (18-column legacy and 19-column current) / 564 data rows / 284 unique paths. Primary PR #981 replaces them on its branch with a single 19-column CSV header and 311 unique paths in each format, with exact CSV/Markdown parity. Main awaits merge; no status promotion or graph-v5 rewrite is implied.
+The original primary main outputs were concatenated: Markdown 564 table rows / 284 unique paths; CSV two headers (18-column legacy and 19-column current) / 564 data rows / 284 unique paths. Primary PR #981 replaces them on its branch with a single 19-column CSV header and 311 unique paths in each format, with exact CSV/Markdown parity. Official workflow run #107 confirms the committed register is up to date. Main awaits merge; no status promotion or graph-v5 rewrite is implied.
 
 
 ## Article-side proof integration update
