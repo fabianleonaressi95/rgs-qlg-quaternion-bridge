@@ -32,7 +32,7 @@ The preserved v5 edge layer retains:
 
 The 306 imported dependency declarations are **not proof implications**. The 101 ambiguous and 3 unresolved references must not be guessed from duplicate display IDs. Filename-derived thematic arrows are navigation metadata, not mathematical dependencies.
 
-The v5 primary count was stale. The v6 inventory overlay contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 remain unclassified, with no topic or dependency edge inferred for them. The v6.1 update replaced 306 legacy unreviewed register edges with 341 uniquely resolved declaration edges. The v6.5 card-context audit then resolved 39 more occurrences (`T010`, `T016`, `T021`, `T024`, `T030`) and added 39 separately typed provenance edges. The other 498 edges were preserved. The result is 442 nodes / 875 edges.
+The v5 primary count was stale. The v6 inventory overlay contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 remain unclassified, with no topic or dependency edge inferred for them. The v6.1 update replaced 306 legacy unreviewed register edges with 341 uniquely resolved declaration edges. The v6.6 card-context audit then resolved 39 more occurrences (`T010`, `T016`, `T021`, `T024`, `T030`) and added 39 separately typed provenance edges. The other 498 edges were preserved. The result is 442 nodes / 878 edges.
 
 ## Primary register reconciliation
 
@@ -42,7 +42,7 @@ Primary PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) merged
 
 1. **Register rebuild complete:** primary PR #981 is merged. Both generated outputs now contain 311 unique live paths with exact CSV/Markdown parity. Future edits must rerun the canonical generator and checker.
 2. **Inventory v6 complete:** all 311 live primary records now have full-path-stable theorem nodes. The 27 previously absent records are unclassified and have no inferred edges.
-3. **Register-reference reconciliation:** 341 occurrences resolve by unique display-ID match and 36 more by explicit source-card context; both are represented as provenance-only edges. The remaining 134 ambiguous occurrences (25 display-ID tokens) and three unresolved `T095` occurrences remain unlinked pending further card-level review.
+3. **Register-reference reconciliation:** 341 occurrences resolve by unique display-ID match and 39 more by explicit source-card context; both are represented as provenance-only edges. The remaining 134 ambiguous occurrences (25 display-ID tokens) and three unresolved `T095` occurrences remain unlinked pending further card-level review.
 4. Preserve all 51 S-suite records and their evidence-matrix rows. A test path is not a CI pass; a passing test is not a mathematical proof.
 5. Preserve the 14 catalogue IDs as summary nodes, with explicit overlap links rather than duplicate theorem nodes.
 6. Complete card-level classification of the 27 added/reclassified records before adding any thematic or dependency edges.
