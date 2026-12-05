@@ -4,7 +4,7 @@
 
 ## Immutable source snapshots
 
-- Primary `fabianleonaressi95/theorem` main commit: `e2c894ed4d45774b0e5d549857a008bf7bbc45cc`.
+- Primary theorem-tree snapshot used to build the v6 inventory: `e2c894ed4d45774b0e5d549857a008bf7bbc45cc` (311 theorem cards). The current primary `main` after register-rebuild merge is `457179eed08f2f958a34cbce4f918616170a8cc0`.
 - Companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` main commit: `7842c60ff2cf6ce5554fe6d6c528355545293489`.
 
 ## Current corpus layers
@@ -12,8 +12,8 @@
 | Layer | Count | Interpretation |
 |---|---:|---|
 | Primary `theorems/**/*.md` | **311** | Live Markdown cards on primary main |
-| Primary generated `THEOREM_MASTER_REGISTER.md` on main | **284 unique paths** | Main still awaits the register rebuild PR |
-| Primary live cards missing from that register | **27** | Exact paths listed in the linked cross-repository ledger |
+| Primary generated `THEOREM_MASTER_REGISTER.{csv,md}` on main | **311 unique paths each** | Regenerated from the canonical generator and merged in PR #981 |
+| Primary live cards missing from the register | **0** | All 311 live theorem paths are registered exactly once in both formats |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
 | Unified graph v6 | **442 nodes / 804 edges** | 311 live primary theorem nodes; historical v5 edges preserved unchanged |
@@ -36,11 +36,11 @@ The v5 primary count was stale. The v6 inventory overlay now contains 311 `theor
 
 ## Exact primary register gap
 
-The primary main register still has 284 unique paths against 311 live theorem files. A separate primary rebuild branch and draft PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) now contains 311 unique paths, with zero missing paths and exact CSV/Markdown parity. Official workflow run #107 succeeded and confirmed the committed CSV/Markdown outputs are byte-current with the generator; the checker reports 0 errors and 73 non-fatal source-reference/duplicate-ID warnings. The 27 paths and the 51-row companion evidence matrix are recorded in the [cross-repository theorem and law coverage ledger](https://github.com/fabianleonaressi95/theorem/blob/fix/regenerate-theorem-register-2026-12-05/manuscripts/Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md).
+Primary PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) merged on 5 December 2026 (merge commit `457179eed08f2f958a34cbce4f918616170a8cc0`). The merged main register now has one 19-column CSV header, 311 CSV rows, 311 unique paths in each format, and exact CSV/Markdown path-set parity. Official workflow run [#107](https://github.com/fabianleonaressi95/theorem/actions/runs/47545675828) succeeded: generator output was byte-current, checker reported 0 errors and 73 non-fatal warnings. The warnings remain to be triaged; they do not invalidate path coverage.
 
 ## Required regeneration protocol
 
-1. **Register rebuild pending merge:** primary PR #981 has regenerated both outputs from the 311 live paths and verified one CSV header, 311 unique rows in both formats, and exact path parity. Re-check after merge.
+1. **Register rebuild complete:** primary PR #981 is merged. Both generated outputs now contain 311 unique live paths with exact CSV/Markdown parity. Future edits must rerun the canonical generator and checker.
 2. **Inventory v6 complete:** all 311 live primary records now have full-path-stable theorem nodes. The 27 previously absent records are unclassified and have no inferred edges.
 3. Re-resolve the 306 imported declarations from the regenerated 311-path register; keep ambiguous and unresolved tokens unresolved until card-level review.
 4. Preserve all 51 S-suite records and their evidence-matrix rows. A test path is not a CI pass; a passing test is not a mathematical proof.
@@ -52,7 +52,7 @@ No proof status, CI status or theorem dependency has been promoted by this inven
 
 ## Generated-register integrity defect
 
-The original primary main outputs were concatenated: Markdown 564 table rows / 284 unique paths; CSV two headers (18-column legacy and 19-column current) / 564 data rows / 284 unique paths. Primary PR #981 replaces them on its branch with a single 19-column CSV header and 311 unique paths in each format, with exact CSV/Markdown parity. Official workflow run #107 confirms the committed register is up to date. Main awaits merge; no status promotion or graph-v5 rewrite is implied.
+The pre-merge primary outputs were concatenated and stale (284 unique paths, duplicate rows and mixed CSV schemas). PR #981 replaced them on `main` with one 19-column CSV header and 311 unique paths in each format, with exact CSV/Markdown parity. Official workflow run #107 confirms the committed register is byte-current with the canonical generator. This repairs inventory coverage only; it does not promote theorem statuses or rewrite historical graph-v5 dependency edges.
 
 
 ## Article-side proof integration update
