@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v6.1",
+  "schema": "unified-two-repository-theorem-graph/v6.2",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,20 +11,21 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v6.1 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by one typed edge for each source-card dependency token whose display ID resolves to exactly one current primary card path. These edges record declared references only, not verified mathematical implications. Ambiguous tokens and unresolved references are not represented as graph edges and remain in the companion audit worksheet. All non-dependency v5 edges are preserved.",
+    "note": "v6.2 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 7 card-context-resolved edges for formerly ambiguous IDs. Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 166 ambiguous occurrences across 28 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 839,
+    "total_edges": 846,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 173,
+    "register_dependency_ambiguities": 166,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
     "reviewed_record_family_interfaces": 16,
     "construction_programmes": 1,
     "construction_workstreams": 8,
-    "wormhole_programme_edges": 24
+    "wormhole_programme_edges": 24,
+    "register_dependency_context_resolved": 7
   },
   "nodes": [
     {
@@ -10755,6 +10756,90 @@
       "source_card": "theorems/TSMR-I_singular_cumulative_pentagonal_lift.md",
       "target_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "caveat": "The register declares this dependency and its display ID resolves to exactly one current primary card path. This is not an independently reviewed mathematical implication or proof dependency."
+    },
+    {
+      "from": "THM:FACTOR_HALF_ORIGINS_LIOUVILLE_LITERATURE_2026-11-24",
+      "to": "THM:T010-para-kahler-liouville-psu",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T010",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/FACTOR_HALF_ORIGINS_LIOUVILLE_LITERATURE_2026-11-24.md",
+      "target_card": "theorems/T010-para-kahler-liouville-psu.md",
+      "resolution_rationale": "Dossier §1.3 explicitly identifies T010 as the para-Kähler/Liouville conditional theorem; the Rumin candidate is a different result.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T021-rumin-analytic-torsion-2I",
+      "to": "THM:T010-rumin-spectrum-poincare-sphere",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T010",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T021-rumin-analytic-torsion-2I.md",
+      "target_card": "theorems/T010-rumin-spectrum-poincare-sphere.md",
+      "resolution_rationale": "The source card's explicit Depends on link names the Rumin spectral reduction and points to T010-rumin-spectrum-poincare-sphere.md.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T074-icosahedral-shell-binary-lift-hopf-seifert-bridge",
+      "to": "THM:T010-rumin-spectrum-poincare-sphere",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T010",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T074-icosahedral-shell-binary-lift-hopf-seifert-bridge.md",
+      "target_card": "theorems/T010-rumin-spectrum-poincare-sphere.md",
+      "resolution_rationale": "§4 explicitly says T010 records the scalar spectral benchmark on S^3/2I; the para-Kähler candidate is unrelated.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:M1-q6-holder-gauge-strong-resolvent",
+      "to": "THM:T016-nielsen-ninomiya-q6-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T016",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/M1-q6-holder-gauge-strong-resolvent.md",
+      "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
+      "resolution_rationale": "§9 calls T016 the no-go audit for the Q6 finite graph; target title and scope match the Q6 audit card.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T017-q6-dirac-refinement",
+      "to": "THM:T016-nielsen-ninomiya-q6-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T016",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T017-q6-dirac-refinement.md",
+      "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
+      "resolution_rationale": "The source distinguishes its centered stencil from the forward-difference operator audited in T016; the Q6-specific audit is the matching target.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:branch:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
+      "to": "THM:T016-nielsen-ninomiya-q6-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T016",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
+      "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
+      "resolution_rationale": "The Dependencies and References sections identify T016 as the Q6 fermion-doubling/Nielsen–Ninomiya audit.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:branch:T148-psu-antitwin-chiral-fluid-gauge",
+      "to": "THM:T016-nielsen-ninomiya-q6-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T016",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
+      "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
+      "resolution_rationale": "The Dependencies section places T016 in the Q6/Anti-Twin spinorial constraint chain; the Q6-specific Nielsen–Ninomiya audit matches the cited constraint.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
   "live_inventory_reconciliation": {
