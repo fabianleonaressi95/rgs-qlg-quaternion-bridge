@@ -16,7 +16,7 @@
 | Primary live cards missing from the register | **0** | All 311 live theorem paths are registered exactly once in both formats |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
-| Unified graph v7.2 | **442 nodes / 920 edges** | 311 live primary theorem nodes; 341 unique-ID and 39 context-resolved declaration-provenance edges; 498 other edges preserved |
+| Unified graph v7.2 | **442 nodes / 920 edges** | 311 live primary theorem nodes; 341 unique-ID and 81 context-resolved declaration-provenance edges; 498 other edges preserved |
 
 The counts 311, 51 and 14 describe three different layers. They must not be added as if they were disjoint theorem files. The 14 catalogue entries are a summary layer and overlap other records.
 
@@ -32,7 +32,7 @@ The preserved v5 edge layer retains:
 
 The 306 imported dependency declarations are **not proof implications**. The 101 ambiguous and 3 unresolved references must not be guessed from duplicate display IDs. Filename-derived thematic arrows are navigation metadata, not mathematical dependencies.
 
-The v5 primary count was stale. The v6 inventory overlay contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 remain unclassified, with no topic or dependency edge inferred for them. The v6.1 update replaced 306 legacy unreviewed register edges with 341 uniquely resolved declaration edges. The v6.6 card-context audit then resolved 81 more occurrences (`T010`, `T016`, `T021`, `T024`, `T030`, `T032`, `T033`, `T034`, `T045`, `T070`, `T071`) and added 81 separately typed provenance edges. The other 498 edges were preserved. The result is 442 nodes / 920 edges.
+The v5 primary count was stale. The v6 inventory overlay contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 remain unclassified, with no topic or dependency edge inferred for them. The v6.1 update replaced 306 legacy unreviewed register edges with 341 uniquely resolved declaration edges. The v7.2 card-context audit then resolved 81 more occurrences (`T010`, `T016`, `T021`, `T024`, `T030`, `T032`, `T033`, `T034`, `T045`, `T070`, `T071`) and added 81 separately typed provenance edges. The other 498 edges were preserved. The result is 442 nodes / 920 edges.
 
 ## Primary register reconciliation
 
