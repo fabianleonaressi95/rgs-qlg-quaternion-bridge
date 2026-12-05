@@ -10,14 +10,14 @@
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
 - 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
-- 64 formerly ambiguous occurrences across `T010`, `T016`, `T021`, `T024`, `T030`, `T032`, `T033` and `T034` are resolved by explicit source-card context (8 additional tokens).
-- 109 occurrences remain ambiguous because 24 tokens map to multiple current card paths.
+- 79 formerly ambiguous occurrences across `T010`, `T016`, `T021`, `T024`, `T030`, `T032`, `T033`, `T034`, `T045` and `T070` are resolved by explicit source-card context (10 tokens have at least one context-resolved occurrence).
+- 94 occurrences remain ambiguous because 22 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
-- The graph v6.9 contains 341 `declared-dependency-resolved-unique` edges and 64 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
+- The graph v7.1 contains 341 `declared-dependency-resolved-unique` edges and 79 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
 
-## Context-resolved display IDs (v6.9)
+## Context-resolved display IDs (v7.1)
 
-The following 64 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
+The following 79 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
 
 | Token | Source card | Resolved target | Card-level reason |
 |---|---|---|---|
@@ -128,6 +128,33 @@ T034 has two competing cards: the exact nine-character table reconstruction and 
 | theorems/T158-exact-molien-green-spectral-transform.md | T034-exact-2i-character-table.md | Dependencies section names the exact 2I character table |
 | theorems/T159-full-molien-periodic-green.md | T034-exact-2i-character-table.md | Dependencies section identifies T034 as the source of the 2I character data |
 
+### T045 — Individual Rumin zeta poles (1 occurrence)
+
+| Source card | Resolved target | Card-level basis |
+|---|---|---|
+| theorems/T046-hadamard-finite-part-determinants.md | T045-individual-rumin-zeta-poles.md | T046 explicitly states that T045 proved the individual degree-zeta functions have simple poles at the origin |
+
+### T070 — Dirichlet barycentric moments versus circumcentric dual geometry (14 occurrences)
+
+T070 has two competing records: Dirichlet-weighted barycentres/covariances/phase moments, and the oriented circumcentric dual of the spherical icosphere. The source text distinguishes them.
+
+| Source card | Resolved target | Card-level basis |
+|---|---|---|
+| theorems/S003-dirichlet-log-partition-gradient-cumulants.md | T070-dirichlet-barycentric-phase-moments.md | Distinguishes parameter derivatives from physical weighted barycentre, covariance and phase moments |
+| theorems/S004-rgs-seed-fourth-moment-anisotropy.md | T070-dirichlet-barycentric-phase-moments.md | Names the weighted Dirichlet cell covariance |
+| theorems/S010-dirichlet-eta-lambert-series-quadratic-zeta.md | T070-dirichlet-barycentric-phase-moments.md | Distinguishes log-coordinate covariance from T070's physical barycentre and covariance |
+| theorems/T049-ellis-rgs-radial-icosphere-discretization.md | T070-oriented-circumcentric-dual-spherical-icosphere.md | Explicitly cites T070 for the oriented circumcentric dual arc between spherical triangle circumcentres |
+| theorems/T073-unified-football-shell-rgs-prism-limit-program.md | T070-dirichlet-barycentric-phase-moments.md | Describes the shared Dirichlet barycentre and covariance in the shell programme |
+| theorems/T077-bernoulli-gradient-barycentre-gauge-fluid-bridge.md | T070-dirichlet-barycentric-phase-moments.md | Uses the Dirichlet partition function, weighted barycentres, covariance and phase moments |
+| theorems/T078-phase-theta-zeta-barycentric-spectral-bridge.md | T070-dirichlet-barycentric-phase-moments.md | Extends the Dirichlet characteristic function and phase moments |
+| theorems/T079-morandotti-surface-gradient-barycentre-bridge.md | T070-dirichlet-barycentric-phase-moments.md | Uses the cellwise barycentric covariance and Taylor remainder |
+| theorems/T081-morandotti-gamma-euler-barycentric-energy.md | T070-dirichlet-barycentric-phase-moments.md | Invokes Dirichlet/Gamma/Beta normalization, moments and quadrature |
+| theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md | T070-dirichlet-barycentric-phase-moments.md | Dependencies section links directly to the Dirichlet barycentre/covariance card |
+| theorems/T086-discrete-structured-deformation-hodge-seam-energy.md | T070-dirichlet-barycentric-phase-moments.md | Dependencies section links directly to the Dirichlet barycentre/covariance card |
+| theorems/T097-barycentric-kinematic-frank-burgers-law.md | T070-dirichlet-barycentric-phase-moments.md | Dependencies section links directly to T070 for barycentric moments and quadrature |
+| theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md | T070-dirichlet-barycentric-phase-moments.md | Invokes the Dirichlet-weighted barycentric expansion under the stated regularity |
+| theorems/T099-bicircular-annular-deformation-reconstruction.md | T070-dirichlet-barycentric-phase-moments.md | Dependencies section links directly to the Dirichlet barycentres and covariance card |
+
 ## Ambiguous display IDs
 
 Each row lists every current candidate path and every source card that declares the token. No candidate is selected for these 30 colliding tokens. Resolution requires reading the source card's local statement/context and recording an exact target path.
@@ -183,11 +210,11 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 4. If no candidate is supported, preserve the reference as unresolved and document the reason.
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
-**Sixty-four graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
+**Seventy-nine graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
 
 
 ## Edge policy and reconciliation
 
-For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Sixty-four formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Seventy-nine formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
 
-The 109 still-ambiguous occurrences (24 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 64 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 903 edges. Neither edge class certifies a mathematical proof dependency.
+The 94 still-ambiguous occurrences (22 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 79 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 918 edges. Neither edge class certifies a mathematical proof dependency.
