@@ -10,7 +10,7 @@
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
 - 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
-- 36 formerly ambiguous occurrences across `T010`, `T016`, `T021` and `T024` are resolved by explicit source-card context (3 additional tokens).
+- 36 formerly ambiguous occurrences across `T010`, `T016`, `T021` and `T024` are resolved by explicit source-card context (4 additional tokens).
 - 137 occurrences remain ambiguous because 26 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
 - The graph v6.5 contains 341 `declared-dependency-resolved-unique` edges and 36 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
