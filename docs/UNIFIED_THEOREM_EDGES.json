@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v7.0",
+  "schema": "unified-two-repository-theorem-graph/v7.1",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,13 +11,13 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v7.0 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 65 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032; 3 for T033; 7 for T034; 1 for T045). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 108 ambiguous occurrences across 23 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
+    "note": "v7.1 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 79 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032; 3 for T033; 7 for T034; 1 for T045; 14 for T070). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 95 ambiguous occurrences across 22 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 904,
+    "total_edges": 918,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 108,
+    "register_dependency_ambiguities": 95,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
@@ -25,7 +25,7 @@
     "construction_programmes": 1,
     "construction_workstreams": 8,
     "wormhole_programme_edges": 24,
-    "register_dependency_context_resolved": 65
+    "register_dependency_context_resolved": 79
   },
   "nodes": [
     {
@@ -11535,6 +11535,174 @@
       "source_card": "theorems/T046-hadamard-finite-part-determinants.md",
       "target_card": "theorems/T045-individual-rumin-zeta-poles.md",
       "resolution_rationale": "T046 explicitly states that T045 proved the individual degree-zeta functions have simple poles at the origin; this is the individual Rumin zeta-poles record, not the unrelated exact representation certificate.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:S003-dirichlet-log-partition-gradient-cumulants",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/S003-dirichlet-log-partition-gradient-cumulants.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "S.3 explicitly contrasts its Dirichlet-parameter derivatives with T070's physical weighted barycentre, covariance and local phase moments.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:S004-rgs-seed-fourth-moment-anisotropy",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/S004-rgs-seed-fourth-moment-anisotropy.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "S.4 explicitly identifies T070's weighted Dirichlet cell covariance as its cell-level covariance input.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:S010-dirichlet-eta-lambert-series-quadratic-zeta",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/S010-dirichlet-eta-lambert-series-quadratic-zeta.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "S.10 distinguishes the Dirichlet log-coordinate covariance from T070's physical barycentre and covariance.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T049-ellis-rgs-radial-icosphere-discretization",
+      "to": "THM:T070-oriented-circumcentric-dual-spherical-icosphere",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T049-ellis-rgs-radial-icosphere-discretization.md",
+      "target_card": "theorems/T070-oriented-circumcentric-dual-spherical-icosphere.md",
+      "resolution_rationale": "T049 explicitly cites T070 for the oriented circumcentric dual arc between spherical triangle circumcentres.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T073-unified-football-shell-rgs-prism-limit-program",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T073-unified-football-shell-rgs-prism-limit-program.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T073 explicitly describes the shared Dirichlet barycentre and covariance of T070 in its local shell programme.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T077-bernoulli-gradient-barycentre-gauge-fluid-bridge",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T077-bernoulli-gradient-barycentre-gauge-fluid-bridge.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T077 explicitly uses T070's Dirichlet barycentric partition function, weighted barycentres, covariance and phase moments.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T078-phase-theta-zeta-barycentric-spectral-bridge",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T078-phase-theta-zeta-barycentric-spectral-bridge.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T078 explicitly extends T070's Dirichlet characteristic function and phase moments.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T079-morandotti-surface-gradient-barycentre-bridge",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T079-morandotti-surface-gradient-barycentre-bridge.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T079 explicitly uses the T068/T070 cellwise barycentric covariance and Taylor remainder.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T081-morandotti-gamma-euler-barycentric-energy",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T081-morandotti-gamma-euler-barycentric-energy.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T081 explicitly invokes T070's Dirichlet/Gamma/Beta normalization, moments and quadrature.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T082-morandotti-second-order-first-variation-dirichlet-anisotropy",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T082's Dependencies section links directly to the Dirichlet barycentres, covariance and phase-moments card.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T086-discrete-structured-deformation-hodge-seam-energy",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T086's Dependencies section links directly to the Dirichlet barycentres and covariance card.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T097-barycentric-kinematic-frank-burgers-law",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T097's Dependencies section links directly to T070 for barycentric moments and quadrature.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T098-two-circle-positive-gradient-negative-barycentre-duality",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T098 invokes the T068/T070 barycentric expansion and its Dirichlet-weighted covariance under the stated regularity.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T099-bicircular-annular-deformation-reconstruction",
+      "to": "THM:T070-dirichlet-barycentric-phase-moments",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T070",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
+      "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+      "resolution_rationale": "T099's Dependencies section explicitly links to the Dirichlet barycentres and covariance card.",
       "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
