@@ -86,11 +86,11 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 4. If no candidate is supported, preserve the reference as unresolved and document the reason.
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
-**No graph edge was added or upgraded by this audit.** The historical v5 imported dependency counts remain historical and are not substituted for these current token counts.
+**Seven graph edges were added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
 
 
 ## Edge policy and reconciliation
 
-For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it proves only unique metadata resolution, not mathematical dependency.
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Seven formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
 
 The 166 still-ambiguous occurrences (28 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 7 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 846 edges. Neither edge class certifies a mathematical proof dependency.
