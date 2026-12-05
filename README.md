@@ -16,8 +16,8 @@ This repository develops finite mathematical constructions and computational aud
 
 ## Live cross-repository inventory audit
 
-- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v8.0 graph contains 442 nodes / 683 edges: 185 exact-path explicit dependency references plus 498 other typed edges. The former 422 full-text/context-resolved dependency edges have been retired; zero explicit references are ambiguous and three T095 references remain unresolved. The 185 edges are provenance only, not proof implications.
-- [Corrected explicit dependency-path audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) — 188 declared references, 185 exact paths, zero ambiguous and three unresolved T095 references; the earlier broad ID scan is explicitly superseded.
+- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v8.0 graph contains 442 nodes / 683 edges: 185 exact-path explicit dependency references plus 498 other typed edges. The former 422 full-text/context-resolved dependency edges have been retired; zero explicit references are ambiguous and the former T095 references now resolve to T094 and its fixture. The 185 edges are provenance only, not proof implications.
+- [Corrected explicit dependency-path audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) — 185 declared references, all 185 exact paths, zero ambiguous and zero unresolved references; the former T095 adapter is implemented in T094 and its fixture; the earlier broad ID scan is explicitly superseded.
 - [Primary explicit-dependency implementation](https://github.com/fabianleonaressi95/theorem/pull/1010) — header-only dependency parsing, exact path references, and regenerated primary CSV (open draft).
 
 ## T161 programme-wide geometric integration
