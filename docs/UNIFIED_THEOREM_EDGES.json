@@ -11,7 +11,7 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v8.0 explicit dependency-path reconciliation against primary theorem PR #1010, branch fix/register-explicit-dependency-paths-2026-12-05, audit source commit eb5acdf8fcf260c7b2a740950207a8eb86d832fb. The 422 v7.2 dependency edges derived from full-text T### extraction or later display-ID context guessing have been removed. They are replaced by 185 edges sourced only from explicit card-header dependency metadata and resolved to exact theorem paths. Three T095 declarations remain unresolved and unlinked. All 498 non-dependency edges are preserved. Exact-path provenance does not assert proof implication. The source PR #1010 remains open-draft; the companion graph therefore records the proposed explicit-header audit pending merge into primary main. The 27 formerly branch-proposal or unregistered-at-audit primary nodes have been reclassified as live-main-registered using the 311-row primary register; their graph IDs now use canonical filename-stem record keys. Their topic/hub assignment remains unclassified where no reviewed classification exists.",
+    "note": "v8.0 explicit dependency-path reconciliation against primary theorem PR #1010, branch fix/register-explicit-dependency-paths-2026-12-05, audit source commit eb5acdf8fcf260c7b2a740950207a8eb86d832fb. The 422 v7.2 dependency edges derived from full-text T### extraction or later display-ID context guessing have been removed. They are replaced by 185 edges sourced only from explicit card-header dependency metadata and resolved to exact theorem paths. Three T095 declarations remain unresolved and unlinked. All 498 non-dependency edges are preserved. Exact-path provenance does not assert proof implication. The source PR #1010 remains open-draft; the companion graph therefore records the proposed explicit-header audit pending merge into primary main. The 27 formerly branch-proposal or unregistered-at-audit primary nodes have been reclassified as live-main-registered using the 311-row primary register; their graph IDs now use canonical filename-stem record keys. Their topic/hub assignment remains unclassified where no reviewed classification exists. Latest source PR head a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb fixes a malformed resolver signature and duplicate resolver/index logic found by a later rebuild workflow; replacement workflow #47552420215 is in progress.",
     "total_nodes": 442,
     "total_edges": 683,
     "companion_formal_suite_records": 51,
@@ -10687,6 +10687,9 @@
       "preserved_non_dependency_edges": 498,
       "edge_policy": "Explicit source-header path provenance only; no logical implication, necessity, or proof-use claim."
     },
-    "primary_live_nodes_reclassified": 27
+    "primary_live_nodes_reclassified": 27,
+    "primary_source_pr_head": "a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb",
+    "primary_source_pr_latest_workflow_run": 47552420215,
+    "primary_source_pr_latest_workflow_status": "in_progress"
   }
 }
