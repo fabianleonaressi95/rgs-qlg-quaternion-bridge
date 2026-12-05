@@ -42,7 +42,7 @@ The T094 evidence boundary is preserved: the fixture contains prescribed benchma
 ## Validation
 
 - Primary workflow [#47552869691](https://github.com/fabianleonaressi95/theorem/actions/runs/47552869691): success.
-- Companion workflow [#47553507332](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553507332): success on the 442-node / 683-edge / 185-exact-edge graph snapshot. Final documentation-sync run [#47553918208](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553918208) is still in progress.
+- Companion workflow [#47553507332](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553507332): success on the 442-node / 683-edge / 185-exact-edge graph snapshot. Subsequent documentation-only updates are awaiting their own workflow completion.
 - 8 tests passed.
 - Audit: 311 cards, 185 declarations, 185 exact-path resolutions, zero ambiguous and zero unresolved.
 - Register checker: 0 errors and 70 warnings; remaining warnings are pre-existing source-reference / duplicate-display-ID diagnostics.
