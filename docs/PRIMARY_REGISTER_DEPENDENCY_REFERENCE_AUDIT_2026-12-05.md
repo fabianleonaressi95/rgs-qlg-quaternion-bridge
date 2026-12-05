@@ -17,7 +17,7 @@
 
 ## Context-resolved display IDs (v6.3)
 
-The following seven occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
+The following 23 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
 
 | Token | Source card | Resolved target | Card-level reason |
 |---|---|---|---|
