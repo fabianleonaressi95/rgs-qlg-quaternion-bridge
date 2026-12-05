@@ -10,14 +10,14 @@
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
 - 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
-- 23 formerly ambiguous occurrences across `T010`, `T016` and `T021` are resolved by explicit source-card context (3 additional tokens).
-- 150 occurrences remain ambiguous because 27 tokens map to multiple current card paths.
+- 34 formerly ambiguous occurrences across `T010`, `T016`, `T021` and `T024` are resolved by explicit source-card context (3 additional tokens).
+- 139 occurrences remain ambiguous because 26 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
-- The graph v6.3 contains 341 `declared-dependency-resolved-unique` edges and 23 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
+- The graph v6.4 contains 341 `declared-dependency-resolved-unique` edges and 34 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
 
-## Context-resolved display IDs (v6.3)
+## Context-resolved display IDs (v6.4)
 
-The following 23 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
+The following 34 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
 
 | Token | Source card | Resolved target | Card-level reason |
 |---|---|---|---|
@@ -53,6 +53,24 @@ The sixteen source cards below all refer to the Rumin spectral/Molien/torsion re
 | theorems/T035-exact-binary-icosahedral-model.md | T021/T034 conjugacy-class convention for the 2I Rumin calculation |
 | theorems/T036-explicit-2i-irreducible-models.md | Irreducible models selected using T021's Molien multiplicities |
 | theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md | Explicit Dependencies section names T021's 2I Molien covariants |
+
+### T024 — Rumin operator/projector records (11 occurrences)
+
+T024 is duplicated in the theorem tree: one card proves the Reynolds-projector/equivariance result, the other proves the dimension-three Kitaoka/Rumin–Seshadri operator and torsion-convention match. The source context distinguishes them as follows.
+
+| Source card | Resolved target | Card-level basis |
+|---|---|---|
+| theorems/T021-rumin-analytic-torsion-2I.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly links the operator and torsion-convention identification |
+| theorems/T022-eventual-hurwitz-rumin-2I.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly says operator-level convention matching is treated in T024 |
+| theorems/T025-rumin-middle-degree-blocks.md | T024-reynolds-intertwiners-rumin-2I.md | Explicit Base line names the t024-rumin-reynolds-intertwiners branch |
+| theorems/T028-nine-twist-torsion-closure.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly describes the 3D Kitaoka/Rumin–Seshadri operator and torsion-convention match |
+| theorems/T029-rumin-gram-matrices-2i.md | T024-reynolds-intertwiners-rumin-2I.md | References section names the Reynolds-projector/equivariance theorem |
+| theorems/T030-rumin-polar-factorization.md | T024-reynolds-intertwiners-rumin-2I.md | References section names the Reynolds-projector/equivariance theorem |
+| theorems/T031-rumin-2i-equivariance.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly identifies T024 as the operator/torsion-convention matching theorem |
+| theorems/T032-2i-irrep-molien-projectors.md | T024-reynolds-intertwiners-rumin-2I.md | Isotypic-projector interface cites the Reynolds-projector input |
+| theorems/T033-2i-exact-matrix-units.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly states T024 closes the 3D operator/torsion-convention comparison |
+| theorems/T033-equivariant-rumin-torsion-synthesis.md | T024-rumin-kitaoka-operator-matching-3d.md | Explicitly assigns the dimension-three operator/torsion-convention identification to T024 |
+| theorems/T034-explicit-2i-representations.md | T024-rumin-kitaoka-operator-matching-3d.md | Lists T024 as the inherited dimension-three operator identification |
 
 ## Ambiguous display IDs
 
@@ -109,11 +127,11 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 4. If no candidate is supported, preserve the reference as unresolved and document the reason.
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
-**Twenty-three graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
+**Thirty-four graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
 
 
 ## Edge policy and reconciliation
 
-For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Twenty-three formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Thirty-four formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
 
-The 150 still-ambiguous occurrences (27 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 23 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 862 edges. Neither edge class certifies a mathematical proof dependency.
+The 139 still-ambiguous occurrences (26 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 34 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 873 edges. Neither edge class certifies a mathematical proof dependency.
