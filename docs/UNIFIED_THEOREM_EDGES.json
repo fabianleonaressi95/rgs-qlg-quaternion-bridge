@@ -1,18 +1,18 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v5",
+  "schema": "unified-two-repository-theorem-graph/v6",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
   ],
   "coverage": {
-    "theorem_markdown_records": 284,
+    "theorem_markdown_records": 311,
     "companion_catalogue_entries": 14,
     "topic_hubs": 8,
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "284 primary main-tree theorem records plus five proposed theorem records on the primary open PR branch (T146–T149 and T161), all 51 formal suite records, and 306 unique dependency declarations from the primary generated register added as explicitly unreviewed/provisional edges. The register covers only 280 of the 284 main theorem files; four T157–T160 records are absent. A further 101 dependency tokens are ambiguous because of duplicate display IDs, and three do not resolve. Six direct T161 interface edges remain separately reviewed and caveated. The original 54 reviewed direct crosswalk arrows are preserved. Ten canonical programme-family nodes (Q6, GOLDEN, IVM, CELL, REP, SPACETIME, ANALYSIS, DYNAMICS, ARITH, MORPH) and eight discrete-geometry interface nodes have been added. Family-interface edges are architectural, not proof implications. Sixteen record-to-family interfaces are based on inspected theorem cards and remain non-proof classifications. The detailed bridge and literature baseline are in the primary repository's TEN_FAMILY_DISCRETE_DIFFERENTIAL_GEOMETRY_PHYSICS_BRIDGE_2026-11-27.md. Unified PSU–RGS–Anti-Twin wormhole construction added as one companion-document node with eight open workstream nodes (Q6 4D resolution, two-sheet throat, coframe, Cartan transport, action, wormhole/ER limit, spinorial transport, solution convergence). Its programme/dependency/interface edges are explicitly non-proof and do not promote T161/T148/T149 or any open task.",
-    "total_nodes": 420,
+    "note": "v6 inventory overlay: 311 live primary-main theorem Markdown records. The 27 records absent from the prior v5 graph are added as isolated theorem-record nodes with explicit unclassified status; no thematic hub or dependency edge is inferred for them. The 14 catalogue entries overlap the theorem/suite corpus and are not additive. The 51 companion formal-suite records remain separate. The 804 historical v5 edges are preserved byte-for-byte; imported dependency declarations remain provisional and are not proof implications. The prior 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens describe the historical register snapshot only and require a fresh audit against the regenerated 311-path register before being called current. The 54 reviewed direct crosswalk arrows and all other existing edges are preserved without reclassification.",
+    "total_nodes": 442,
     "total_edges": 804,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 5,
@@ -3214,6 +3214,182 @@
       "role": "Stability, compactness and identification of continuum critical points",
       "status": "open-work-package",
       "source": "docs/UNIFIED_PSU_RGS_ANTITWIN_WORMHOLE_IMPLEMENTATION_2026-11-28.md"
+    },
+    {
+      "id": "THM:Q6-hexagram-cubical-betti-bridge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6-hexagram-cubical-betti-bridge.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T016-nielsen-ninomiya",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T016-nielsen-ninomiya.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T113J-icosahedral-phonon-phason-green-operator",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T113J-icosahedral-phonon-phason-green-operator.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T156-h4-600cell-molien-green-comparison",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T156-h4-600cell-molien-green-comparison.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T157-2i-cayley-600cell-exact-spectrum",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T158-c6-subgroups-and-restrictions",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T158-c6-subgroups-and-restrictions.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T158-exact-molien-green-spectral-transform",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T158-exact-molien-green-spectral-transform.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T159-full-molien-periodic-green",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T159-full-molien-periodic-green.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T160-covariant-gradient-galerkin",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-covariant-gradient-galerkin.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T160-covariant-whitney-commuting-defect",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-covariant-whitney-commuting-defect.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T160-vesica-frame-naturality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-vesica-frame-naturality.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T162-q6-barycentric-gradient-lorentzian-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T162-q6-barycentric-gradient-lorentzian-lift.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T162-refined-covariant-whitney-commuting-defect",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T162-refined-covariant-whitney-commuting-defect.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T163-q6-golden-cut-project-lorentzian-4complex",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T163-q6-golden-cut-project-lorentzian-4complex.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T164-quaternionic-three-branch-spin-resolution",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T164-quaternionic-three-branch-spin-resolution.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T165-biquaternionic-lorentzian-spin-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T165-biquaternionic-lorentzian-spin-lift.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T166-q6-vertex-link-pl-obstruction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T166-q6-vertex-link-pl-obstruction.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T167-q6-square-complex-4d-handlebody-thickening",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T167-q6-square-complex-4d-handlebody-thickening.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T168-q6-deterministic-square-attaching-words",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T168-q6-deterministic-square-attaching-words.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T169-q6-lorentzian-sl2c-cartan-links",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:T170-q6-4skeleton-homological-manifold-obstruction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
+    },
+    {
+      "id": "THM:gauss_phase_cyclotomic_intersection_q5_q7_q13",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/number_theory/gauss_phase_cyclotomic_intersection_q5_q7_q13.md",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     }
   ],
   "edges": [
