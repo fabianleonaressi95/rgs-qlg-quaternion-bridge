@@ -20,6 +20,7 @@
 | Companion master catalogue | 14 | Overlapping summaries; not 14 additive theorems |
 | Unified graph nodes | 442 | Theorem records, suite records, catalogue entries, hubs and supporting nodes |
 | Unified graph edges | 683 | 185 explicit dependency-path edges plus 498 other typed edges |
+| Previously unregistered theorem nodes reclassified | 27 | Live-main-registered with canonical filename-stem graph IDs; topic assignments remain unclassified where not reviewed |
 
 ## Explicit dependency audit — corrected method
 
