@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v7.1",
+  "schema": "unified-two-repository-theorem-graph/v7.2",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,13 +11,13 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v7.1 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 79 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032; 3 for T033; 7 for T034; 1 for T045; 14 for T070). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 94 ambiguous occurrences across 22 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
+    "note": "v7.2 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 81 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032; 3 for T033; 7 for T034; 1 for T045; 14 for T070; 2 for T071). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 92 ambiguous occurrences across 21 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 918,
+    "total_edges": 920,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 94,
+    "register_dependency_ambiguities": 92,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
@@ -25,7 +25,7 @@
     "construction_programmes": 1,
     "construction_workstreams": 8,
     "wormhole_programme_edges": 24,
-    "register_dependency_context_resolved": 79
+    "register_dependency_context_resolved": 81
   },
   "nodes": [
     {
@@ -11703,6 +11703,30 @@
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
       "resolution_rationale": "T099's Dependencies section explicitly links to the Dirichlet barycentres and covariance card.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:M2-minkowski-q6-one-axis-reflection",
+      "to": "THM:T071-q6-cubical-topological-synchronization-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T071",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/M2-minkowski-q6-one-axis-reflection.md",
+      "target_card": "theorems/T071-q6-cubical-topological-synchronization-audit.md",
+      "resolution_rationale": "The source explicitly orients the Q6 cubical edges and squares as in the Q6 chain-complex/Anti-Twin synchronization audit.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T073-unified-football-shell-rgs-prism-limit-program",
+      "to": "THM:T071-q6-cubical-topological-synchronization-audit",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T071",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T073-unified-football-shell-rgs-prism-limit-program.md",
+      "target_card": "theorems/T071-q6-cubical-topological-synchronization-audit.md",
+      "resolution_rationale": "The source's T071 summary explicitly names the Q6 cubical chain identities, Anti-Twin chain-map identities and truncated-2-skeleton ranks/Betti numbers.",
       "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
