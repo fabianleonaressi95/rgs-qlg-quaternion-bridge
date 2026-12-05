@@ -1,6 +1,6 @@
 # Explicit dependency-path reconciliation — 5 December 2026
 
-**Primary source:** [theorem PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), follow-up to merged PR #1010; branch `fix/register-explicit-dependency-paths-2026-12-05`, successful audit snapshot `a44ac2a1a279110df7d673bf42093ef0afa0a847`.
+**Primary source:** [theorem PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), follow-up to merged PR #1010; branch `fix/register-explicit-dependency-paths-2026-12-05`, successful audit snapshot `a44ac2a1a279110df7d673bf42093ef0afa0a847`, generated register commit `a534d3c41ca325a6f4a88793b844fa11d1020fd3`.
 
 ## Corrected audit
 
