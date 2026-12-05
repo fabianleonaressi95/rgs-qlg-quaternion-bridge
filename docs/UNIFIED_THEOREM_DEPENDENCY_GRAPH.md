@@ -204,7 +204,7 @@ The current primary header audit contains 188 references: 185 resolve to exact t
 
 The previous v7.2 layer's 341 unique-ID edges and 81 context-resolved edges (422 total) was built from the full-text ID scan and is therefore retired. Those 422 edges have been removed. The other 498 thematic, classification, implementation and cross-repository edges are preserved unchanged. The resulting v8.0 graph contains **442 nodes and 683 edges**.
 
-The three unresolved `T095` declarations occur in S011 (within its inclusive T091–T107 range), T096, and T097 (within its T093–T095 range). No neighbouring card is substituted. Recovery from repository history or an explicit deleted/superseded decision is required.
+The three unresolved `T095` declarations occur in S011 (within its inclusive T091–T107 range), T096, and T097 (within its T093–T095 range). No neighbouring card is substituted. The 27 theorem nodes formerly labelled unregistered/branch-proposal are now marked live-main-registered and keyed by their canonical filename stems; their topic/hub assignments remain unclassified unless separately reviewed. Recovery from repository history or an explicit deleted/superseded decision is required.
 
 Validation: primary workflow [#47551630898](https://github.com/fabianleonaressi95/theorem/actions/runs/47551630898) succeeded, with 8 tests passed, 0 register-checker errors and 73 warnings. The three dependency warnings are the unresolved T095 references; remaining warnings are pre-existing source-reference/duplicate-ID diagnostics.
 
