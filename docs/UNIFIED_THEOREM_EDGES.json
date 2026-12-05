@@ -10085,7 +10085,7 @@
     "declared_dependency_edges_provisional": 306,
     "ambiguous_dependency_tokens": 101,
     "unresolved_dependency_tokens": 3,
-    "note": "The primary register rebuild PR #981 is merged on main. The 311-card theorem inventory is fully registered in both CSV and Markdown with exact path-set parity. This repairs register coverage only; historical v5 graph edges and provisional dependency declarations are not promoted or rewritten.",
+    "note": "The primary register rebuild PR #981 is merged on main. The 311-card theorem inventory is fully registered in both CSV and Markdown with exact path-set parity. A fresh read-only dependency-token audit finds 517 raw references, 146 distinct display IDs, 30 ambiguous IDs and one unresolved ID (T095); no graph edges are inferred from these counts. Historical v5 graph edges and provisional dependency declarations are not promoted or rewritten.",
     "primary_register_rebuild": {
       "pull_request": 981,
       "branch": "fix/regenerate-theorem-register-2026-12-05",
@@ -10104,6 +10104,56 @@
       "check_errors": 0,
       "check_warnings": 73,
       "committed_register_up_to_date": true
+    },
+    "register_dependency_reaudit": {
+      "source_commit": "457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_cards": 311,
+      "raw_dependency_references": 517,
+      "distinct_display_id_tokens": 146,
+      "uniquely_resolved_tokens": 115,
+      "ambiguous_display_id_tokens": 30,
+      "ambiguous_display_ids": [
+        "T010",
+        "T016",
+        "T021",
+        "T024",
+        "T030",
+        "T032",
+        "T033",
+        "T034",
+        "T045",
+        "T070",
+        "T071",
+        "T099",
+        "T113",
+        "T124",
+        "T129",
+        "T134",
+        "T137",
+        "T143",
+        "T146",
+        "T147",
+        "T148",
+        "T149",
+        "T154",
+        "T155",
+        "T156",
+        "T157",
+        "T158",
+        "T159",
+        "T160",
+        "T162"
+      ],
+      "unresolved_display_id_tokens": 1,
+      "unresolved_display_ids": [
+        "T095"
+      ],
+      "unresolved_referenced_by": [
+        "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
+        "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
+        "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md"
+      ],
+      "graph_edge_policy": "No new edge inferred; ambiguous IDs require full-path/card-context review; T095 remains unresolved."
     }
   }
 }
