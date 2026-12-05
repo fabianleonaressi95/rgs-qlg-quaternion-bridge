@@ -4,7 +4,7 @@
 
 ## Immutable source snapshots
 
-- Primary `fabianleonaressi95/theorem` main commit: `e2c894ed4d45774b0e5d549857a008bf7bbc45cc`.
+- Primary `fabianleonaressi95/theorem` main commit: `ce9d49c101b80774f4dd7f75b00761f83a56c5da`.
 - Companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` main commit: `7842c60ff2cf6ce5554fe6d6c528355545293489`.
 
 ## Current corpus layers
@@ -12,7 +12,7 @@
 | Layer | Count | Interpretation |
 |---|---:|---|
 | Primary `theorems/**/*.md` | **311** | Live Markdown cards on primary main |
-| Primary generated `THEOREM_MASTER_REGISTER.md` | **284 unique paths** | Existing generated register snapshot |
+| Primary generated `THEOREM_MASTER_REGISTER.md` on main | **284 unique paths** | Main still awaits the register rebuild PR |
 | Primary live cards missing from that register | **27** | Exact paths listed in the linked cross-repository ledger |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
@@ -36,11 +36,11 @@ The graph's 284 primary count is now stale: the 4-December primary main tree has
 
 ## Exact primary register gap
 
-The primary human-readable register has 284 unique file paths, while the live primary theorem tree has 311 Markdown files. The exact 27 missing paths and the 51-row companion evidence matrix are recorded in the [cross-repository theorem and law coverage ledger](https://github.com/fabianleonaressi95/theorem/blob/paper/q6-discrete-laws-synthesis-2026-12-04/manuscripts/Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md).
+The primary main register still has 284 unique paths against 311 live theorem files. A separate primary rebuild branch and draft PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) now contains 311 unique paths, with zero missing paths and exact CSV/Markdown parity. The 27 paths and the 51-row companion evidence matrix are recorded in the [cross-repository theorem and law coverage ledger](https://github.com/fabianleonaressi95/theorem/blob/fix/regenerate-theorem-register-2026-12-05/manuscripts/Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md).
 
 ## Required regeneration protocol
 
-1. Regenerate the primary `THEOREM_MASTER_REGISTER.md/.csv` from the exact 4-December tree. Validate 311 unique file paths, zero duplicate path rows and complete coverage.
+1. **Register rebuild pending merge:** primary PR #981 has regenerated both outputs from the 311 live paths and verified one CSV header, 311 unique rows in both formats, and exact path parity. Re-check after merge.
 2. Rebuild the graph v6 from full path-stable primary keys. Do not key by reused display IDs alone.
 3. Re-resolve the 306 imported declarations; keep the 101 ambiguous and 3 unresolved tokens unresolved until card-level review.
 4. Preserve all 51 S-suite records and their evidence-matrix rows. A test path is not a CI pass; a passing test is not a mathematical proof.
@@ -52,9 +52,9 @@ No proof status, CI status or theorem dependency has been promoted by this inven
 
 ## Generated-register integrity defect
 
-The primary human-readable Markdown register has 564 table rows but 284 unique theorem paths, indicating that two generated tables were concatenated. The CSV has two concatenated headers (18-column legacy and 19-column current) and 564 data rows; the union contains the same 284 unique theorem paths. This is not a valid single-generation output. The current primary generator writes one 19-column schema in overwrite mode. Regenerate both files from the current 311-file tree; require exactly one header, one row per path, 311 unique paths and parity between Markdown/CSV.
+The original primary main outputs were concatenated: Markdown 564 table rows / 284 unique paths; CSV two headers (18-column legacy and 19-column current) / 564 data rows / 284 unique paths. Primary PR #981 replaces them on its branch with a single 19-column CSV header and 311 unique paths in each format, with exact CSV/Markdown parity. Main awaits merge; no status promotion or graph-v5 rewrite is implied.
 
 
 ## Article-side proof integration update
 
-The primary repository's open draft PR [#941](https://github.com/fabianleonaressi95/theorem/pull/941) now carries article version 0.7. Its Appendix I transcribes companion suite S14 (rank-at-most-three pullback metric), S17 (flat periodic P1 Mosco M1/M2 proof) and S46 (finite Green–Kubo spectral-projector integral). The curved RGS Mosco limit and physical viscosity remain explicitly open; the stationary OU interpretation additionally requires the Lyapunov covariance equation.
+The primary repository's PR [#941](https://github.com/fabianleonaressi95/theorem/pull/941) merged on 5 December 2026 and carries article version 0.7. Its Appendix I transcribes companion suite S14 (rank-at-most-three pullback metric), S17 (flat periodic P1 Mosco M1/M2 proof) and S46 (finite Green–Kubo spectral-projector integral). The curved RGS Mosco limit and physical viscosity remain explicitly open; the stationary OU interpretation additionally requires the Lyapunov covariance equation.
