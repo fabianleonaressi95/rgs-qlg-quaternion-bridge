@@ -198,7 +198,7 @@ The primary main snapshot `e2c894ed4d45774b0e5d549857a008bf7bbc45cc` contains 31
 
 ## v8.1 explicit dependency-path reconciliation
 
-The primary source for this graph layer is the open primary [PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), follow-up to merged PR #1010, branch `fix/register-explicit-dependency-paths-2026-12-05`, audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`. The updated generator reads only explicit header metadata; it no longer treats every `T###` occurrence in the body as a dependency.
+The primary source for this graph layer is the open primary [PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), follow-up to merged PR #1010, branch `fix/register-explicit-dependency-paths-2026-12-05`, audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`. The generated CSV register is pinned to commit `a534d3c41ca325a6f4a88793b844fa11d1020fd3`. The updated generator reads only explicit header metadata; it no longer treats every `T###` occurrence in the body as a dependency.
 
 The current primary header audit contains 185 references: all 185 resolve to exact theorem paths, with zero ambiguous and zero unresolved references. The 185 exact source-to-target paths are represented as `explicit-dependency-exact-path` edges. Each stores the source and target card paths and carries an explicit caveat: this is source-declared provenance, not proof that the source theorem logically entails, needs, or invokes the target.
 
