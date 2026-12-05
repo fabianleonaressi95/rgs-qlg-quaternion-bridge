@@ -47,7 +47,9 @@ No T095 card exists in the current 311-card primary tree. Three declarations rem
 2. `theorems/T096-airy-strain-holonomy-nonidentifiability.md` — explicitly identifies T095 as the Morandotti two-core source adapter;
 3. `theorems/T097-barycentric-kinematic-frank-burgers-law.md` — included in the T093–T095 Cartan/two-core range.
 
-No nearby card is substituted. Recovery from repository history or an explicit deleted/superseded decision is required.
+Historical cross-check: merged [PR #167](https://github.com/fabianleonaressi95/theorem/pull/167), although titled “T095”, changed only the T094 workflow, a prescribed two-core benchmark fixture, the SE(2) audit script and the T094 theorem card. It did not create a T095 card. Merged [PR #169](https://github.com/fabianleonaressi95/theorem/pull/169) added T097 and references the T093–T095 range, but likewise did not add T095. Thus the PR title is not a valid substitute for a theorem record.
+
+No nearby card is substituted. The three declarations remain unresolved pending recovery of a genuine T095 source card or an explicit author decision to retire/rename the reference.
 
 ## Validation
 
