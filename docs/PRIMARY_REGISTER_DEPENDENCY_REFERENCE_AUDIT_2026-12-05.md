@@ -2,20 +2,21 @@
 
 **Source:** primary repository `main`, commit `457179eed08f2f958a34cbce4f918616170a8cc0`, generated register `docs/THEOREM_MASTER_REGISTER.csv`.
 
-**Purpose:** expose display-ID collisions and unresolved references without guessing target records or creating graph edges. This is a metadata audit, not a proof-dependency certification.
+**Purpose:** resolve register-declared dependency display IDs against the complete current primary card inventory. Unique matches are recorded as declaration-provenance edges; collisions and missing IDs remain unlinked. This is a metadata audit, not a proof-dependency certification.
 
 ## Summary
 
 - 311 source theorem cards.
-- 517 raw dependency references across the cards.
+- 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
-- 115 tokens resolve to exactly one current card path.
-- 30 tokens are ambiguous because multiple current cards share the same display ID.
-- 1 token (`T095`) has no matching card in the current theorem tree.
+- 341 occurrences resolve to exactly one current card path (115 distinct uniquely resolving tokens).
+- 173 occurrences are ambiguous because 30 tokens map to multiple current card paths.
+- 3 occurrences of `T095` have no matching card in the current theorem tree.
+- The graph v6.1 contains 341 `declared-dependency-resolved-unique` edges with exact source and target paths. These are declared-reference provenance only, not proof implications.
 
 ## Ambiguous display IDs
 
-Each row lists every current candidate path and every source card that declares the token. The audit deliberately does not choose a candidate. Resolution requires reading the source card's local statement/context and recording an exact target path.
+Each row lists every current candidate path and every source card that declares the token. No candidate is selected for these 30 colliding tokens. Resolution requires reading the source card's local statement/context and recording an exact target path.
 
 | Token | Candidate target paths | Source cards declaring token |
 |---|---|---|
@@ -69,3 +70,10 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
 **No graph edge was added or upgraded by this audit.** The historical v5 imported dependency counts remain historical and are not substituted for these current token counts.
+
+
+## Edge policy and reconciliation
+
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it proves only unique metadata resolution, not mathematical dependency.
+
+The 173 ambiguous occurrences (30 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 839 edges. Before any ambiguous reference can become an edge, its source card must be read and the intended target recorded by full path; the target cannot be inferred from display ID alone.
