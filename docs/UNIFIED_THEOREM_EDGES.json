@@ -10690,7 +10690,8 @@
     "primary_live_nodes_reclassified": 27,
     "primary_source_pr_head": "a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb",
     "primary_source_pr_latest_workflow_run": 47552420215,
-    "primary_source_pr_latest_workflow_status": "in_progress",
-    "primary_source_audit_snapshot": "eb5acdf8fcf260c7b2a740950207a8eb86d832fb"
+    "primary_source_pr_latest_workflow_status": "success",
+    "primary_source_audit_snapshot": "eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+    "primary_source_pr_latest_workflow_conclusion": "success"
   }
 }
