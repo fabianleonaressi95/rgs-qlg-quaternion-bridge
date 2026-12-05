@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v7.2",
+  "schema": "unified-two-repository-theorem-graph/v8.0",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,7 +11,7 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v8.0 explicit dependency-path reconciliation against primary PR #1010 branch fix/register-explicit-dependency-paths-2026-12-05 (source commit eb5acdf8fcf260c7b2a740950207a8eb86d832fb). The 422 v7.2 dependency edges derived from full-text T### extraction or later display-ID context guessing have been removed. They are replaced by 185 edges sourced only from explicit card-header dependency metadata and resolved to exact theorem paths. Three T095 declarations remain unresolved and unlinked. All 498 non-dependency edges are preserved. Exact-path provenance does not assert proof implication.",
+    "note": "v8.0 explicit dependency-path reconciliation against primary theorem PR #1010, branch fix/register-explicit-dependency-paths-2026-12-05, audit source commit eb5acdf8fcf260c7b2a740950207a8eb86d832fb. The 422 v7.2 dependency edges derived from full-text T### extraction or later display-ID context guessing have been removed. They are replaced by 185 edges sourced only from explicit card-header dependency metadata and resolved to exact theorem paths. Three T095 declarations remain unresolved and unlinked. All 498 non-dependency edges are preserved. Exact-path provenance does not assert proof implication. The source PR #1010 remains open-draft; the companion graph therefore records the proposed explicit-header audit pending merge into primary main.",
     "total_nodes": 442,
     "total_edges": 683,
     "companion_formal_suite_records": 51,
@@ -8873,7 +8873,7 @@
       "edges": 804,
       "primary_records": 284
     },
-    "note": "The primary main register inventory has 311 unique paths. Primary PR #1010 carries the canonical explicit-dependency generator and regenerated CSV. The former full-text mention scan (517/146/30/1) was not a dependency audit and is superseded. Current explicit header audit: 188 declared references, 185 exact-path resolutions, zero ambiguities, and three unresolved T095 references. The companion graph uses only the 185 exact-path provenance edges; no proof implications are asserted.",
+    "note": "Primary main remains at commit 457179eed08f2f958a34cbce4f918616170a8cc0 with 311 theorem cards. Primary PR #1010 (open draft) carries the proposed explicit-dependency generator and regenerated CSV on branch fix/register-explicit-dependency-paths-2026-12-05. The former full-text mention scan (517/146/30/1) was not a dependency audit and is superseded. Proposed explicit header audit: 188 declared references, 185 exact-path resolutions, zero ambiguities, and three unresolved T095 references. The companion v8.0 graph uses only the 185 exact-path provenance edges; no proof implications are asserted. These dependency counts are from the unmerged source branch, not yet primary main.",
     "primary_register_rebuild": {
       "pull_request": 981,
       "branch": "fix/regenerate-theorem-register-2026-12-05",
