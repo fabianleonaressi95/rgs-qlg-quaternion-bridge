@@ -67,3 +67,28 @@ The primary repository's PR [#941](https://github.com/fabianleonaressi95/theorem
 - Total graph nodes: 442; total edges: 804.
 - Edge delta from v5: **0**. All 804 historical edges are retained; no dependency or thematic edge was invented for the 27 records missing from the v5 primary-main layer.
 - The 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens are still historical-register metadata. They are not certified against the regenerated 311-path register and must not be presented as current v6 edge counts.
+
+## Fresh dependency-token audit against the regenerated register
+
+A read-only re-audit was run against the 311-row primary CSV on main commit `457179eed08f2f958a34cbce4f918616170a8cc0`. It reads the generator's `dependencies` column and resolves each display-ID token against the current 311 card IDs; it does not infer a target when a display ID is reused.
+
+| Measure | Result |
+|---|---:|
+| Source theorem cards | 311 |
+| Raw dependency references across cards | 517 |
+| Distinct dependency display-ID tokens | 146 |
+| Tokens resolving to exactly one current card | 115 |
+| Ambiguous tokens (multiple current card paths) | 30 |
+| Unresolved tokens (no current card path) | 1 |
+
+The 30 ambiguous display IDs are: `T010`, `T016`, `T021`, `T024`, `T030`, `T032`, `T033`, `T034`, `T045`, `T070`, `T071`, `T099`, `T113`, `T124`, `T129`, `T134`, `T137`, `T143`, `T146`, `T147`, `T148`, `T149`, `T154`, `T155`, `T156`, `T157`, `T158`, `T159`, `T160`, `T162`. These cannot be mapped to a unique theorem card using the display ID alone; they require source-card context and full-path review.
+
+The unresolved token is `T095`. It is referenced by:
+- `T096-airy-strain-holonomy-nonidentifiability`;
+- `T097-barycentric-kinematic-frank-burgers-law`;
+- `T098-two-circle-positive-gradient-negative-barycentre-duality`.
+
+No `T095` card exists in the current 311-card primary theorem tree. Do not silently substitute a nearby ID or a similarly named card.
+
+These are dependency-*reference* counts, not graph-edge counts. The historical 306 imported dependency arrows, 101 ambiguous tokens and 3 unresolved tokens in v5 describe the older 284-record register snapshot and are not current measurements. The 804-edge graph remains unchanged until every ambiguous and unresolved reference is reviewed against its source card and exact target path. No dependency edge has been added or upgraded by this audit.
+
