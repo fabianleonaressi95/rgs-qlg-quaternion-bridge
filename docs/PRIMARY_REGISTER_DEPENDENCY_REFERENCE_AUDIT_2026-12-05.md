@@ -9,10 +9,27 @@
 - 311 source theorem cards.
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
-- 341 occurrences resolve to exactly one current card path (115 distinct uniquely resolving tokens).
-- 173 occurrences are ambiguous because 30 tokens map to multiple current card paths.
+- 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
+- 7 formerly ambiguous occurrences across `T010` and `T016` are resolved by explicit source-card context (2 additional tokens).
+- 166 occurrences remain ambiguous because 28 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
-- The graph v6.1 contains 341 `declared-dependency-resolved-unique` edges with exact source and target paths. These are declared-reference provenance only, not proof implications.
+- The graph v6.2 contains 341 `declared-dependency-resolved-unique` edges and 7 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
+
+## Context-resolved display IDs (v6.2)
+
+The following seven occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
+
+| Token | Source card | Resolved target | Card-level reason |
+|---|---|---|---|
+| `T010` | `theorems/FACTOR_HALF_ORIGINS_LIOUVILLE_LITERATURE_2026-11-24.md` | `theorems/T010-para-kahler-liouville-psu.md` | §1.3 identifies the para-Kähler/Liouville conditional theorem. |
+| `T010` | `theorems/T021-rumin-analytic-torsion-2I.md` | `theorems/T010-rumin-spectrum-poincare-sphere.md` | The explicit “Depends on” link names the Rumin spectral reduction. |
+| `T010` | `theorems/T074-icosahedral-shell-binary-lift-hopf-seifert-bridge.md` | `theorems/T010-rumin-spectrum-poincare-sphere.md` | §4 cites the scalar spectral benchmark on (S^3/2I). |
+| `T016` | `theorems/M1-q6-holder-gauge-strong-resolvent.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | §9 calls it the no-go audit for the Q6 finite graph. |
+| `T016` | `theorems/T017-q6-dirac-refinement.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | The forward-difference operator is explicitly tied to the Q6 audit. |
+| `T016` | `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | Dependencies and References name the Q6 fermion-doubling audit. |
+| `T016` | `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | The dependency is the Nielsen–Ninomiya constraint in the Q6/Anti-Twin chain. |
+
+The remaining candidates for these tokens are not interchangeable: the two T010 cards cover different results (para-Kähler Liouville versus Rumin spectral reduction), while the selected T016 card is the Q6-specific audit. The 7 edges are typed `declared-dependency-context-resolved` and explicitly do **not** assert logical proof dependence.
 
 ## Ambiguous display IDs
 
@@ -76,4 +93,4 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 
 For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it proves only unique metadata resolution, not mathematical dependency.
 
-The 173 ambiguous occurrences (30 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 839 edges. Before any ambiguous reference can become an edge, its source card must be read and the intended target recorded by full path; the target cannot be inferred from display ID alone.
+The 166 still-ambiguous occurrences (28 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 7 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 846 edges. Neither edge class certifies a mathematical proof dependency.
