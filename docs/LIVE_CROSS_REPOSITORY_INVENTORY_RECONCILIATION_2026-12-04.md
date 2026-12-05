@@ -16,7 +16,7 @@
 | Primary live cards missing from the register | **0** | All 311 live theorem paths are registered exactly once in both formats |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
-| Unified graph v6.6 | **442 nodes / 878 edges** | 311 live primary theorem nodes; 341 uniquely resolved declared-reference edges; 498 other edges preserved |
+| Unified graph v6.6 | **442 nodes / 878 edges** | 311 live primary theorem nodes; 341 unique-ID and 39 context-resolved declaration-provenance edges; 498 other edges preserved |
 
 The counts 311, 51 and 14 describe three different layers. They must not be added as if they were disjoint theorem files. The 14 catalogue entries are a summary layer and overlap other records.
 
