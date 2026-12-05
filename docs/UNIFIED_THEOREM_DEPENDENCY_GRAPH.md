@@ -212,6 +212,6 @@ The 27 theorem nodes formerly labelled unregistered/branch-proposal are now mark
 
 Validation: primary workflow [#47552869691](https://github.com/fabianleonaressi95/theorem/actions/runs/47552869691) succeeded, with 8 tests passed, 0 register-checker errors and 70 warnings. There are no dependency-resolution warnings; remaining warnings are pre-existing source-reference/duplicate-ID diagnostics.
 
-- Companion workflow [#47553507332](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553507332): success on the 442-node / 683-edge / 185-exact-edge graph snapshot. Final documentation-sync run [#47553918208](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553918208) is still in progress.
+- Companion workflow [#47553507332](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553507332): success on the 442-node / 683-edge / 185-exact-edge graph snapshot. Subsequent documentation-only updates are awaiting their own workflow completion.
 
 Full audit: [EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md](EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md).
