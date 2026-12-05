@@ -9914,7 +9914,14 @@
       "verified_csv_rows": 311,
       "verified_markdown_paths": 311,
       "path_sets_equal": true,
-      "main_status": "pending_merge"
+      "main_status": "pending_merge",
+      "verified_csv_generator_parity": true,
+      "verified_markdown_generator_parity": true,
+      "official_workflow_run": 107,
+      "workflow_conclusion": "success",
+      "check_errors": 0,
+      "check_warnings": 73,
+      "committed_register_up_to_date": true
     }
   }
 }
