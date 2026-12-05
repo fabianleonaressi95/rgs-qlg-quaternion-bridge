@@ -1,6 +1,6 @@
 # Live cross-repository inventory reconciliation — 4 December 2026
 
-**Purpose:** refresh the corpus counts while preserving the historical v5 edge set and adding a conservative v6 live-inventory layer. This is a repository-metadata audit, not a mathematical theorem.
+**Purpose:** refresh the corpus counts while reconciling live theorem inventory and register-declared dependency references without promoting them to mathematical implications. This is a repository-metadata audit, not a mathematical theorem.
 
 ## Immutable source snapshots
 
@@ -16,7 +16,7 @@
 | Primary live cards missing from the register | **0** | All 311 live theorem paths are registered exactly once in both formats |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
-| Unified graph v6 | **442 nodes / 804 edges** | 311 live primary theorem nodes; historical v5 edges preserved unchanged |
+| Unified graph v6.1 | **442 nodes / 839 edges** | 311 live primary theorem nodes; 341 uniquely resolved declared-reference edges; 498 other edges preserved |
 
 The counts 311, 51 and 14 describe three different layers. They must not be added as if they were disjoint theorem files. The 14 catalogue entries are a summary layer and overlap other records.
 
@@ -32,7 +32,7 @@ The preserved v5 edge layer retains:
 
 The 306 imported dependency declarations are **not proof implications**. The 101 ambiguous and 3 unresolved references must not be guessed from duplicate display IDs. Filename-derived thematic arrows are navigation metadata, not mathematical dependencies.
 
-The v5 primary count was stale. The v6 inventory overlay now contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 are explicitly marked unclassified, with no topic or dependency edge inferred. The graph therefore has 442 nodes / 804 edges. The edge set is preserved unchanged; this is not yet a full dependency-edge regeneration.
+The v5 primary count was stale. The v6 inventory overlay contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 remain unclassified, with no topic or dependency edge inferred for them. The v6.1 update then replaced 306 legacy unreviewed register edges with 341 individually sourced, uniquely resolved declared-reference edges; the other 498 edges were preserved. The result is 442 nodes / 839 edges.
 
 ## Primary register reconciliation
 
@@ -42,7 +42,7 @@ Primary PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) merged
 
 1. **Register rebuild complete:** primary PR #981 is merged. Both generated outputs now contain 311 unique live paths with exact CSV/Markdown parity. Future edits must rerun the canonical generator and checker.
 2. **Inventory v6 complete:** all 311 live primary records now have full-path-stable theorem nodes. The 27 previously absent records are unclassified and have no inferred edges.
-3. Re-resolve the 306 imported declarations from the regenerated 311-path register; keep ambiguous and unresolved tokens unresolved until card-level review.
+3. **Unique reference resolution complete:** 341 source-card dependency occurrences resolve to exactly one target path and are represented as provenance-only edges. The remaining 173 ambiguous occurrences (30 display-ID tokens) and three unresolved `T095` occurrences remain unlinked pending card-level review.
 4. Preserve all 51 S-suite records and their evidence-matrix rows. A test path is not a CI pass; a passing test is not a mathematical proof.
 5. Preserve the 14 catalogue IDs as summary nodes, with explicit overlap links rather than duplicate theorem nodes.
 6. Complete card-level classification of the 27 added/reclassified records before adding any thematic or dependency edges.
@@ -60,13 +60,15 @@ The pre-merge primary outputs were concatenated and stale (284 unique paths, dup
 The primary repository's PR [#941](https://github.com/fabianleonaressi95/theorem/pull/941) merged on 5 December 2026 and carries article version 0.7. Its Appendix I transcribes companion suite S14 (rank-at-most-three pullback metric), S17 (flat periodic P1 Mosco M1/M2 proof) and S46 (finite Green–Kubo spectral-projector integral). The curved RGS Mosco limit and physical viscosity remain explicitly open; the stationary OU interpretation additionally requires the Lyapunov covariance equation.
 
 
-## Graph v6 verification
+## Graph v6.1 verification
 
 - Machine-readable schema: `unified-two-repository-theorem-graph/v6`.
 - Primary theorem nodes: 311, matching the primary main-tree card count in the source snapshot above.
-- Total graph nodes: 442; total edges: 804.
-- Edge delta from v5: **0**. All 804 historical edges are retained; no dependency or thematic edge was invented for the 27 records missing from the v5 primary-main layer.
-- The 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens are still historical-register metadata. They are not certified against the regenerated 311-path register and must not be presented as current v6 edge counts.
+- Total graph nodes: 442; total edges: 839.
+- 341 `declared-dependency-resolved-unique` edges now record individual unique register declarations with source and target paths.
+- The 306 historical unreviewed dependency edges were removed; the 498 other v5 edges were preserved.
+- No edge was added for the 173 ambiguous occurrences (30 tokens) or three unresolved `T095` occurrences.
+- These are declaration-provenance edges, not certified proof implications.
 
 ## Fresh dependency-token audit against the regenerated register
 
@@ -97,3 +99,23 @@ These are dependency-*reference* counts, not graph-edge counts. The historical 3
 ## Dependency ambiguity worksheet
 
 The complete source-to-candidate-path matrix for all 30 ambiguous display IDs and the unresolved `T095` references is maintained in [the primary register dependency-reference audit](PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md). No candidate target is selected by this worksheet.
+
+
+## v6.1 dependency-reference reconciliation
+
+The primary register's canonical generator uses `DEP_RE = \\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b` and deduplicates tokens per source card. The fresh audit applies that exact extraction rule to the 311-row CSV on primary main commit `457179eed08f2f958a34cbce4f918616170a8cc0`.
+
+| Measure | Result |
+|---|---:|
+| Raw dependency occurrences | 517 |
+| Uniquely resolved occurrences | 341 |
+| Ambiguous occurrences | 173 |
+| Unresolved occurrences | 3 |
+| Unique target display-ID tokens | 115 |
+| Ambiguous display-ID tokens | 30 |
+| Unresolved token | `T095` |
+| Old unreviewed dependency edges removed | 306 |
+| New unique declaration-provenance edges | 341 |
+| Other historical edges preserved | 498 |
+
+Every new edge stores `declared_token`, `source_card`, and `target_card`. Its status is `unique-display-id-resolution-not-proof`. It only states that the register lists a token and that the token maps to one current card path. It does not assert logical entailment, necessity, or proof use. The full candidate worksheet for ambiguous tokens remains in [the dependency-reference audit](PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md).
