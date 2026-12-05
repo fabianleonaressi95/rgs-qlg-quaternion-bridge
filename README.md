@@ -16,7 +16,7 @@ This repository develops finite mathematical constructions and computational aud
 
 ## Live cross-repository inventory audit
 
-- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v6.2 graph contains 442 nodes / 862 edges. It replaces 306 legacy unreviewed register edges with 341 uniquely resolved and 23 context-resolved declaration-provenance edges; 150 ambiguous occurrences (27 display-ID tokens) and three unresolved T095 references remain unlinked. These edges are not mathematical proof implications.
+- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, zero unregistered cards, 51 formal suite records and 14 overlapping catalogue summaries. The v6.3 graph contains 442 nodes / 862 edges. It replaces 306 legacy unreviewed register edges with 341 uniquely resolved and 23 context-resolved declaration-provenance edges; 150 ambiguous occurrences (27 display-ID tokens) and three unresolved T095 references remain unlinked. These edges are not mathematical proof implications.
 - [Primary register dependency-reference audit](docs/PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md) — the remaining 27 ambiguous display IDs, candidate full paths, source cards, and the unresolved T095 references; no ambiguous target is inferred.
 
 ## T161 programme-wide geometric integration
