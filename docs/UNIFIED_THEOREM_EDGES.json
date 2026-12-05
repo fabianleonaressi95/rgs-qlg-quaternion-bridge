@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v6.7",
+  "schema": "unified-two-repository-theorem-graph/v6.8",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,13 +11,13 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v6.7 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 54 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 119 ambiguous occurrences across 24 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
+    "note": "v6.8 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 57 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030; 15 for T032; 3 for T033). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 116 ambiguous occurrences across 24 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 893,
+    "total_edges": 896,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 119,
+    "register_dependency_ambiguities": 116,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
@@ -25,7 +25,7 @@
     "construction_programmes": 1,
     "construction_workstreams": 8,
     "wormhole_programme_edges": 24,
-    "register_dependency_context_resolved": 54
+    "register_dependency_context_resolved": 57
   },
   "nodes": [
     {
@@ -11403,6 +11403,42 @@
       "source_card": "theorems/T159-full-molien-periodic-green.md",
       "target_card": "theorems/T032-2i-irrep-molien-projectors.md",
       "resolution_rationale": "T159's Dependencies section directly names T032 as the source of the nine Molien covariant numerators.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T034-exact-2i-character-table",
+      "to": "THM:T033-2i-exact-matrix-units",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T033",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T034-exact-2i-character-table.md",
+      "target_card": "theorems/T033-2i-exact-matrix-units.md",
+      "resolution_rationale": "The source explicitly identifies T033 as the matrix-unit formula and distinguishes central projectors from full matrix units.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T035-exact-binary-icosahedral-model",
+      "to": "THM:T033-2i-exact-matrix-units",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T033",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T035-exact-binary-icosahedral-model.md",
+      "target_card": "theorems/T033-2i-exact-matrix-units.md",
+      "resolution_rationale": "The source explicitly identifies T033's matrix-unit convention as the next input for the remaining irreducible models.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T036-explicit-2i-irreducible-models",
+      "to": "THM:T033-2i-exact-matrix-units",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T033",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T036-explicit-2i-irreducible-models.md",
+      "target_card": "theorems/T033-2i-exact-matrix-units.md",
+      "resolution_rationale": "The source explicitly states that T036's exact representation models, together with T033, make the finite-group matrix-unit construction executable.",
       "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
