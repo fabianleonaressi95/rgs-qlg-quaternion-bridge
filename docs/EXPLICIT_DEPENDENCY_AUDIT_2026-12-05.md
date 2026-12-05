@@ -35,7 +35,9 @@ No `T095` theorem card exists in the current 311-card primary tree. The unresolv
 - `theorems/T096-airy-strain-holonomy-nonidentifiability.md` (describes T095 as the Morandotti two-core source adapter);
 - `theorems/T097-barycentric-kinematic-frank-burgers-law.md` (inside its T093–T095 Cartan/two-core range).
 
-No neighbouring record was substituted. The missing target must be recovered from repository history or explicitly recorded as deleted/superseded.
+Historical check: merged primary PR [#167](https://github.com/fabianleonaressi95/theorem/pull/167), titled “T095 — Connect prescribed Morandotti two-core defects to SE(2) holonomy adapter”, did **not** add a `T095` theorem card. Its four changed files were the T094 workflow, a prescribed two-core JSON fixture, the SE(2) audit script, and `theorems/T094-se2-holonomy-morandotti-audit.md`. The implementation is therefore documented under T094; the PR title alone is not evidence of a T095 theorem record. Merged PR [#169](https://github.com/fabianleonaressi95/theorem/pull/169) added T097 and cites the T093–T095 range, but did not add T095 either.
+
+No neighbouring record was substituted. The three declarations remain unresolved because there is no T095 card in the current tree and the historical T095-labelled implementation PR does not establish a separate theorem record. A recovered source card or an explicit author decision to retire/rename the reference is still required.
 
 ## Validation and status
 
