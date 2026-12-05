@@ -21,7 +21,7 @@ This repository develops finite mathematical constructions and computational aud
 
 ## T161 programme-wide geometric integration
 
-- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v6.6](docs/UNIFIED_THEOREM_EDGES.json) now include 311 live primary-main theorem records in the 4-December snapshot, the 51 formal suite records S01–S51, and the 311 current primary theorem records and all 51 formal suite records. The 27 records missing from the prior graph layer remain unclassified and have no inferred edges. v6.6 dependency edges record unique-ID and card-context-resolved register declarations only; they are not proof implications. Filename/range classifications remain provisional navigation links. T161 is distinct from the existing T150 Fibonacci/two-sheet theorem.
+- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v7.2](docs/UNIFIED_THEOREM_EDGES.json) now include 311 live primary-main theorem records in the 4-December snapshot, the 51 formal suite records S01–S51, and the 311 current primary theorem records and all 51 formal suite records. The 27 records missing from the prior graph layer remain unclassified and have no inferred edges. v7.2 dependency edges record unique-ID and card-context-resolved register declarations only; they are not proof implications. Filename/range classifications remain provisional navigation links. T161 is distinct from the existing T150 Fibonacci/two-sheet theorem.
 
 ## Canonical suite formalization
 
