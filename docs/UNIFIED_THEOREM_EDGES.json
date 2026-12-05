@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v6.3",
+  "schema": "unified-two-repository-theorem-graph/v6.4",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,13 +11,13 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v6.3 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 23 card-context-resolved edges (7 for T010/T016; 16 for T021). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 150 ambiguous occurrences across 27 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
+    "note": "v6.4 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 34 card-context-resolved edges (7 for T010/T016; 16 for T021; 11 for T024). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 139 ambiguous occurrences across 26 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 862,
+    "total_edges": 873,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 150,
+    "register_dependency_ambiguities": 139,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
@@ -25,7 +25,7 @@
     "construction_programmes": 1,
     "construction_workstreams": 8,
     "wormhole_programme_edges": 24,
-    "register_dependency_context_resolved": 23
+    "register_dependency_context_resolved": 34
   },
   "nodes": [
     {
@@ -11031,6 +11031,138 @@
       "source_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "target_card": "theorems/T021-rumin-analytic-torsion-2I.md",
       "resolution_rationale": "The explicit Dependencies section identifies T021 as the source of the nine 2I Molien covariant numerators.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T021-rumin-analytic-torsion-2I",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T021-rumin-analytic-torsion-2I.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source explicitly links T024 to the dimension-three operator and torsion-convention identification; this is the operator-matching record.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T022-eventual-hurwitz-rumin-2I",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T022-eventual-hurwitz-rumin-2I.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source says the operator-level convention matching is treated in T024; the matching candidate is the Kitaoka/Rumin operator record.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T025-rumin-middle-degree-blocks",
+      "to": "THM:T024-reynolds-intertwiners-rumin-2I",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T025-rumin-middle-degree-blocks.md",
+      "target_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
+      "resolution_rationale": "The explicit Base line names the t024-rumin-reynolds-intertwiners branch.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T028-nine-twist-torsion-closure",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T028-nine-twist-torsion-closure.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source explicitly states T024 proves the dimension-three Kitaoka/Rumin–Seshadri operator and torsion-convention match.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T029-rumin-gram-matrices-2i",
+      "to": "THM:T024-reynolds-intertwiners-rumin-2I",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T029-rumin-gram-matrices-2i.md",
+      "target_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
+      "resolution_rationale": "The References section names T024 as Reynolds projectors and equivariance of the Rumin differential.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T030-rumin-polar-factorization",
+      "to": "THM:T024-reynolds-intertwiners-rumin-2I",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T030-rumin-polar-factorization.md",
+      "target_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
+      "resolution_rationale": "The References section names T024 as Reynolds projectors and equivariance of the Rumin differential.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T031-rumin-2i-equivariance",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T031-rumin-2i-equivariance.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source explicitly names T024 as the operator and torsion-convention matching theorem.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T032-2i-irrep-molien-projectors",
+      "to": "THM:T024-reynolds-intertwiners-rumin-2I",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T032-2i-irrep-molien-projectors.md",
+      "target_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
+      "resolution_rationale": "The source is an isotypic-projector interface and cites T024 alongside T021/T031; the Reynolds-projector theorem is the matching input.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T033-2i-exact-matrix-units",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T033-2i-exact-matrix-units.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source explicitly states T024 closes the 3D Kitaoka/Rumin–Seshadri operator and torsion-convention comparison.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T033-equivariant-rumin-torsion-synthesis",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T033-equivariant-rumin-torsion-synthesis.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source explicitly assigns the dimension-three Rumin operator/torsion-convention identification to T024.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T034-explicit-2i-representations",
+      "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T024",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T034-explicit-2i-representations.md",
+      "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
+      "resolution_rationale": "The source's inherited conditional results identify T024 as the dimension-three operator identification.",
       "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
