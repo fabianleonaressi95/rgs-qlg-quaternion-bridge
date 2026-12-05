@@ -92,3 +92,8 @@ No `T095` card exists in the current 311-card primary theorem tree. Do not silen
 
 These are dependency-*reference* counts, not graph-edge counts. The historical 306 imported dependency arrows, 101 ambiguous tokens and 3 unresolved tokens in v5 describe the older 284-record register snapshot and are not current measurements. The 804-edge graph remains unchanged until every ambiguous and unresolved reference is reviewed against its source card and exact target path. No dependency edge has been added or upgraded by this audit.
 
+
+
+## Dependency ambiguity worksheet
+
+The complete source-to-candidate-path matrix for all 30 ambiguous display IDs and the unresolved `T095` references is maintained in [the primary register dependency-reference audit](PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md). No candidate target is selected by this worksheet.
