@@ -1,6 +1,6 @@
 # Explicit dependency-path reconciliation — 5 December 2026
 
-**Primary source:** [theorem PR #1010](https://github.com/fabianleonaressi95/theorem/pull/1010), branch `fix/register-explicit-dependency-paths-2026-12-05`, source commit `eb5acdf8fcf260c7b2a740950207a8eb86d832fb`.
+**Primary source:** [theorem PR #1010](https://github.com/fabianleonaressi95/theorem/pull/1010), branch `fix/register-explicit-dependency-paths-2026-12-05`. Audit snapshot `eb5acdf8fcf260c7b2a740950207a8eb86d832fb`; latest parser-correction head `a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb`.
 
 ## Corrected audit
 
@@ -44,7 +44,8 @@ No neighbouring record was substituted. The three declarations remain unresolved
 - Primary workflow [#47551630898](https://github.com/fabianleonaressi95/theorem/actions/runs/47551630898): success.
 - 8 parser/generator tests passed.
 - Register checker: 0 errors, 73 warnings; the three dependency warnings are the unresolved T095 references.
-- Primary PR #1010 is open as a draft; the companion graph update is in PR #248 and remains draft pending the primary merge and T095 disposition.
+- Primary PR #1010 remains open as a draft. Latest parser-correction workflow [#115](https://github.com/fabianleonaressi95/theorem/actions/runs/47552420215) succeeded on head `a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb`.
+- Companion graph update is in PR #248 and remains draft pending the primary merge and T095 disposition.
 
 **Epistemic boundary:** exact source-reference provenance is not a proof-dependency certification. No theorem status is promoted by this graph reconciliation.
 
