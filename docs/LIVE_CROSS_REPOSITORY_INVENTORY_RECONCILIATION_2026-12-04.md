@@ -30,7 +30,7 @@ Primary PR #1010 introduces a header-only parser and integrates it into the cano
 
 | Measure | Count |
 |---|---:|
-| Explicit header references | 188 |
+| Explicit header references | 185 |
 | Resolved exact target paths | 185 |
 | Ambiguous references | 0 |
 | Unresolved references | 3 |
@@ -41,11 +41,11 @@ Full report: [explicit dependency-path audit](EXPLICIT_DEPENDENCY_AUDIT_2026-12-
 
 ## Unresolved target T095
 
-No T095 card exists in the current 311-card primary tree. Three declarations remain unresolved and unlinked:
+T095 was a planned work item, not a theorem card. Historical PR #167 merged the prescribed two-core source adapter into T094 and added the JSON fixture. The three former T095 references are now resolved:
 
-1. `theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md` — included in the broad T091–T107 range;
-2. `theorems/T096-airy-strain-holonomy-nonidentifiability.md` — explicitly identifies T095 as the Morandotti two-core source adapter;
-3. `theorems/T097-barycentric-kinematic-frank-burgers-law.md` — included in the T093–T095 Cartan/two-core range.
+1. `theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md` — its range now skips T095 and uses T094;
+2. `theorems/T096-airy-strain-holonomy-nonidentifiability.md` — links to T094 and the prescribed two-core fixture;
+3. `theorems/T097-barycentric-kinematic-frank-burgers-law.md` — links to T094 and the same fixture.
 
 Historical cross-check: merged [PR #167](https://github.com/fabianleonaressi95/theorem/pull/167), although titled “T095”, changed only the T094 workflow, a prescribed two-core benchmark fixture, the SE(2) audit script and the T094 theorem card. It did not create a T095 card. Merged [PR #169](https://github.com/fabianleonaressi95/theorem/pull/169) added T097 and references the T093–T095 range, but likewise did not add T095. Thus the PR title is not a valid substitute for a theorem record.
 
@@ -55,7 +55,7 @@ No nearby card is substituted. The three declarations remain unresolved pending 
 
 - Primary register rebuild PR #981 merged on 5 December 2026; 311 unique paths in CSV and Markdown.
 - Primary explicit-dependency workflow [#47551630898](https://github.com/fabianleonaressi95/theorem/actions/runs/47551630898): success; 8 tests passed; register checker 0 errors and 73 warnings.
-- The three dependency warnings are T095. Remaining warnings are existing source-reference / duplicate-ID diagnostics and are not dependency ambiguities.
+- The there are no dependency-resolution warnings. Remaining warnings are existing source-reference / duplicate-ID diagnostics and are not dependency ambiguities.
 - The latest PR #1010 parser-correction head passed workflow #115; PR #1010 itself remains open-draft.
 
 ## Historical snapshots — do not treat as current dependency counts
@@ -66,8 +66,8 @@ No nearby card is substituted. The three declarations remain unresolved pending 
 
 ## Next actions
 
-1. Recover T095 from repository history or record its formal deletion/supersession; do not infer a replacement.
-2. After primary PR #1010 merges, update the source commit recorded by the companion graph and reconcile any intervening changes.
+1. Merge primary PR #1022, which records the T094 disposition and regenerated register.
+2. After primary PR #1022 merges, update the source commit recorded by the companion graph and reconcile any intervening changes.
 3. Review the 73 non-fatal register warnings separately; do not convert them into theorem-status promotions.
 
 **Epistemic boundary:** this ledger records inventory and reference provenance only. It does not certify any theorem proof, physical interpretation or logical implication.
