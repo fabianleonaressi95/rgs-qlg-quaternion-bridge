@@ -11,11 +11,11 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v6 inventory overlay: 311 live primary-main theorem Markdown records. The 27 records absent from the prior v5 graph are added as isolated theorem-record nodes with explicit unclassified status; no thematic hub or dependency edge is inferred for them. The 14 catalogue entries overlap the theorem/suite corpus and are not additive. The 51 companion formal-suite records remain separate. The 804 historical v5 edges are preserved byte-for-byte; imported dependency declarations remain provisional and are not proof implications. The prior 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens describe the historical register snapshot only and require a fresh audit against the regenerated 311-path register before being called current. The 54 reviewed direct crosswalk arrows and all other existing edges are preserved without reclassification.",
+    "note": "v6 inventory overlay against primary main snapshot e2c894ed4d45774b0e5d549857a008bf7bbc45cc: 311 live primary theorem Markdown records. The 27 records absent from the prior v5 primary theorem-node inventory are now represented: 22 newly added theorem-record nodes and five prior branch-proposal nodes reclassified as live-main records. All 27 carry an explicit unclassified/no-edge-inferred marker; no thematic hub or dependency edge is inferred for them. The 14 catalogue entries overlap the theorem/suite corpus and are not additive. The 51 companion formal-suite records remain separate. The 804 historical v5 edges are preserved without additions or deletions. Imported dependency declarations remain provisional and are not proof implications. The prior 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens describe the historical register snapshot only and require a fresh audit against the regenerated 311-path register before being called current. The 54 reviewed direct crosswalk arrows and all other existing edges are preserved without reclassification.",
     "total_nodes": 442,
     "total_edges": 804,
     "companion_formal_suite_records": 51,
-    "proposed_theorem_records": 5,
+    "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 306,
     "register_dependency_ambiguities": 101,
     "register_dependency_unresolved": 3,
@@ -2970,52 +2970,57 @@
     },
     {
       "id": "THM:T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift",
-      "kind": "proposed-theorem-record",
+      "kind": "theorem-record",
       "repository": "fabianleonaressi95/theorem",
-      "repository_branch": "rgs-q6-antitwin-spacetime-bridge",
       "path": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "title": "Q6–IVM–rhombic triacontahedron Lorentzian spin lift",
-      "status": "candidate/open interfaces"
+      "status": "candidate/open interfaces",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     },
     {
       "id": "THM:branch:T146-q6-ivm-psu-spinorial-lift",
-      "kind": "proposed-theorem-record",
+      "kind": "theorem-record",
       "repository": "fabianleonaressi95/theorem",
-      "repository_branch": "rgs-q6-antitwin-spacetime-bridge",
       "path": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "display_id": "T146",
       "title": "Q6–IVM–PSU golden carrier and spatial spinorial lift",
-      "status": "branch proposal"
+      "status": "branch proposal",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     },
     {
       "id": "THM:branch:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
-      "kind": "proposed-theorem-record",
+      "kind": "theorem-record",
       "repository": "fabianleonaressi95/theorem",
-      "repository_branch": "rgs-q6-antitwin-spacetime-bridge",
       "path": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "display_id": "T147",
       "title": "Spin(6), golden 3+3 split and Lorentz spinor distinction",
-      "status": "branch proposal"
+      "status": "branch proposal",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     },
     {
       "id": "THM:branch:T148-psu-antitwin-chiral-fluid-gauge",
-      "kind": "proposed-theorem-record",
+      "kind": "theorem-record",
       "repository": "fabianleonaressi95/theorem",
-      "repository_branch": "rgs-q6-antitwin-spacetime-bridge",
       "path": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "display_id": "T148",
       "title": "PSU–Anti-Twin right/left chiral fluid lock",
-      "status": "branch proposal"
+      "status": "branch proposal",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     },
     {
       "id": "THM:branch:T149-q6-clifford-graph-dirac-spectrum",
-      "kind": "proposed-theorem-record",
+      "kind": "theorem-record",
       "repository": "fabianleonaressi95/theorem",
-      "repository_branch": "rgs-q6-antitwin-spacetime-bridge",
       "path": "theorems/T149-q6-clifford-graph-dirac-spectrum.md",
       "display_id": "T149",
       "title": "Q6 Clifford graph Dirac exact gap",
-      "status": "branch proposal"
+      "status": "branch proposal",
+      "inventory_status": "live-main-unregistered-at-audit",
+      "topic_assignment": "unclassified-no-edge-inferred"
     },
     {
       "id": "F-Q6",
