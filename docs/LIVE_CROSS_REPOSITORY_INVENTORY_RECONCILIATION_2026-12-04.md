@@ -1,10 +1,10 @@
 # Live cross-repository inventory reconciliation — 4 December 2026
 
-**Purpose:** refresh the corpus counts without rewriting or silently reclassifying the historical v5 dependency graph. This is a repository-metadata audit, not a mathematical theorem.
+**Purpose:** refresh the corpus counts while preserving the historical v5 edge set and adding a conservative v6 live-inventory layer. This is a repository-metadata audit, not a mathematical theorem.
 
 ## Immutable source snapshots
 
-- Primary `fabianleonaressi95/theorem` main commit: `ce9d49c101b80774f4dd7f75b00761f83a56c5da`.
+- Primary `fabianleonaressi95/theorem` main commit: `e2c894ed4d45774b0e5d549857a008bf7bbc45cc`.
 - Companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` main commit: `7842c60ff2cf6ce5554fe6d6c528355545293489`.
 
 ## Current corpus layers
@@ -16,13 +16,13 @@
 | Primary live cards missing from that register | **27** | Exact paths listed in the linked cross-repository ledger |
 | Companion formal suite | **51** | S01–S51 in one formalization document and one evidence matrix |
 | Companion master catalogue | **14** | Summary entries overlapping the suite and primary theorem corpus |
-| Historical unified graph v5 | **420 nodes / 804 edges** | Graph snapshot, not a live count of current theorem files |
+| Unified graph v6 | **442 nodes / 804 edges** | 311 live primary theorem nodes; historical v5 edges preserved unchanged |
 
 The counts 311, 51 and 14 describe three different layers. They must not be added as if they were disjoint theorem files. The 14 catalogue entries are a summary layer and overlap other records.
 
-## What remains true about graph v5
+## Graph v5/v6 distinction
 
-The v5 graph preserves:
+The preserved v5 edge layer retains:
 - 284 primary theorem records in its 27-November snapshot;
 - 51 companion formal suite records;
 - 14 companion catalogue entries;
@@ -32,7 +32,7 @@ The v5 graph preserves:
 
 The 306 imported dependency declarations are **not proof implications**. The 101 ambiguous and 3 unresolved references must not be guessed from duplicate display IDs. Filename-derived thematic arrows are navigation metadata, not mathematical dependencies.
 
-The graph's 284 primary count is now stale: the 4-December primary main tree has 311 theorem Markdown files. The graph v5 node/edge totals are retained as historical graph-build counts until a full regeneration is performed; they are not silently relabelled as a 311-record graph.
+The v5 primary count was stale. The v6 inventory overlay now contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 are explicitly marked unclassified, with no topic or dependency edge inferred. The graph therefore has 442 nodes / 804 edges. The edge set is preserved unchanged; this is not yet a full dependency-edge regeneration.
 
 ## Exact primary register gap
 
@@ -41,11 +41,11 @@ The primary main register still has 284 unique paths against 311 live theorem fi
 ## Required regeneration protocol
 
 1. **Register rebuild pending merge:** primary PR #981 has regenerated both outputs from the 311 live paths and verified one CSV header, 311 unique rows in both formats, and exact path parity. Re-check after merge.
-2. Rebuild the graph v6 from full path-stable primary keys. Do not key by reused display IDs alone.
-3. Re-resolve the 306 imported declarations; keep the 101 ambiguous and 3 unresolved tokens unresolved until card-level review.
+2. **Inventory v6 complete:** all 311 live primary records now have full-path-stable theorem nodes. The 27 previously absent records are unclassified and have no inferred edges.
+3. Re-resolve the 306 imported declarations from the regenerated 311-path register; keep ambiguous and unresolved tokens unresolved until card-level review.
 4. Preserve all 51 S-suite records and their evidence-matrix rows. A test path is not a CI pass; a passing test is not a mathematical proof.
 5. Preserve the 14 catalogue IDs as summary nodes, with explicit overlap links rather than duplicate theorem nodes.
-6. Reclassify every new primary record from its full card; do not infer proof dependencies from filenames or topic hubs.
+6. Complete card-level classification of the 27 added/reclassified records before adding any thematic or dependency edges.
 
 No proof status, CI status or theorem dependency has been promoted by this inventory audit.
 
@@ -58,3 +58,12 @@ The original primary main outputs were concatenated: Markdown 564 table rows / 2
 ## Article-side proof integration update
 
 The primary repository's PR [#941](https://github.com/fabianleonaressi95/theorem/pull/941) merged on 5 December 2026 and carries article version 0.7. Its Appendix I transcribes companion suite S14 (rank-at-most-three pullback metric), S17 (flat periodic P1 Mosco M1/M2 proof) and S46 (finite Green–Kubo spectral-projector integral). The curved RGS Mosco limit and physical viscosity remain explicitly open; the stationary OU interpretation additionally requires the Lyapunov covariance equation.
+
+
+## Graph v6 verification
+
+- Machine-readable schema: `unified-two-repository-theorem-graph/v6`.
+- Primary theorem nodes: 311, matching the primary main-tree card count in the source snapshot above.
+- Total graph nodes: 442; total edges: 804.
+- Edge delta from v5: **0**. All 804 historical edges are retained; no dependency or thematic edge was invented for the 27 records missing from the v5 primary-main layer.
+- The 306 imported dependency declarations, 101 ambiguous tokens and 3 unresolved tokens are still historical-register metadata. They are not certified against the regenerated 311-path register and must not be presented as current v6 edge counts.
