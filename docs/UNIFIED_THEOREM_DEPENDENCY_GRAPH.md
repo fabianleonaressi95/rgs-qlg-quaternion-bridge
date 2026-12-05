@@ -1,6 +1,8 @@
 # Unified theorem dependency graph — cross-repository arrows
 
-This file records **directed, typed edges** between specific mathematical records in the two repositories. The machine-readable registry contains all 239 Markdown theorem records from `theorem`, all 14 entries in the companion catalogue, 8 thematic hubs, application dossiers and companion-document nodes. Each theorem has a provisional filename-based thematic-index arrow; this is explicitly not a proof dependency. The 54 direct crosswalk arrows are separately typed and caveated. An arrow is never an unqualified implication: its relation type and evidential force are stated explicitly. Original theorem identifiers and source files remain canonical.
+> **v8.1 explicit dependency-path reconciliation (5 December 2026):** 311 primary theorem cards, 442 graph nodes and 683 edges. The 422 v7.2 dependency edges derived from full-text ID extraction or context guessing have been removed and replaced by 185 edges sourced only from explicit header metadata and resolved to exact theorem paths. The former T095 references are now linked to the existing T094 adapter and fixture; zero explicit references remain ambiguous or unresolved. All 498 other typed edges are preserved. These 185 edges are provenance only, not proof implications. See [live inventory reconciliation](LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) and [explicit dependency audit](EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md).
+
+This file records **directed, typed edges** between specific mathematical records in the two repositories. The machine-readable registry contains 311 primary theorem records, all 51 companion formal-suite records, all 14 summary catalogue entries, 8 thematic hubs, application dossiers and companion-document nodes. The v8.1 dependency layer contains only exact-path references extracted from explicit source-card header metadata. The former T095 references now resolve to T094 and its prescribed two-core fixture. Each theorem has a provisional filename-based thematic-index arrow; this is explicitly not a proof dependency. The 54 direct crosswalk arrows are separately typed and caveated. An arrow is never an unqualified implication: its relation type and evidential force are stated explicitly. Original theorem identifiers and source files remain canonical.
 
 ## 1. Graph
 
@@ -140,7 +142,7 @@ flowchart TD
 The theorem-side copy of this graph is maintained at [the theorem repository graph](https://github.com/fabianleonaressi95/theorem/blob/docs/unified-two-repository-theorem-program/docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md). Machine-readable edges: [UNIFIED_THEOREM_EDGES.json](UNIFIED_THEOREM_EDGES.json).
 
 
-## 5. Full-coverage inventory and interpretation
+## 5. Historical 24-November-2026 inventory snapshot (superseded)
 
 The machine-readable edge registry now contains **292 nodes and 323 directed edges**:
 
@@ -187,3 +189,29 @@ The primary open PR branch contains a linked sequence of five relevant proposal 
 - **T161** `T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift`: geometric zonotope and conditional Lorentzian/spinorial synthesis.
 
 The six directed edges to T161 are typed in the JSON registry with their shared object and caveat. The branch proposal nodes are keyed by full filename, so repeated display identifiers T146–T149 in the existing corpus are not overwritten or conflated.
+
+
+## v6 live inventory reconciliation
+
+The primary main snapshot `e2c894ed4d45774b0e5d549857a008bf7bbc45cc` contains 311 theorem Markdown records. All 311 have `kind: theorem-record` nodes. The 27 records absent from the v5 primary-main theorem layer were added/reclassified without inferred topic or dependency edges. This paragraph records the historical v6 inventory overlay only; its 804-edge count and the old 306/101/3 dependency figures are superseded. Current dependency provenance is defined exclusively by the v8.0 exact-path layer below.
+
+
+## v8.1 explicit dependency-path reconciliation
+
+The primary source for this graph layer is the open primary [PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), follow-up to merged PR #1010, branch `fix/register-explicit-dependency-paths-2026-12-05`, audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`. The generated CSV register is pinned to commit `a534d3c41ca325a6f4a88793b844fa11d1020fd3`. The updated generator reads only explicit header metadata; it no longer treats every `T###` occurrence in the body as a dependency.
+
+The current primary header audit contains 185 references: all 185 resolve to exact theorem paths, with zero ambiguous and zero unresolved references. The 185 exact source-to-target paths are represented as `explicit-dependency-exact-path` edges. Each stores the source and target card paths and carries an explicit caveat: this is source-declared provenance, not proof that the source theorem logically entails, needs, or invokes the target.
+
+The previous v7.2 layer's 341 unique-ID edges and 81 context-resolved edges (422 total) was built from the full-text ID scan and is therefore retired. Those 422 edges have been removed. The other 498 thematic, classification, implementation and cross-repository edges are preserved unchanged. The resulting v8.1 graph contains **442 nodes and 683 edges**.
+
+### T095 disposition
+
+The historical branch `feat/T095-morandotti-core-holonomy-coupling` led to merged [PR #167](https://github.com/fabianleonaressi95/theorem/pull/167). That PR did not create a T095 theorem card; it implemented the prescribed two-core source adapter inside [T094](https://github.com/fabianleonaressi95/theorem/blob/main/theorems/T094-se2-holonomy-morandotti-audit.md) and added `data/morandotti_two_core_core_holonomies.json`. S011 now skips the nonexistent T095 display ID in its broad range; T096 and T097 link to T094 and the fixture. The prescribed fixture is not a measured holonomy extracted from a solved finite-element defect mesh.
+
+The 27 theorem nodes formerly labelled unregistered/branch-proposal are now marked live-main-registered and keyed by their canonical filename stems; their topic/hub assignments remain unclassified unless separately reviewed.
+
+Validation: primary workflow [#47552869691](https://github.com/fabianleonaressi95/theorem/actions/runs/47552869691) succeeded, with 8 tests passed, 0 register-checker errors and 70 warnings. There are no dependency-resolution warnings; remaining warnings are pre-existing source-reference/duplicate-ID diagnostics.
+
+- Companion workflow [#47553507332](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/actions/runs/47553507332): success on the 442-node / 683-edge / 185-exact-edge graph snapshot. Subsequent documentation-only updates are awaiting their own workflow completion.
+
+Full audit: [EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md](EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md).
