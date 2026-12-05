@@ -5,7 +5,7 @@
 ## Current source snapshots
 
 - Primary `fabianleonaressi95/theorem` main commit: `457179eed08f2f958a34cbce4f918616170a8cc0`.
-- Primary explicit-dependency follow-up: [PR #1010](https://github.com/fabianleonaressi95/theorem/pull/1010), branch `fix/register-explicit-dependency-paths-2026-12-05`, source commit `eb5acdf8fcf260c7b2a740950207a8eb86d832fb` (open draft).
+- Primary explicit-dependency follow-up: [PR #1010](https://github.com/fabianleonaressi95/theorem/pull/1010), branch `fix/register-explicit-dependency-paths-2026-12-05`, audit snapshot `eb5acdf8fcf260c7b2a740950207a8eb86d832fb`; latest parser-correction head `a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb` (open draft; workflow #115 succeeded).
 - Companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` main snapshot used for this branch: `7842c60ff2cf6ce5554fe6d6c528355545293489`.
 - Companion graph update: [PR #248](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/248) (open draft).
 
@@ -56,6 +56,7 @@ No nearby card is substituted. The three declarations remain unresolved pending 
 - Primary register rebuild PR #981 merged on 5 December 2026; 311 unique paths in CSV and Markdown.
 - Primary explicit-dependency workflow [#47551630898](https://github.com/fabianleonaressi95/theorem/actions/runs/47551630898): success; 8 tests passed; register checker 0 errors and 73 warnings.
 - The three dependency warnings are T095. Remaining warnings are existing source-reference / duplicate-ID diagnostics and are not dependency ambiguities.
+- The latest PR #1010 parser-correction head passed workflow #115; PR #1010 itself remains open-draft.
 
 ## Historical snapshots — do not treat as current dependency counts
 
