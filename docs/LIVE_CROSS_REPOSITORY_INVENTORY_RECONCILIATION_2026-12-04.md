@@ -34,7 +34,7 @@ The 306 imported dependency declarations are **not proof implications**. The 101
 
 The v5 primary count was stale. The v6 inventory overlay now contains 311 `theorem-record` nodes. Of the 27 live primary records missing from the prior primary-main theorem layer, 22 were added as new nodes and five previously represented as branch proposals were reclassified as live-main records. All 27 are explicitly marked unclassified, with no topic or dependency edge inferred. The graph therefore has 442 nodes / 804 edges. The edge set is preserved unchanged; this is not yet a full dependency-edge regeneration.
 
-## Exact primary register gap
+## Primary register reconciliation
 
 Primary PR [#981](https://github.com/fabianleonaressi95/theorem/pull/981) merged on 5 December 2026 (merge commit `457179eed08f2f958a34cbce4f918616170a8cc0`). The merged main register now has one 19-column CSV header, 311 CSV rows, 311 unique paths in each format, and exact CSV/Markdown path-set parity. Official workflow run [#107](https://github.com/fabianleonaressi95/theorem/actions/runs/47545675828) succeeded: generator output was byte-current, checker reported 0 errors and 73 non-fatal warnings. The warnings remain to be triaged; they do not invalidate path coverage.
 
