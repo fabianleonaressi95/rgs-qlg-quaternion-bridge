@@ -5,7 +5,7 @@
 ## Current source snapshots
 
 - Primary `fabianleonaressi95/theorem` main commit: `4c46f052a96317cb24e1998c6ddf5ba97d6f6fe4` (PR #1010 merged).
-- Primary T095-disposition follow-up: [PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), branch `fix/register-explicit-dependency-paths-2026-12-05`, successful audit snapshot `a44ac2a1a279110df7d673bf42093ef0afa0a847` (open draft).
+- Primary T095-disposition follow-up: [PR #1022](https://github.com/fabianleonaressi95/theorem/pull/1022), branch `fix/register-explicit-dependency-paths-2026-12-05`, successful audit snapshot `a44ac2a1a279110df7d673bf42093ef0afa0a847`, generated CSV commit `a534d3c41ca325a6f4a88793b844fa11d1020fd3` (open draft).
 - Companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` main snapshot used for this branch: `7842c60ff2cf6ce5554fe6d6c528355545293489`.
 - Companion graph update: [PR #248](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/248) (open draft).
 
