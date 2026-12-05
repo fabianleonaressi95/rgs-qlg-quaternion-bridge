@@ -11,14 +11,14 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v8.0 explicit dependency-path reconciliation. Primary theorem PR #1010, branch fix/register-explicit-dependency-paths-2026-12-05: explicit header audit source snapshot eb5acdf8fcf260c7b2a740950207a8eb86d832fb; latest parser-correction head a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb passed workflow #115 (47552420215). PR #1010 remains open-draft, so the proposed audit is not yet merged into primary main. The 422 v7.2 full-text/context-resolved dependency edges were removed and replaced by 185 exact-path provenance edges from explicit header metadata. Three T095 declarations remain unresolved and unlinked; zero explicit references are ambiguous. All 498 other typed edges are preserved. Exact-path provenance does not assert proof implication.",
+    "note": "v8.1 explicit dependency-path reconciliation against primary PR #1022 (follow-up to merged PR #1010), branch fix/register-explicit-dependency-paths-2026-12-05, audit snapshot a44ac2a1a279110df7d673bf42093ef0afa0a847. The 422 v7.2 dependency edges derived from full-text T### extraction or later display-ID context guessing have been removed. They are replaced by 185 edges sourced only from explicit card-header dependency metadata and resolved to exact theorem paths. All 498 non-dependency edges are preserved. The three historical T095 mentions are now resolved to the existing T094 adapter and its prescribed two-core fixture; no T095 theorem card is invented. Exact-path provenance does not assert proof implication.",
     "total_nodes": 442,
     "total_edges": 683,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 185,
     "register_dependency_ambiguities": 0,
-    "register_dependency_unresolved": 3,
+    "register_dependency_unresolved": 0,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
     "reviewed_record_family_interfaces": 16,
@@ -8773,7 +8773,7 @@
       "to": "THM:T137-q6-real-weighted-hodge-green-resolvent",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/Q6-hexagram-cubical-betti-bridge.md",
       "target_card": "theorems/T137-q6-real-weighted-hodge-green-resolvent.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8783,7 +8783,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8793,7 +8793,7 @@
       "to": "THM:T092-local-two-circle-frank-burgers-holonomy-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8803,7 +8803,7 @@
       "to": "THM:T093-conforming-global-assembly-cartan-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8813,7 +8813,7 @@
       "to": "THM:T094-se2-holonomy-morandotti-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8823,7 +8823,7 @@
       "to": "THM:T096-airy-strain-holonomy-nonidentifiability",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8833,7 +8833,7 @@
       "to": "THM:T097-barycentric-kinematic-frank-burgers-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8843,7 +8843,7 @@
       "to": "THM:T098-two-circle-positive-gradient-negative-barycentre-duality",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8853,7 +8853,7 @@
       "to": "THM:T099-bicircular-annular-deformation-reconstruction",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8863,7 +8863,7 @@
       "to": "THM:T099-nonaffine-vesica-parameter-koopman-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T099-nonaffine-vesica-parameter-koopman-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8873,7 +8873,7 @@
       "to": "THM:T099-shao-yong-q6-kirchhoff-network",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T099-shao-yong-q6-kirchhoff-network.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8883,7 +8883,7 @@
       "to": "THM:T100-hypercube-moire-green-kubo-defects",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T100-hypercube-moire-green-kubo-defects.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8893,7 +8893,7 @@
       "to": "THM:T101-trigram-angular-phases-q6-plaquette-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T101-trigram-angular-phases-q6-plaquette-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8903,7 +8903,7 @@
       "to": "THM:T102-cubical-supersymmetry-heat-kernel-sakharov",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T102-cubical-supersymmetry-heat-kernel-sakharov.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8913,7 +8913,7 @@
       "to": "THM:T103-q6-z2-magnetic-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T103-q6-z2-magnetic-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8923,7 +8923,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8933,7 +8933,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8943,7 +8943,7 @@
       "to": "THM:T106-born-measure-q6-fdt-frank-burgers",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8953,7 +8953,7 @@
       "to": "THM:T107-q6-gray-torus-gibbs-fdt-defect-test",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
       "target_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8963,7 +8963,7 @@
       "to": "THM:T010-rumin-spectrum-poincare-sphere",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T021-rumin-analytic-torsion-2I.md",
       "target_card": "theorems/T010-rumin-spectrum-poincare-sphere.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8973,7 +8973,7 @@
       "to": "THM:T023-gamma-reflection-rumin-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
       "target_card": "theorems/T023-gamma-reflection-rumin-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8983,7 +8983,7 @@
       "to": "THM:T024-reynolds-intertwiners-rumin-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T025-rumin-middle-degree-blocks.md",
       "target_card": "theorems/T024-reynolds-intertwiners-rumin-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -8993,7 +8993,7 @@
       "to": "THM:T025-rumin-middle-degree-blocks",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T026-mckay-e8-2i-multiplicities.md",
       "target_card": "theorems/T025-rumin-middle-degree-blocks.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9003,7 +9003,7 @@
       "to": "THM:T021-rumin-analytic-torsion-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T021-rumin-analytic-torsion-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9013,7 +9013,7 @@
       "to": "THM:T022-eventual-hurwitz-rumin-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T022-eventual-hurwitz-rumin-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9023,7 +9023,7 @@
       "to": "THM:T023-gamma-reflection-rumin-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T023-gamma-reflection-rumin-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9033,7 +9033,7 @@
       "to": "THM:T024-rumin-kitaoka-operator-matching-3d",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9043,7 +9043,7 @@
       "to": "THM:T025-rumin-middle-degree-blocks",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T025-rumin-middle-degree-blocks.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9053,7 +9053,7 @@
       "to": "THM:T026-mckay-e8-2i-multiplicities",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T026-mckay-e8-2i-multiplicities.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9063,7 +9063,7 @@
       "to": "THM:T027-mckay-molien-rumin-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T027-mckay-molien-rumin-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9073,7 +9073,7 @@
       "to": "THM:T028-nine-twist-torsion-closure",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T028-nine-twist-torsion-closure.md",
       "target_card": "theorems/T028-nine-twist-torsion-closure.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9083,7 +9083,7 @@
       "to": "THM:T028-nine-twist-torsion-closure",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T029-rumin-gram-matrices-2i.md",
       "target_card": "theorems/T028-nine-twist-torsion-closure.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9093,7 +9093,7 @@
       "to": "THM:T073-unified-football-shell-rgs-prism-limit-program",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T076-constitutive-mechanics-fatigue-hysteresis-football-seams.md",
       "target_card": "theorems/T073-unified-football-shell-rgs-prism-limit-program.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9103,7 +9103,7 @@
       "to": "THM:T074-icosahedral-shell-binary-lift-hopf-seifert-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T076-constitutive-mechanics-fatigue-hysteresis-football-seams.md",
       "target_card": "theorems/T074-icosahedral-shell-binary-lift-hopf-seifert-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9113,7 +9113,7 @@
       "to": "THM:T075-seam-aware-ellipsoidal-ovaloid-reduction",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T076-constitutive-mechanics-fatigue-hysteresis-football-seams.md",
       "target_card": "theorems/T075-seam-aware-ellipsoidal-ovaloid-reduction.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9123,7 +9123,7 @@
       "to": "THM:T068-barycentric-covariance-quadrature-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "target_card": "theorems/T068-barycentric-covariance-quadrature-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9133,7 +9133,7 @@
       "to": "THM:T070-dirichlet-barycentric-phase-moments",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9143,7 +9143,7 @@
       "to": "THM:T077-bernoulli-gradient-barycentre-gauge-fluid-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "target_card": "theorems/T077-bernoulli-gradient-barycentre-gauge-fluid-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9153,7 +9153,7 @@
       "to": "THM:T079-morandotti-surface-gradient-barycentre-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "target_card": "theorems/T079-morandotti-surface-gradient-barycentre-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9163,7 +9163,7 @@
       "to": "THM:T081-morandotti-gamma-euler-barycentric-energy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "target_card": "theorems/T081-morandotti-gamma-euler-barycentric-energy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9173,7 +9173,7 @@
       "to": "THM:T083-supergolden-digamma-zeta-gamma-identity",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T085-supergolden-weber-hurwitz-digamma-bridge.md",
       "target_card": "theorems/T083-supergolden-digamma-zeta-gamma-identity.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9183,7 +9183,7 @@
       "to": "THM:T084-supergolden-digamma-odd-zeta-accelerated-formula",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T085-supergolden-weber-hurwitz-digamma-bridge.md",
       "target_card": "theorems/T084-supergolden-digamma-odd-zeta-accelerated-formula.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9193,7 +9193,7 @@
       "to": "THM:T068-barycentric-covariance-quadrature-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "target_card": "theorems/T068-barycentric-covariance-quadrature-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9203,7 +9203,7 @@
       "to": "THM:T069-q6-antipodal-walsh-covariance",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "target_card": "theorems/T069-q6-antipodal-walsh-covariance.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9213,7 +9213,7 @@
       "to": "THM:T070-dirichlet-barycentric-phase-moments",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9223,7 +9223,7 @@
       "to": "THM:T079-morandotti-surface-gradient-barycentre-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "target_card": "theorems/T079-morandotti-surface-gradient-barycentre-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9233,7 +9233,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9243,7 +9243,7 @@
       "to": "THM:T079-morandotti-surface-gradient-barycentre-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T087-covariant-discrete-hodge-curvature-seams.md",
       "target_card": "theorems/T079-morandotti-surface-gradient-barycentre-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9253,7 +9253,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T087-covariant-discrete-hodge-curvature-seams.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9263,7 +9263,7 @@
       "to": "THM:T086-discrete-structured-deformation-hodge-seam-energy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T087-covariant-discrete-hodge-curvature-seams.md",
       "target_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9273,7 +9273,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T088-qball-panel-frames-holonomy-anisotropy.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9283,7 +9283,7 @@
       "to": "THM:T086-discrete-structured-deformation-hodge-seam-energy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T088-qball-panel-frames-holonomy-anisotropy.md",
       "target_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9293,7 +9293,7 @@
       "to": "THM:T087-covariant-discrete-hodge-curvature-seams",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T088-qball-panel-frames-holonomy-anisotropy.md",
       "target_card": "theorems/T087-covariant-discrete-hodge-curvature-seams.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9303,7 +9303,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T089-gauge-fluid-bernoulli-variational-coupling.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9313,7 +9313,7 @@
       "to": "THM:T086-discrete-structured-deformation-hodge-seam-energy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T089-gauge-fluid-bernoulli-variational-coupling.md",
       "target_card": "theorems/T086-discrete-structured-deformation-hodge-seam-energy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9323,7 +9323,7 @@
       "to": "THM:T087-covariant-discrete-hodge-curvature-seams",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T089-gauge-fluid-bernoulli-variational-coupling.md",
       "target_card": "theorems/T087-covariant-discrete-hodge-curvature-seams.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9333,7 +9333,7 @@
       "to": "THM:T088-qball-panel-frames-holonomy-anisotropy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T089-gauge-fluid-bernoulli-variational-coupling.md",
       "target_card": "theorems/T088-qball-panel-frames-holonomy-anisotropy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9343,7 +9343,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T090-whitney-gauge-fluid-discretization.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9353,7 +9353,7 @@
       "to": "THM:T088-qball-panel-frames-holonomy-anisotropy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T090-whitney-gauge-fluid-discretization.md",
       "target_card": "theorems/T088-qball-panel-frames-holonomy-anisotropy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9363,7 +9363,7 @@
       "to": "THM:T089-gauge-fluid-bernoulli-variational-coupling",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T090-whitney-gauge-fluid-discretization.md",
       "target_card": "theorems/T089-gauge-fluid-bernoulli-variational-coupling.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9373,7 +9373,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9383,7 +9383,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9393,7 +9393,7 @@
       "to": "THM:T092-local-two-circle-frank-burgers-holonomy-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "target_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9403,7 +9403,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9413,7 +9413,7 @@
       "to": "THM:T092-local-two-circle-frank-burgers-holonomy-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "target_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9423,7 +9423,7 @@
       "to": "THM:T093-conforming-global-assembly-cartan-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "target_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9433,7 +9433,7 @@
       "to": "THM:T093-conforming-global-assembly-cartan-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
       "target_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9443,7 +9443,7 @@
       "to": "THM:T094-se2-holonomy-morandotti-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
       "target_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9453,7 +9453,7 @@
       "to": "THM:T068-barycentric-covariance-quadrature-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T068-barycentric-covariance-quadrature-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9463,7 +9463,7 @@
       "to": "THM:T069-q6-antipodal-walsh-covariance",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T069-q6-antipodal-walsh-covariance.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9473,7 +9473,7 @@
       "to": "THM:T070-dirichlet-barycentric-phase-moments",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9483,7 +9483,7 @@
       "to": "THM:T079-morandotti-surface-gradient-barycentre-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T079-morandotti-surface-gradient-barycentre-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9493,7 +9493,7 @@
       "to": "THM:T080-exact-discrete-stokes-qball-structured-gradient",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T080-exact-discrete-stokes-qball-structured-gradient.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9503,7 +9503,7 @@
       "to": "THM:T082-morandotti-second-order-first-variation-dirichlet-anisotropy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T082-morandotti-second-order-first-variation-dirichlet-anisotropy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9513,7 +9513,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9523,7 +9523,7 @@
       "to": "THM:T092-local-two-circle-frank-burgers-holonomy-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9533,7 +9533,7 @@
       "to": "THM:T093-conforming-global-assembly-cartan-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T093-conforming-global-assembly-cartan-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9543,7 +9543,7 @@
       "to": "THM:T094-se2-holonomy-morandotti-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "target_card": "theorems/T094-se2-holonomy-morandotti-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9553,7 +9553,7 @@
       "to": "THM:T068-barycentric-covariance-quadrature-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T068-barycentric-covariance-quadrature-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9563,7 +9563,7 @@
       "to": "THM:T069-q6-antipodal-walsh-covariance",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T069-q6-antipodal-walsh-covariance.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9573,7 +9573,7 @@
       "to": "THM:T070-dirichlet-barycentric-phase-moments",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T070-dirichlet-barycentric-phase-moments.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9583,7 +9583,7 @@
       "to": "THM:T092-local-two-circle-frank-burgers-holonomy-bridge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T092-local-two-circle-frank-burgers-holonomy-bridge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9593,7 +9593,7 @@
       "to": "THM:T097-barycentric-kinematic-frank-burgers-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9603,7 +9603,7 @@
       "to": "THM:T098-two-circle-positive-gradient-negative-barycentre-duality",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-bicircular-annular-deformation-reconstruction.md",
       "target_card": "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9613,7 +9613,7 @@
       "to": "THM:T091-frank-burgers-tensorial-anisotropy-composition-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-nonaffine-vesica-parameter-koopman-bridge.md",
       "target_card": "theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9623,7 +9623,7 @@
       "to": "THM:T097-barycentric-kinematic-frank-burgers-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-nonaffine-vesica-parameter-koopman-bridge.md",
       "target_card": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9633,7 +9633,7 @@
       "to": "THM:T098-two-circle-positive-gradient-negative-barycentre-duality",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T099-nonaffine-vesica-parameter-koopman-bridge.md",
       "target_card": "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9643,7 +9643,7 @@
       "to": "THM:T100-hypercube-moire-green-kubo-defects",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "target_card": "theorems/T100-hypercube-moire-green-kubo-defects.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9653,7 +9653,7 @@
       "to": "THM:T101-trigram-angular-phases-q6-plaquette-holonomy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "target_card": "theorems/T101-trigram-angular-phases-q6-plaquette-holonomy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9663,7 +9663,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9673,7 +9673,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9683,7 +9683,7 @@
       "to": "THM:T099-shao-yong-q6-kirchhoff-network",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "target_card": "theorems/T099-shao-yong-q6-kirchhoff-network.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9693,7 +9693,7 @@
       "to": "THM:T100-hypercube-moire-green-kubo-defects",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "target_card": "theorems/T100-hypercube-moire-green-kubo-defects.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9703,7 +9703,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9713,7 +9713,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9723,7 +9723,7 @@
       "to": "THM:T106-born-measure-q6-fdt-frank-burgers",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "target_card": "theorems/T106-born-measure-q6-fdt-frank-burgers.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9733,7 +9733,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T108-boolean-influences-q6-laplacian-cohomology.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9743,7 +9743,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T108-boolean-influences-q6-laplacian-cohomology.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9753,7 +9753,7 @@
       "to": "THM:T107-q6-gray-torus-gibbs-fdt-defect-test",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T108-boolean-influences-q6-laplacian-cohomology.md",
       "target_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9763,7 +9763,7 @@
       "to": "THM:T099-shao-yong-q6-kirchhoff-network",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "target_card": "theorems/T099-shao-yong-q6-kirchhoff-network.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9773,7 +9773,7 @@
       "to": "THM:T100-hypercube-moire-green-kubo-defects",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "target_card": "theorems/T100-hypercube-moire-green-kubo-defects.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9783,7 +9783,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9793,7 +9793,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9803,7 +9803,7 @@
       "to": "THM:T107-q6-gray-torus-gibbs-fdt-defect-test",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "target_card": "theorems/T107-q6-gray-torus-gibbs-fdt-defect-test.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9813,7 +9813,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T111-gp-zero-vortex-refinement.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9823,7 +9823,7 @@
       "to": "THM:T110-xy-torus-vortex-kthny-bkt",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T111-gp-zero-vortex-refinement.md",
       "target_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9833,7 +9833,7 @@
       "to": "THM:T110-xy-torus-vortex-kthny-bkt",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T112-golden-ratio-kthny-defect-geometry.md",
       "target_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9843,7 +9843,7 @@
       "to": "THM:T111-gp-zero-vortex-refinement",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T112-golden-ratio-kthny-defect-geometry.md",
       "target_card": "theorems/T111-gp-zero-vortex-refinement.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9853,7 +9853,7 @@
       "to": "THM:T110-xy-torus-vortex-kthny-bkt",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T113-quasicrystal-phonon-phason-gravitational-mass.md",
       "target_card": "theorems/T110-xy-torus-vortex-kthny-bkt.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9863,7 +9863,7 @@
       "to": "THM:T112-golden-ratio-kthny-defect-geometry",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T113-quasicrystal-phonon-phason-gravitational-mass.md",
       "target_card": "theorems/T112-golden-ratio-kthny-defect-geometry.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9873,7 +9873,7 @@
       "to": "THM:T113-quasicrystal-phonon-phason-gravitational-mass",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T113H-metric-variation-control-suite.md",
       "target_card": "theorems/T113-quasicrystal-phonon-phason-gravitational-mass.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9883,7 +9883,7 @@
       "to": "THM:T113A-metric-action-phonon-phason-mode-sensitivity",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T113H-metric-variation-control-suite.md",
       "target_card": "theorems/T113A-metric-action-phonon-phason-mode-sensitivity.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9893,7 +9893,7 @@
       "to": "THM:T121-icosahedral-a5-action-on-q6-clifford-module",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T124-mixed-tensor-product-3x3prime.md",
       "target_card": "theorems/T121-icosahedral-a5-action-on-q6-clifford-module.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9903,7 +9903,7 @@
       "to": "THM:T128-purcell-swimmer-q6-geometric-control",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T129-a5-equivariance-obstruction-and-calibrated-q6-purcell-map.md",
       "target_card": "theorems/T128-purcell-swimmer-q6-geometric-control.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9913,7 +9913,7 @@
       "to": "THM:T128-purcell-swimmer-q6-geometric-control",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "target_card": "theorems/T128-purcell-swimmer-q6-geometric-control.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9923,7 +9923,7 @@
       "to": "THM:T128-purcell-swimmer-q6-geometric-control",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T130-q6-discrete-gradients-barycentres-resistance.md",
       "target_card": "theorems/T128-purcell-swimmer-q6-geometric-control.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9933,7 +9933,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T130-q6-discrete-gradients-barycentres-resistance.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9943,7 +9943,7 @@
       "to": "THM:T113-quasicrystal-phonon-phason-gravitational-mass",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T113-quasicrystal-phonon-phason-gravitational-mass.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9953,7 +9953,7 @@
       "to": "THM:T113A-metric-action-phonon-phason-mode-sensitivity",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T113A-metric-action-phonon-phason-mode-sensitivity.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9963,7 +9963,7 @@
       "to": "THM:T113D-q6-rgs-phonon-internal-mode",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T113D-q6-rgs-phonon-internal-mode.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9973,7 +9973,7 @@
       "to": "THM:T113G-cut-project-symmetry-rank-two-isotropy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T113G-cut-project-symmetry-rank-two-isotropy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9983,7 +9983,7 @@
       "to": "THM:T128-purcell-swimmer-q6-geometric-control",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T128-purcell-swimmer-q6-geometric-control.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -9993,7 +9993,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10003,7 +10003,7 @@
       "to": "THM:T130-q6-discrete-gradients-barycentres-resistance",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "target_card": "theorems/T130-q6-discrete-gradients-barycentres-resistance.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10013,7 +10013,7 @@
       "to": "THM:T113D-q6-rgs-phonon-internal-mode",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T132-coupled-phonon-phason-ou-green-kubo.md",
       "target_card": "theorems/T113D-q6-rgs-phonon-internal-mode.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10023,7 +10023,7 @@
       "to": "THM:T113G-cut-project-symmetry-rank-two-isotropy",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T132-coupled-phonon-phason-ou-green-kubo.md",
       "target_card": "theorems/T113G-cut-project-symmetry-rank-two-isotropy.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10033,7 +10033,7 @@
       "to": "THM:T131-q6-phonon-phason-green-kubo-transport",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T132-coupled-phonon-phason-ou-green-kubo.md",
       "target_card": "theorems/T131-q6-phonon-phason-green-kubo-transport.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10043,7 +10043,7 @@
       "to": "THM:T132-coupled-phonon-phason-ou-green-kubo",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T132-coupled-phonon-phason-ou-green-kubo.md",
       "target_card": "theorems/T132-coupled-phonon-phason-ou-green-kubo.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10053,7 +10053,7 @@
       "to": "THM:T104-q6-cycle-cocycle-holonomy-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T137-q6-real-weighted-hodge-green-resolvent.md",
       "target_card": "theorems/T104-q6-cycle-cocycle-holonomy-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10063,7 +10063,7 @@
       "to": "THM:T105-hexagram-charge-moire-circuit-law",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T137-q6-real-weighted-hodge-green-resolvent.md",
       "target_card": "theorems/T105-hexagram-charge-moire-circuit-law.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10073,7 +10073,7 @@
       "to": "THM:T021-rumin-analytic-torsion-2I",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "target_card": "theorems/T021-rumin-analytic-torsion-2I.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10083,7 +10083,7 @@
       "to": "THM:T032-2i-irrep-molien-projectors",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "target_card": "theorems/T032-2i-irrep-molien-projectors.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10093,7 +10093,7 @@
       "to": "THM:T034-exact-2i-character-table",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "target_card": "theorems/T034-exact-2i-character-table.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10103,7 +10103,7 @@
       "to": "THM:T063-quaternion-su2-so3-double-cover",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "target_card": "theorems/T063-quaternion-su2-so3-double-cover.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10113,7 +10113,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10123,7 +10123,7 @@
       "to": "THM:T016-nielsen-ninomiya-q6-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10133,7 +10133,7 @@
       "to": "THM:T016-nielsen-ninomiya",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T016-nielsen-ninomiya.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10143,7 +10143,7 @@
       "to": "THM:T063-quaternion-su2-so3-double-cover",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T063-quaternion-su2-so3-double-cover.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10153,7 +10153,7 @@
       "to": "THM:T115-rgs-curved-clifford-coframe-identity",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T115-rgs-curved-clifford-coframe-identity.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10163,7 +10163,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10173,7 +10173,7 @@
       "to": "THM:T146-q6-ivm-psu-spinorial-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "target_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10183,7 +10183,7 @@
       "to": "THM:T016-nielsen-ninomiya-q6-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T016-nielsen-ninomiya-q6-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10193,7 +10193,7 @@
       "to": "THM:T016-nielsen-ninomiya",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T016-nielsen-ninomiya.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10203,7 +10203,7 @@
       "to": "THM:T063-quaternion-su2-so3-double-cover",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T063-quaternion-su2-so3-double-cover.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10213,7 +10213,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10223,7 +10223,7 @@
       "to": "THM:T146-q6-ivm-psu-spinorial-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10233,7 +10233,7 @@
       "to": "THM:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "target_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10243,7 +10243,7 @@
       "to": "THM:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T149-q6-clifford-graph-dirac-spectrum.md",
       "target_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10253,7 +10253,7 @@
       "to": "THM:T148-psu-antitwin-chiral-fluid-gauge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T149-q6-clifford-graph-dirac-spectrum.md",
       "target_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10263,7 +10263,7 @@
       "to": "THM:T119-binary-icosahedral-group-and-selected-representations",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md",
       "target_card": "theorems/T119-binary-icosahedral-group-and-selected-representations.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10273,7 +10273,7 @@
       "to": "THM:T121-icosahedral-a5-action-on-q6-clifford-module",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md",
       "target_card": "theorems/T121-icosahedral-a5-action-on-q6-clifford-module.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10283,7 +10283,7 @@
       "to": "THM:T144-2i-molien-cumulative-hilbert-odd-degree-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md",
       "target_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10293,7 +10293,7 @@
       "to": "THM:T146-dodecahedral-dual-q6-barycentre-spectral-audit",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md",
       "target_card": "theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10303,7 +10303,7 @@
       "to": "THM:T146-q6-ivm-psu-spinorial-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md",
       "target_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10313,7 +10313,7 @@
       "to": "THM:T144-2i-molien-cumulative-hilbert-odd-degree-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T156-h4-600cell-molien-green-comparison.md",
       "target_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10323,7 +10323,7 @@
       "to": "THM:T155-dodecahedral-gauss-map-levi-civita-hodge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T156-h4-600cell-molien-green-comparison.md",
       "target_card": "theorems/T155-dodecahedral-gauss-map-levi-civita-hodge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10333,7 +10333,7 @@
       "to": "THM:T034-exact-2i-character-table",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "target_card": "theorems/T034-exact-2i-character-table.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10343,7 +10343,7 @@
       "to": "THM:T034-explicit-2i-representations",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "target_card": "theorems/T034-explicit-2i-representations.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10353,7 +10353,7 @@
       "to": "THM:T035-exact-binary-icosahedral-model",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "target_card": "theorems/T035-exact-binary-icosahedral-model.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10363,7 +10363,7 @@
       "to": "THM:T144-2i-molien-cumulative-hilbert-odd-degree-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "target_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10373,7 +10373,7 @@
       "to": "THM:T156-h4-600cell-molien-green-comparison",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "target_card": "theorems/T156-h4-600cell-molien-green-comparison.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10383,7 +10383,7 @@
       "to": "THM:T034-exact-2i-character-table",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T158-exact-molien-green-spectral-transform.md",
       "target_card": "theorems/T034-exact-2i-character-table.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10393,7 +10393,7 @@
       "to": "THM:T144-2i-molien-cumulative-hilbert-odd-degree-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T158-exact-molien-green-spectral-transform.md",
       "target_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10403,7 +10403,7 @@
       "to": "THM:T157-2i-cayley-600cell-exact-spectrum",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T158-exact-molien-green-spectral-transform.md",
       "target_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10413,7 +10413,7 @@
       "to": "THM:T032-2i-irrep-molien-projectors",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T159-full-molien-periodic-green.md",
       "target_card": "theorems/T032-2i-irrep-molien-projectors.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10423,7 +10423,7 @@
       "to": "THM:T034-exact-2i-character-table",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T159-full-molien-periodic-green.md",
       "target_card": "theorems/T034-exact-2i-character-table.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10433,7 +10433,7 @@
       "to": "THM:T144-2i-molien-cumulative-hilbert-odd-degree-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T159-full-molien-periodic-green.md",
       "target_card": "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10443,7 +10443,7 @@
       "to": "THM:T157-2i-cayley-600cell-exact-spectrum",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T159-full-molien-periodic-green.md",
       "target_card": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10453,7 +10453,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10463,7 +10463,7 @@
       "to": "THM:T146-q6-ivm-psu-spinorial-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10473,7 +10473,7 @@
       "to": "THM:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10483,7 +10483,7 @@
       "to": "THM:T148-psu-antitwin-chiral-fluid-gauge",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10493,7 +10493,7 @@
       "to": "THM:T149-q6-clifford-graph-dirac-spectrum",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T149-q6-clifford-graph-dirac-spectrum.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10503,7 +10503,7 @@
       "to": "THM:T150-d6-fibonacci-hexagram-antipodal-two-sheet-correspondence",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "target_card": "theorems/T150-d6-fibonacci-hexagram-antipodal-two-sheet-correspondence.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10513,7 +10513,7 @@
       "to": "THM:T129-q6-cut-project-purcell-shape-map",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T129-q6-cut-project-purcell-shape-map.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10523,7 +10523,7 @@
       "to": "THM:T146-q6-ivm-psu-spinorial-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10533,7 +10533,7 @@
       "to": "THM:T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10543,7 +10543,7 @@
       "to": "THM:T163-q6-golden-cut-project-lorentzian-4complex",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T163-q6-golden-cut-project-lorentzian-4complex.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10553,7 +10553,7 @@
       "to": "THM:T164-quaternionic-three-branch-spin-resolution",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T164-quaternionic-three-branch-spin-resolution.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10563,7 +10563,7 @@
       "to": "THM:T165-biquaternionic-lorentzian-spin-lift",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T165-biquaternionic-lorentzian-spin-lift.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10573,7 +10573,7 @@
       "to": "THM:T166-q6-vertex-link-pl-obstruction",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
       "target_card": "theorems/T166-q6-vertex-link-pl-obstruction.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10583,7 +10583,7 @@
       "to": "THM:T163-q6-golden-cut-project-lorentzian-4complex",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
       "target_card": "theorems/T163-q6-golden-cut-project-lorentzian-4complex.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10593,7 +10593,7 @@
       "to": "THM:T166-q6-vertex-link-pl-obstruction",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
       "target_card": "theorems/T166-q6-vertex-link-pl-obstruction.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10603,7 +10603,7 @@
       "to": "THM:T167-q6-square-complex-4d-handlebody-thickening",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
       "target_card": "theorems/T167-q6-square-complex-4d-handlebody-thickening.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10613,7 +10613,7 @@
       "to": "THM:T168-q6-deterministic-square-attaching-words",
       "relation": "explicit-dependency-exact-path",
       "status": "explicit-header-path-reference-not-proof",
-      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@a44ac2a1a279110df7d673bf42093ef0afa0a847",
       "source_card": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
       "target_card": "theorems/T168-q6-deterministic-square-attaching-words.md",
       "caveat": "The source card explicitly declares this target in its dependency metadata and the target resolves by exact path. This is provenance only, not proof of logical implication, necessity, or proof use."
@@ -10635,7 +10635,7 @@
       "edges": 804,
       "primary_records": 284
     },
-    "note": "Primary main remains at commit 457179eed08f2f958a34cbce4f918616170a8cc0 with 311 theorem cards. Primary PR #1010 (open draft) carries the proposed explicit-dependency generator and regenerated CSV on branch fix/register-explicit-dependency-paths-2026-12-05. The former full-text mention scan (517/146/30/1) was not a dependency audit and is superseded. Proposed explicit header audit: 188 declared references, 185 exact-path resolutions, zero ambiguities, and three unresolved T095 references. The companion v8.0 graph uses only the 185 exact-path provenance edges; no proof implications are asserted. These dependency counts are from the unmerged source branch, not yet primary main. The 27 formerly unregistered/branch-proposal nodes are now represented as live-main-registered records with canonical filename-stem graph IDs; no topic classification or theorem status has been promoted.",
+    "note": "The primary register has 311 unique paths. Primary PR #1022 (follow-up to merged PR #1010) carries the T095 disposition and regenerated CSV. The former full-text mention scan (517/146/30/1) was not a dependency audit and is superseded. Current explicit header audit: 185 declared references, all 185 resolved to exact paths, zero ambiguities and zero unresolved references. The historical T095 adapter was implemented in T094 and its prescribed two-core fixture. The companion graph uses only the 185 exact-path provenance edges; no proof implications are asserted.",
     "primary_register_rebuild": {
       "pull_request": 981,
       "branch": "fix/regenerate-theorem-register-2026-12-05",
@@ -10656,31 +10656,27 @@
       "committed_register_up_to_date": true
     },
     "primary_source_branch": "fix/register-explicit-dependency-paths-2026-12-05",
-    "primary_source_commit": "a41d3321ad6cd3756d4ac4735bdfda0a3a2cdaeb",
-    "primary_source_pr": 1010,
-    "primary_source_pr_status": "open-draft; latest parser-correction workflow #115 succeeded",
+    "primary_source_commit": "a44ac2a1a279110df7d673bf42093ef0afa0a847",
+    "primary_source_pr": 1022,
+    "primary_source_pr_status": "open-draft",
     "explicit_dependency_audit": {
       "source_repository": "fabianleonaressi95/theorem",
       "source_branch": "fix/register-explicit-dependency-paths-2026-12-05",
-      "source_commit": "eb5acdf8fcf260c7b2a740950207a8eb86d832fb",
-      "source_pr": 1010,
+      "source_commit": "a44ac2a1a279110df7d673bf42093ef0afa0a847",
+      "source_pr": 1022,
       "source_pr_status": "open-draft",
       "theorem_cards": 311,
-      "declared_references": 188,
+      "declared_references": 185,
       "resolved_exact_paths": 185,
       "ambiguous_references": 0,
-      "unresolved_references": 3,
-      "unresolved_id": "T095",
-      "unresolved_sources": [
-        "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md",
-        "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
-        "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-      ],
-      "audit_workflow_run": 47551630898,
+      "unresolved_references": 0,
+      "retired_identifier": "T095",
+      "disposition": "No T095 theorem card was created. Historical PR #167 implemented the prescribed two-core source adapter inside T094 and added data/morandotti_two_core_core_holonomies.json. S011/T096/T097 now refer to T094 and/or the fixture.",
+      "audit_workflow_run": 47552869691,
       "audit_workflow_conclusion": "success",
       "tests_passed": 8,
       "register_checker_errors": 0,
-      "register_checker_warnings": 73,
+      "register_checker_warnings": 70,
       "report": "https://github.com/fabianleonaressi95/theorem/blob/fix/register-explicit-dependency-paths-2026-12-05/docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md",
       "retired_broad_scan_edges": 422,
       "replacement_exact_path_edges": 185,
