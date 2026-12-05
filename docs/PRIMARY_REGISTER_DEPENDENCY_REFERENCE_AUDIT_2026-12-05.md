@@ -10,14 +10,14 @@
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
 - 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
-- 54 formerly ambiguous occurrences across `T010`, `T016`, `T021`, `T024`, `T030` and `T032` are resolved by explicit source-card context (6 additional tokens).
-- 119 occurrences remain ambiguous because 24 tokens map to multiple current card paths.
+- 57 formerly ambiguous occurrences across `T010`, `T016`, `T021`, `T024`, `T030`, `T032` and `T033` are resolved by explicit source-card context (7 additional tokens).
+- 116 occurrences remain ambiguous because 24 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
-- The graph v6.7 contains 341 `declared-dependency-resolved-unique` edges and 54 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
+- The graph v6.8 contains 341 `declared-dependency-resolved-unique` edges and 57 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
 
-## Context-resolved display IDs (v6.7)
+## Context-resolved display IDs (v6.8)
 
-The following 54 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
+The following 57 occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
 
 | Token | Source card | Resolved target | Card-level reason |
 |---|---|---|---|
@@ -104,6 +104,16 @@ T032 is duplicated in the theorem tree: one card contains the nine exact 2I Moli
 | theorems/T158-c6-subgroups-and-restrictions.md | T032-2i-irrep-molien-projectors.md | Uses T032's nine Molien numerators for cumulative coefficient sums |
 | theorems/T159-full-molien-periodic-green.md | T032-2i-irrep-molien-projectors.md | Dependencies section names T032 as the source of the nine Molien covariant numerators |
 
+### T033 — Matrix units versus equivariant torsion synthesis (3 resolved occurrences)
+
+T033 has two competing cards: the finite-group matrix-unit construction and the equivariant Rumin torsion synthesis. Three source cards explicitly identify the matrix-unit construction. The fourth source card, T034 explicit representations, refers to **both** T033 cards (matrix-unit conventions and torsion additivity); because the register deduplicates the display token per source card, that occurrence remains ambiguous rather than being assigned arbitrarily.
+
+| Source card | Resolved target | Card-level basis |
+|---|---|---|
+| theorems/T034-exact-2i-character-table.md | T033-2i-exact-matrix-units.md | Explicitly identifies the matrix-unit formula and central-projector distinction |
+| theorems/T035-exact-binary-icosahedral-model.md | T033-2i-exact-matrix-units.md | Explicitly identifies the T033 matrix-unit convention for irreducible models |
+| theorems/T036-explicit-2i-irreducible-models.md | T033-2i-exact-matrix-units.md | Explicitly says T036 plus T033 makes the matrix-unit construction executable |
+
 ## Ambiguous display IDs
 
 Each row lists every current candidate path and every source card that declares the token. No candidate is selected for these 30 colliding tokens. Resolution requires reading the source card's local statement/context and recording an exact target path.
@@ -159,11 +169,11 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 4. If no candidate is supported, preserve the reference as unresolved and document the reason.
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
-**Fifty-four graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
+**Fifty-seven graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
 
 
 ## Edge policy and reconciliation
 
-For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Fifty-four formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Fifty-seven formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
 
-The 119 still-ambiguous occurrences (24 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 54 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 893 edges. Neither edge class certifies a mathematical proof dependency.
+The 116 still-ambiguous occurrences (24 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 57 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 896 edges. Neither edge class certifies a mathematical proof dependency.
