@@ -10153,7 +10153,8 @@
         "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
         "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md"
       ],
-      "graph_edge_policy": "No new edge inferred; ambiguous IDs require full-path/card-context review; T095 remains unresolved."
+      "graph_edge_policy": "No new edge inferred; ambiguous IDs require full-path/card-context review; T095 remains unresolved.",
+      "audit_document": "docs/PRIMARY_REGISTER_DEPENDENCY_REFERENCE_AUDIT_2026-12-05.md"
     }
   }
 }
