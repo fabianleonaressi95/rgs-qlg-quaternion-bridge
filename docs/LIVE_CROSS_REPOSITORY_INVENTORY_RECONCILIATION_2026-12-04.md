@@ -41,7 +41,7 @@ Full report: [explicit dependency-path audit](EXPLICIT_DEPENDENCY_AUDIT_2026-12-
 
 ## T095 disposition — implemented in T094, not a theorem card
 
-The historical branch `feat/T095-morandotti-core-holonomy-coupling` led to merged [theorem PR #167](https://github.com/fabianleonaressi95/theorem/pull/167) on 11 November 2026. PR #167 did not create a `T095` theorem file. It implemented the prescribed two-core source adapter inside [T094 — Numerical SE(2) holonomy audit and Morandotti source adapter](https://github.com/fabianleonaressi95/theorem/blob/main/theorems/T094-se2-holonomy-morandotti-audit.md) and added `data/morandotti_two_core_core_holonomies.json`.
+The historical branch `feat/T095-morandotti-core-holonomy-coupling` led to merged [theorem PR #167](https://github.com/fabianleonaressi95/theorem/pull/167) on 11 November 2026. PR #167 did not create a `T095` theorem file. It implemented the prescribed two-core source adapter inside [T094 — Numerical SE(2) holonomy audit and Morandotti source adapter](https://github.com/fabianleonaressi95/theorem/blob/main/theorems/T094-se2-holonomy-morandotti-audit.md) and added `data/morandotti_two_core_core_holonomies.json`. Subsequent [PR #169](https://github.com/fabianleonaressi95/theorem/pull/169) added T097 with a T093–T095 range reference but likewise did not create a T095 theorem card.
 
 On the PR #1022 source branch:
 - S011's broad range skips the nonexistent T095 identifier (`T091–T094, T096–T107`).
