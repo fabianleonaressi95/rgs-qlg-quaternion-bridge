@@ -1,5 +1,5 @@
 {
-  "schema": "unified-two-repository-theorem-graph/v6.5",
+  "schema": "unified-two-repository-theorem-graph/v6.6",
   "repositories": [
     "fabianleonaressi95/theorem",
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
@@ -11,13 +11,13 @@
     "verified_or_reviewed_direct_edges": 54,
     "classification_edges": 338,
     "hub_to_companion_edges": 30,
-    "note": "v6.5 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 36 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 137 ambiguous occurrences across 26 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
+    "note": "v6.6 dependency-reference reconciliation against primary main commit 457179eed08f2f958a34cbce4f918616170a8cc0. The 306 historical v5 imported dependency edges were removed and replaced by 341 unique-display-ID provenance edges plus 39 card-context-resolved edges (7 for T010/T016; 16 for T021; 13 for T024; 3 for T030). Both edge classes record register-declared references and target resolution only, not verified mathematical implications. 134 ambiguous occurrences across 25 tokens and 3 unresolved T095 occurrences remain unlinked. All 498 non-dependency v5 edges are preserved.",
     "total_nodes": 442,
-    "total_edges": 875,
+    "total_edges": 878,
     "companion_formal_suite_records": 51,
     "proposed_theorem_records": 0,
     "register_declared_dependencies_added": 341,
-    "register_dependency_ambiguities": 137,
+    "register_dependency_ambiguities": 134,
     "register_dependency_unresolved": 3,
     "programme_families": 10,
     "discrete_geometry_interfaces": 8,
@@ -25,7 +25,7 @@
     "construction_programmes": 1,
     "construction_workstreams": 8,
     "wormhole_programme_edges": 24,
-    "register_dependency_context_resolved": 36
+    "register_dependency_context_resolved": 39
   },
   "nodes": [
     {
@@ -11187,6 +11187,42 @@
       "source_card": "theorems/T027-mckay-molien-rumin-bridge.md",
       "target_card": "theorems/T024-rumin-kitaoka-operator-matching-3d.md",
       "resolution_rationale": "The source states that the Rumin zeta combination, exceptional boundary families, grading weights and determinant-line convention are governed by T021–T024; T024's matching result in that chain is the operator/torsion-convention theorem.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T031-rumin-2i-equivariance",
+      "to": "THM:T030-rumin-explicit-central-differential",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T030",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T031-rumin-2i-equivariance.md",
+      "target_card": "theorems/T030-rumin-explicit-central-differential.md",
+      "resolution_rationale": "The source explicitly describes T030 as the local central differential and its formal adjoint in the Darboux model.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T032-rumin-fixed-harmonic-matrix",
+      "to": "THM:T030-rumin-polar-factorization",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T030",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T032-rumin-fixed-harmonic-matrix.md",
+      "target_card": "theorems/T030-rumin-polar-factorization.md",
+      "resolution_rationale": "The source explicitly calls T030 the separate polar-factorization contribution and describes its positive square root of the Gram matrix.",
+      "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
+    },
+    {
+      "from": "THM:T033-2i-exact-matrix-units",
+      "to": "THM:T030-rumin-explicit-central-differential",
+      "relation": "declared-dependency-context-resolved",
+      "status": "context-resolved-from-card-text-not-proof",
+      "declared_token": "T030",
+      "source_register": "docs/THEOREM_MASTER_REGISTER.csv@457179eed08f2f958a34cbce4f918616170a8cc0",
+      "source_card": "theorems/T033-2i-exact-matrix-units.md",
+      "target_card": "theorems/T030-rumin-explicit-central-differential.md",
+      "resolution_rationale": "The source explicitly says T030 supplies the local normalized-representative formula for the central Rumin differential.",
       "caveat": "Card-context resolution of an ambiguous display ID only. This records the intended referenced record; it is not evidence that the source theorem proof logically depends on or invokes the target."
     }
   ],
