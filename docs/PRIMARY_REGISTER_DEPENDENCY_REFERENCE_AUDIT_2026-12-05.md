@@ -10,12 +10,12 @@
 - 517 raw dependency occurrences across 311 cards (using the generator's exact `DEP_RE` and per-card deduplication).
 - 146 distinct dependency display-ID tokens.
 - 341 occurrences resolve by unique display-ID match (115 distinct uniquely resolving tokens).
-- 7 formerly ambiguous occurrences across `T010` and `T016` are resolved by explicit source-card context (2 additional tokens).
-- 166 occurrences remain ambiguous because 28 tokens map to multiple current card paths.
+- 23 formerly ambiguous occurrences across `T010`, `T016` and `T021` are resolved by explicit source-card context (3 additional tokens).
+- 150 occurrences remain ambiguous because 27 tokens map to multiple current card paths.
 - 3 occurrences of `T095` have no matching card in the current theorem tree.
-- The graph v6.2 contains 341 `declared-dependency-resolved-unique` edges and 7 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
+- The graph v6.3 contains 341 `declared-dependency-resolved-unique` edges and 23 `declared-dependency-context-resolved` edges. Both edge classes record reference provenance and target resolution only, not proof implications.
 
-## Context-resolved display IDs (v6.2)
+## Context-resolved display IDs (v6.3)
 
 The following seven occurrences were resolved by reading the source cards and comparing the competing candidate records. Each graph edge retains the original display token, full source/target paths, and a short resolution rationale. These are **context-resolved references**, not certified proof dependencies.
 
@@ -29,7 +29,30 @@ The following seven occurrences were resolved by reading the source cards and co
 | `T016` | `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | Dependencies and References name the Q6 fermion-doubling audit. |
 | `T016` | `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | `theorems/T016-nielsen-ninomiya-q6-audit.md` | The dependency is the Nielsen–Ninomiya constraint in the Q6/Anti-Twin chain. |
 
-The remaining candidates for these tokens are not interchangeable: the two T010 cards cover different results (para-Kähler Liouville versus Rumin spectral reduction), while the selected T016 card is the Q6-specific audit. The 7 edges are typed `declared-dependency-context-resolved` and explicitly do **not** assert logical proof dependence.
+The remaining candidates for these tokens are not interchangeable: the two T010 cards cover different results (para-Kähler Liouville versus Rumin spectral reduction), while the selected T016 card is the Q6-specific audit. The 23 edges are typed `declared-dependency-context-resolved` and explicitly do **not** assert logical proof dependence.
+
+### T021 — Rumin spectral/torsion record (16 occurrences)
+
+The sixteen source cards below all refer to the Rumin spectral/Molien/torsion result, not to the competing T021 critical-Sobolev gauge-trace audit. Their text explicitly names the Rumin torsion, character-twisted spectral data, Molien covariants, or T021's Rumin input chain.
+
+| Source card | Card-level basis |
+|---|---|
+| theorems/T022-eventual-hurwitz-rumin-2I.md | Corrected Hurwitz continuation of the Rumin torsion values from T021 |
+| theorems/T023-gamma-reflection-rumin-2I.md | Gamma-product closure for T021/T022's nine Rumin twists |
+| theorems/T024-reynolds-intertwiners-rumin-2I.md | Rumin isotypic projectors and trivial-isotypic multiplicities |
+| theorems/T024-rumin-kitaoka-operator-matching-3d.md | Character-twisted spectral calculation and torsion convention from T021–T023 |
+| theorems/T025-rumin-middle-degree-blocks.md | Middle-degree Rumin blocks in the T021–T024 Molien/character chain |
+| theorems/T026-mckay-e8-2i-multiplicities.md | McKay recurrence matched to T021's Rumin multiplicities |
+| theorems/T027-mckay-molien-rumin-bridge.md | Coefficientwise bridge to T021's nine Rumin covariants |
+| theorems/T028-nine-twist-torsion-closure.md | Explicit dependence on T021–T027 and nine-twist torsion synthesis |
+| theorems/T031-rumin-2i-equivariance.md | Character-twisted Rumin spectral/Molien data |
+| theorems/T032-2i-irrep-molien-projectors.md | Exact import of T021's nine Rumin Molien numerators |
+| theorems/T033-equivariant-rumin-torsion-synthesis.md | Rumin representation multiplicities and Molien generating functions |
+| theorems/T034-exact-2i-character-table.md | Character table reconstructed from T021's Rumin Molien covariants |
+| theorems/T034-explicit-2i-representations.md | Explicit matrix models cross-checked against T021's Rumin labels/data |
+| theorems/T035-exact-binary-icosahedral-model.md | T021/T034 conjugacy-class convention for the 2I Rumin calculation |
+| theorems/T036-explicit-2i-irreducible-models.md | Irreducible models selected using T021's Molien multiplicities |
+| theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md | Explicit Dependencies section names T021's 2I Molien covariants |
 
 ## Ambiguous display IDs
 
@@ -86,11 +109,11 @@ Do not substitute a neighboring identifier or infer an intended card from title 
 4. If no candidate is supported, preserve the reference as unresolved and document the reason.
 5. Only after source-level review may a typed graph edge be added. Shared vocabulary, numeric ID similarity, or a passing test is insufficient.
 
-**Seven graph edges were added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
+**Twenty-three graph edges have been added after source-card review.** They are separately typed as context-resolved declaration provenance and do not certify proof dependencies. The historical v5 imported dependency counts remain historical.
 
 
 ## Edge policy and reconciliation
 
-For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Seven formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
+For each source card, the canonical generator extracts dependency tokens using `\\bMQ-T\\d{3}\\b|\\bT\\d{3}\\b`, removes the source card's own ID and deduplicates the remaining tokens. If a token maps to exactly one current card path, the graph records one edge with relation `declared-dependency-resolved-unique`, exact source/target paths and the token. Its status is `unique-display-id-resolution-not-proof`: it records unique metadata resolution, not mathematical dependency. Twenty-three formerly ambiguous occurrences were resolved from explicit source-card context and are recorded separately with relation `declared-dependency-context-resolved`, full paths, and a resolution rationale.
 
-The 166 still-ambiguous occurrences (28 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 7 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 846 edges. Neither edge class certifies a mathematical proof dependency.
+The 150 still-ambiguous occurrences (27 display-ID tokens) and three unresolved `T095` occurrences are not edges. The older 306 v5 `declared-dependency-unreviewed` edges were removed and replaced by 341 unique-resolution provenance edges plus 23 card-context-resolved provenance edges. All 498 other graph edges were preserved. Current graph totals: 442 nodes / 862 edges. Neither edge class certifies a mathematical proof dependency.
