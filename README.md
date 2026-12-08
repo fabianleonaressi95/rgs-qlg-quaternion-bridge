@@ -12,11 +12,17 @@ This repository develops finite mathematical constructions and computational aud
 
 ## Record-level theorem dependency reconciliation
 
-- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** imports 306 uniquely declared theorem dependencies from the primary register as explicitly unreviewed graph edges. It also records 101 ambiguous references, 3 unresolved references, and the four main-tree cards missing from the generated register. These are not promoted to proof dependencies.
+- **[Record-level audit](docs/T161_RECORD_LEVEL_DEPENDENCY_RECONCILIATION_2026-11-27.md)** is a historical 27-November v5 snapshot. Its 306 imported references, 101 ambiguities and 3 unresolved tokens have been superseded by the v8.1 explicit dependency-path audit below; do not treat those historical counts as current.
+
+## Live cross-repository inventory audit
+
+- [4 December 2026 live inventory reconciliation](docs/LIVE_CROSS_REPOSITORY_INVENTORY_RECONCILIATION_2026-12-04.md) — 311 primary theorem cards, 311 registered paths, 51 formal suite records and 14 overlapping catalogue summaries. The v8.1 graph contains 442 nodes / 683 edges: 185 exact-path explicit dependency references plus 498 other typed edges. The former 422 full-text/context-resolved dependency edges have been retired; zero explicit references are ambiguous or unresolved. The former T095 adapter is implemented in T094 and its prescribed fixture. The 185 edges are provenance only, not proof implications.
+- [Corrected explicit dependency-path audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) — 185 declared references, all 185 exact paths, zero ambiguous and zero unresolved; the historical T095 adapter is implemented in T094 and its fixture.
+- [Primary explicit-dependency implementation](https://github.com/fabianleonaressi95/theorem/pull/1022) — final T095 disposition and regenerated 185-path register (open draft; follow-up to merged PR #1010).
 
 ## T161 programme-wide geometric integration
 
-- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v3](docs/UNIFIED_THEOREM_EDGES.json) now include the 284 theorem Markdown records in the primary repository's 27-November main-tree snapshot, the 51 formal suite records S01–S51, and the proposed T161 Q6–golden cut-and-project–rhombic triacontahedron–IVM–Lorentzian spin node. New filename/range classifications are explicitly provisional navigation links, not proof dependencies. T161 is distinct from the existing T150 Fibonacci/two-sheet theorem.
+- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** and [machine-readable registry v8.1](docs/UNIFIED_THEOREM_EDGES.json) contain 311 primary theorem records, 51 formal suite records S01–S51, 14 catalogue summaries, 8 thematic hubs and supporting nodes. The v8.1 dependency layer contains only 185 exact-path references from explicit source-card metadata; zero are ambiguous or unresolved. The 422 v7.2 broad-scan/context-guessed edges were removed; 498 other typed edges were preserved. No edge is asserted to be a proof implication. T161 remains distinct from the existing T150 Fibonacci/two-sheet theorem.
 
 ## Canonical suite formalization
 
