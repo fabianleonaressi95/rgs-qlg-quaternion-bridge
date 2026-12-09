@@ -27,7 +27,7 @@ def test_two_sheet_cylinder_dimensions_and_exact_chain_maps():
     assert all(a.relative_chain_map_identities)
 
 
-def test_relative_throat_fundamental_class_maps_isomorphically():
+def test_relative_interval_class_maps_isomorphically():
     a = audit_two_sheet_throat_cylinder()
     assert a.source_connected and a.target_connected
     assert a.relative_h1_isomorphism
