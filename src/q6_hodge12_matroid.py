@@ -173,6 +173,11 @@ def _audit_data(data, expected_rank, label):
         for r in range(expected_rank + 1)
     }
     parallel = _parallel_classes(data["rows"], data["zero_rows"])
+    parallel_sizes = sorted((len(cls) for cls in parallel), reverse=True)
+    representatives = [data["rows"][cls[0]] for cls in parallel]
+    simplification_rank = (
+        int(sp.Matrix(representatives).rank()) if representatives else 0
+    )
     bottom = frozenset(data["zero_rows"])
     whole = frozenset(range(basis.rows))
     return {
@@ -183,7 +188,13 @@ def _audit_data(data, expected_rank, label):
         "loop_indices": list(data["zero_rows"]),
         "loop_count": len(data["zero_rows"]),
         "parallel_class_count": len(parallel),
+        "parallel_class_sizes": parallel_sizes,
         "parallel_classes": [list(x) for x in parallel],
+        "simplification_rank": simplification_rank,
+        "parallel_extension_of_free_matroid": (
+            len(parallel) == expected_rank
+            and simplification_rank == expected_rank
+        ),
         "flat_count_including_bottom_and_top": len(flats),
         "flat_rank_distribution": rank_distribution,
         "proper_nonempty_flat_count": sum(
