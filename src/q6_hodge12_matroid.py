@@ -142,7 +142,8 @@ def audit_hodge12_matroid():
         "flat_count_including_empty_and_whole": len(flats),
         "flat_rank_distribution": rank_distribution,
         "proper_nonempty_flat_count": sum(
-            1 for f in flats if f and flat_ranks[f] < 5
+            1 for f in flats
+            if f != frozenset(data["zero_rows"]) and flat_ranks[f] < 5
         ),
         "A5_group_order": int(group["group_order"]),
         "A5_flat_invariance_failures": a5_failures,
