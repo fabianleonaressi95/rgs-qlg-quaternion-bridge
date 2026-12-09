@@ -1,15 +1,17 @@
-"""Exact two-sheet collar/cylinder built from the non-degenerate Gate-D map.
+"""Exact two-sheet Kathara -> T224 -> collar chain construction.
 
-The source is the filled planar Kathara complex K; the target is Q6^(2).
-The collar is the cellular product with I=[0,1]. Its two ends are the PSU
-and Anti-Twin sheet labels, while K x I is the finite throat collar.
+Compose the non-degenerate Gate-D map K_Kathara -> Q6^(2) with the
+T224 subdivision map Q6^(2) -> D_- union_{J(6,3)} D_+. Then take the
+cellular product with I=[0,1]. The shared 90 equatorial diagonals remain
+single generators in the T224 pushout and acquire prism cells in D x I.
 
-This is a finite combinatorial chain construction. It is not a Lorentzian
-4-manifold, a solution of field equations, or a physical PSU identification.
+This is a finite combinatorial chain construction, not a Lorentzian
+4-manifold, a physical PSU identification, or a solution of field equations.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import product
 import numpy as np
 
 from src.kathara_cellular_complex import audit_kathara_cellular_complex
@@ -17,6 +19,10 @@ from src.kathara_q6_nondegenerate_chain_map import (
     audit_nondegenerate_kathara_q6_chain_map,
 )
 from src.q6_complex import build_q6_complex
+
+
+def _zeros(m, n):
+    return np.zeros((m, n), dtype=np.int64)
 
 
 def _block_matrix(rows):
@@ -30,10 +36,6 @@ def _block_matrix(rows):
             for j, block in enumerate(row)
         ]))
     return np.vstack(out)
-
-
-def _zeros(m, n):
-    return np.zeros((m, n), dtype=np.int64)
 
 
 def _block_diag(*blocks):
@@ -50,7 +52,7 @@ def _block_diag(*blocks):
 
 
 def _product_cylinder_boundaries(b1, b2):
-    """Return D1,D2,D3 for C_*(K) tensor C_*([0,1]).
+    """Return D1,D2,D3 for C_*(base) tensor C_*([0,1]).
 
     Ordering in degree n: bottom C_n, top C_n, prism C_(n-1).
     """
@@ -61,8 +63,7 @@ def _product_cylinder_boundaries(b1, b2):
     i0 = np.eye(n0, dtype=np.int64)
     i1 = np.eye(n1, dtype=np.int64)
     i2 = np.eye(n2, dtype=np.int64)
-    z01, z12 = _zeros(n0, n1), _zeros(n1, n2)
-    z02 = _zeros(n0, n2)
+    z01, z12, z02 = _zeros(n0, n1), _zeros(n1, n2), _zeros(n0, n2)
 
     d1 = _block_matrix([
         [b1, z01, -i0],
@@ -95,6 +96,26 @@ def _product_map(r0, r1, r2):
     )
 
 
+def _rank_mod_prime(matrix, prime=1_000_003):
+    a = np.asarray(matrix, dtype=np.int64).copy() % prime
+    rows, cols = a.shape
+    rank = 0
+    for col in range(cols):
+        pivot = next((r for r in range(rank, rows) if a[r, col] % prime), None)
+        if pivot is None:
+            continue
+        a[[rank, pivot]] = a[[pivot, rank]]
+        inv = pow(int(a[rank, col]), -1, prime)
+        a[rank] = (a[rank] * inv) % prime
+        for r in range(rows):
+            if r != rank and a[r, col]:
+                a[r] = (a[r] - int(a[r, col]) * a[rank]) % prime
+        rank += 1
+        if rank == rows:
+            break
+    return rank
+
+
 def _connected(vertex_count, edges):
     vertices = sorted({v for edge in edges for v in edge})
     if len(vertices) != vertex_count:
@@ -113,6 +134,105 @@ def _connected(vertex_count, edges):
     return len(seen) == vertex_count
 
 
+def _build_t224_subdivision(q6):
+    """Build D=T224 and its integral subdivision map S:Q6^(2)->D.
+
+    Original edges are retained, and every crossing square is replaced by
+    the lower/upper triangles sharing its weight-three diagonal.
+    """
+    original_edges = tuple(q6.edges)
+    original_faces = tuple(q6.faces)
+    diagonals = []
+    face_specs = []
+    crossing_count = 0
+
+    for face_id, face in enumerate(original_faces):
+        weights = tuple(int(v).bit_count() for v in face)
+        if max(weights) <= 3 or min(weights) >= 3:
+            face_specs.append((face_id, (face,)))
+        else:
+            if weights != (2, 3, 4, 3):
+                raise AssertionError("unexpected Q6 throat-crossing square ordering")
+            lower = (face[0], face[1], face[3])
+            upper = (face[1], face[2], face[3])
+            diagonal = tuple(sorted((face[1], face[3])))
+            diagonals.append(diagonal)
+            face_specs.append((face_id, (lower, upper)))
+            crossing_count += 1
+
+    interface_edges = tuple(sorted(set(diagonals)))
+    if len(interface_edges) != 90 or crossing_count != 90:
+        raise AssertionError("T224 must have exactly 90 shared equatorial diagonals")
+
+    edges = tuple(sorted(set(original_edges) | set(interface_edges)))
+    edge_index = {edge: i for i, edge in enumerate(edges)}
+    faces = []
+    subdivision_columns = [[] for _ in original_faces]
+    interface_vertices = {v for v in q6.vertices if int(v).bit_count() == 3}
+
+    for original_face_id, pieces in face_specs:
+        for piece in pieces:
+            new_face_id = len(faces)
+            faces.append(tuple(piece))
+            subdivision_columns[original_face_id].append(new_face_id)
+
+    b1 = _zeros(len(q6.vertices), len(edges))
+    for j, (u, v) in enumerate(edges):
+        b1[u, j], b1[v, j] = -1, 1
+
+    b2 = _zeros(len(edges), len(faces))
+    for face_id, face in enumerate(faces):
+        for u, v in zip(face, face[1:] + face[:1]):
+            edge = (min(u, v), max(u, v))
+            b2[edge_index[edge], face_id] += 1 if u < v else -1
+
+    s0 = np.eye(len(q6.vertices), dtype=np.int64)
+    s1 = _zeros(len(edges), len(original_edges))
+    for j, edge in enumerate(original_edges):
+        s1[edge_index[edge], j] = 1
+    s2 = _zeros(len(faces), len(original_faces))
+    for old_face, new_faces in enumerate(subdivision_columns):
+        for new_face in new_faces:
+            s2[new_face, old_face] = 1
+
+    degree = {v: 0 for v in interface_vertices}
+    for u, v in interface_edges:
+        degree[u] += 1
+        degree[v] += 1
+    if len(interface_vertices) != 20 or set(degree.values()) != {9}:
+        raise AssertionError("T224 interface is not the 9-regular J(6,3) graph")
+    if len(faces) != 330 or len(edges) != 282:
+        raise AssertionError("T224 target cell counts are incorrect")
+
+    if not np.array_equal(b1 @ s1, s0 @ q6.boundary_1.astype(np.int64)):
+        raise AssertionError("T224 subdivision fails in degree one")
+    if not np.array_equal(b2 @ s2, s1 @ q6.boundary_2.astype(np.int64)):
+        raise AssertionError("T224 subdivision fails in degree two")
+
+    # Each original square maps to one distinct cell or to its own two
+    # triangles, so S2 is injective over every field.
+    supports = [set(np.flatnonzero(s2[:, j])) for j in range(s2.shape[1])]
+    if any(not support for support in supports):
+        raise AssertionError("a Q6 square has no T224 subdivision image")
+    if any(supports[i] & supports[j] for i in range(len(supports))
+           for j in range(i + 1, len(supports))):
+        raise AssertionError("T224 subdivision face supports overlap")
+
+    return {
+        "edges": edges,
+        "faces": tuple(faces),
+        "boundary_1": b1,
+        "boundary_2": b2,
+        "S0": s0,
+        "S1": s1,
+        "S2": s2,
+        "interface_vertices": tuple(sorted(interface_vertices)),
+        "interface_edges": interface_edges,
+        "interface_degree_min": min(degree.values()),
+        "interface_degree_max": max(degree.values()),
+    }
+
+
 @dataclass(frozen=True)
 class TwoSheetThroatCylinderAudit:
     source_dimensions: tuple[int, ...]
@@ -124,20 +244,39 @@ class TwoSheetThroatCylinderAudit:
     source_connected: bool
     target_connected: bool
     relative_h1_isomorphism: bool
-    gate_d_face_rank_mod_prime: int
-    gate_d_face_count: int
+    interface_vertex_count: int
+    interface_edge_count: int
+    interface_degree_min: int
+    interface_degree_max: int
+    composite_face_rank_mod_prime: int
+    source_face_count: int
     status: str
 
 
 def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
     source = audit_kathara_cellular_complex()
-    target = build_q6_complex()
+    q6 = build_q6_complex()
     gate_d = audit_nondegenerate_kathara_q6_chain_map()
+    target = _build_t224_subdivision(q6)
+
+    # Compose Gate D with the T224 subdivision map. The common J(6,3)
+    # diagonals remain shared generators in the pushout target.
+    r0 = target["S0"] @ np.asarray(gate_d.R0, dtype=np.int64)
+    r1 = target["S1"] @ np.asarray(gate_d.R1, dtype=np.int64)
+    r2 = target["S2"] @ np.asarray(gate_d.R2, dtype=np.int64)
+    target_b1, target_b2 = target["boundary_1"], target["boundary_2"]
+
+    if not np.array_equal(target_b1 @ r1, r0 @ np.asarray(source.b1, dtype=np.int64)):
+        raise AssertionError("composite Kathara -> T224 chain identity failed in degree one")
+    if not np.array_equal(target_b2 @ r2, r1 @ np.asarray(source.b2, dtype=np.int64)):
+        raise AssertionError("composite Kathara -> T224 chain identity failed in degree two")
+
+    face_rank = _rank_mod_prime(r2)
+    if face_rank != len(source.faces):
+        raise AssertionError("composite face lift lost rank")
 
     s1, s2, s3 = _product_cylinder_boundaries(source.b1, source.b2)
-    t1, t2, t3 = _product_cylinder_boundaries(
-        target.boundary_1, target.boundary_2
-    )
+    t1, t2, t3 = _product_cylinder_boundaries(target_b1, target_b2)
     source_d = (s1, s2, s3)
     target_d = (t1, t2, t3)
     source_sq = all(
@@ -151,7 +290,7 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
     if not source_sq or not target_sq:
         raise AssertionError("product-cylinder boundary does not square to zero")
 
-    g0, g1, g2, g3 = _product_map(gate_d.R0, gate_d.R1, gate_d.R2)
+    g0, g1, g2, g3 = _product_map(r0, r1, r2)
     maps = (g0, g1, g2, g3)
     chain_ok = tuple(
         np.array_equal(target_d[n-1] @ maps[n], maps[n-1] @ source_d[n-1])
@@ -161,25 +300,25 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
         raise AssertionError("product chain map identities failed")
 
     relative_ok = (
-        np.array_equal(target.boundary_1 @ gate_d.R1, gate_d.R0 @ source.b1),
-        np.array_equal(target.boundary_2 @ gate_d.R2, gate_d.R1 @ source.b2),
+        np.array_equal(target_b1 @ r1, r0 @ np.asarray(source.b1, dtype=np.int64)),
+        np.array_equal(target_b2 @ r2, r1 @ np.asarray(source.b2, dtype=np.int64)),
     )
     if not all(relative_ok):
         raise AssertionError("relative prism chain map identities failed")
 
     source_connected = _connected(len(source.vertices), source.edges)
-    target_connected = _connected(len(target.vertices), target.edges)
+    target_connected = _connected(len(q6.vertices), target["edges"])
     h1_relative_iso = (
         source_connected and target_connected
-        and np.all(np.sum(np.asarray(gate_d.R0), axis=0) == 1)
-        and np.all(np.sum(np.asarray(gate_d.R0), axis=1) <= 1)
+        and np.all(np.sum(r0, axis=0) == 1)
+        and np.all(np.sum(r0, axis=1) <= 1)
     )
     if not h1_relative_iso:
-        raise AssertionError("relative fundamental collar class is not certified")
+        raise AssertionError("relative interval generator is not certified")
 
     return TwoSheetThroatCylinderAudit(
         source_dimensions=(24, 54, 41, 10),
-        target_dimensions=(128, 448, 672, 240),
+        target_dimensions=(128, 628, 942, 330),
         source_boundary_squared_zero=source_sq,
         target_boundary_squared_zero=target_sq,
         chain_map_identities=chain_ok,
@@ -187,10 +326,15 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
         source_connected=source_connected,
         target_connected=target_connected,
         relative_h1_isomorphism=h1_relative_iso,
-        gate_d_face_rank_mod_prime=gate_d.R2_rank_mod_prime,
-        gate_d_face_count=gate_d.R2.shape[1],
+        interface_vertex_count=len(target["interface_vertices"]),
+        interface_edge_count=len(target["interface_edges"]),
+        interface_degree_min=target["interface_degree_min"],
+        interface_degree_max=target["interface_degree_max"],
+        composite_face_rank_mod_prime=face_rank,
+        source_face_count=len(source.faces),
         status=(
-            "EXACT FINITE TWO-SHEET COLLAR CHAIN MAP; relative H1 isomorphism; "
-            "not a Lorentzian 4-manifold and not a physical PSU solution."
+            "EXACT FINITE TWO-SHEET T224 COLLAR; shared J(6,3) interface retained; "
+            "relative H1 interval isomorphism; not a Lorentzian 4-manifold and "
+            "not a physical PSU solution."
         ),
     )
