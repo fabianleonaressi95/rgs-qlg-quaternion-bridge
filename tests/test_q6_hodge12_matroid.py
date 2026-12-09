@@ -45,3 +45,17 @@ def test_full_hodge12_rank_six_flats_are_a5_invariant():
     assert report["A5_exact_subspace_invariance_failures"] == 0
     assert report["AHK_top_degree_if_loopless"] == 5
     assert report["degree_matches_D5_complex_dimension"] is True
+
+
+from src.q6_hodge12_matroid import audit_full_hodge12_decomposition
+
+
+def test_full_hodge12_is_exact_trivial_line_plus_coexact_v5():
+    report = audit_full_hodge12_decomposition()
+    assert report["exact_dimension"] == 1
+    assert report["coexact_dimension"] == 5
+    assert report["full_dimension"] == 6
+    assert report["direct_sum_rank"] == 6
+    assert report["full_span_rank"] == 6
+    assert report["A5_exact_line_failures"] == 0
+    assert report["all_checks_passed"] is True
