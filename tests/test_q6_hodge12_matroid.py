@@ -45,6 +45,10 @@ def test_full_hodge12_rank_six_flats_are_a5_invariant():
     assert report["A5_exact_subspace_invariance_failures"] == 0
     assert report["AHK_top_degree_if_loopless"] == 5
     assert report["degree_matches_D5_complex_dimension"] is True
+    assert report["parallel_class_count"] == 6
+    assert report["parallel_class_sizes"] == [32, 32, 32, 32, 32, 32]
+    assert report["simplification_rank"] == 6
+    assert report["parallel_extension_of_free_matroid"] is True
 
 
 from src.q6_hodge12_matroid import audit_full_hodge12_decomposition
