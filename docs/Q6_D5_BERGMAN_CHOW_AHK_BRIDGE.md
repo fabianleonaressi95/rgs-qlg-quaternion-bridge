@@ -271,3 +271,74 @@ lattice is checked by exact rational closure plus the 60 induced signed
 permutations. Looplessness and the actual flat counts are reported by the
 CI audit, not assumed in advance. AHK applies only after the loopless
 condition (or deletion of loops) is established.
+
+
+## 11. Exact simplification: six parallel classes and the type-A5 braid fan
+
+An exact rational computation of the rows of
+\(U_{\mathrm{full}}\in\mathbb Q^{192\times6}\) gives a much stronger
+description than rank six alone:
+
+- there are no zero rows (no loops);
+- there are exactly six projective row classes;
+- each class contains exactly 32 edge coordinates;
+- one representative from each class has rank six.
+
+Thus the represented matroid is exactly
+\[
+M_{12}^{\mathrm{full}}\cong
+U_{1,32}\oplus U_{1,32}\oplus U_{1,32}
+\oplus U_{1,32}\oplus U_{1,32}\oplus U_{1,32}.
+\]
+Equivalently, it is the parallel extension of the free rank-six matroid
+\(U_{6,6}\), with six independent parallel classes of size 32.
+
+This immediately identifies its lattice of flats with the Boolean lattice
+\(B_6\): each flat is the union of a subset of the six parallel classes.
+There are exactly \(2^6=64\) flats, with rank distribution
+\[
+\#\{F:r(F)=k\}=\binom 6k,\qquad k=0,\ldots,6.
+\]
+In particular, there are 62 nonempty proper flats and the matroid is
+loopless, so the standard AHK Chow construction applies without deleting
+any ground-set elements.
+
+### The Bergman fan is the braid fan
+
+Flags of nonempty proper flats of \(B_6\) are precisely flags of
+nonempty proper subsets of \([6]\). Their cones form the type-\(A_5\)
+braid fan, equivalently the normal fan of the six-dimensional permutohedron
+in its five-dimensional affine span.
+
+Consequently, the AHK Chow presentation for this Q6 matroid is exactly
+the toric Chow presentation of the type-\(A_5\) permutohedral variety:
+the variables are indexed by the 62 nonempty proper subsets of \([6]\);
+incomparability gives the Stanley–Reisner relations; and the AHK linear
+relations are the braid-fan toric linear relations.
+
+Its graded dimensions are the Eulerian numbers for \(S_6\):
+\[
+\boxed{(\dim A^0,\ldots,\dim A^5)
+=(1,57,302,302,57,1).}
+\]
+The top degree is five, as required for the D5 dimension match.
+
+### Consequence: the AHK theorem is now a concrete Q6 theorem
+
+Let \(\ell_{P_6}\) be the ample divisor class of the permutohedron.
+The type-\(A_5\) permutohedral variety is smooth and projective. Its
+Chow ring therefore has Poincaré duality, hard Lefschetz for
+\(\ell_{P_6}\), and the Hodge–Riemann bilinear relations. Equivalently,
+these are the AHK properties for the explicit loopless Q6 matroid
+\(M_{12}^{\mathrm{full}}\).
+
+This is a genuine specialization of Adiprasito–Huh–Katz, not a claim that
+the D5 Bergman metric volume equals the AHK degree. The remaining analytic
+problem is to construct a graded comparison map from this permutohedral
+Chow ring to the D5 Bergman observables and prove compatibility with
+degree/pairing. The combinatorial side is now identified.
+
+**Proof inputs:** exact full Hodge-12 nullspace; exact row normalization
+and projective-class count; rank-six independence of class representatives;
+and the standard identification of the Boolean flat lattice's flag fan
+with the braid fan.
