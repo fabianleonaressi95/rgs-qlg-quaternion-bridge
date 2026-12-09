@@ -222,12 +222,14 @@ E_{12}^{\mathrm{coexact}},\qquad
 \dim E_{12}^{\mathrm{exact}}=1,\quad
 \dim E_{12}^{\mathrm{coexact}}=5.
 ]
-The full lambda-12 eigenspace is the kernel of
+The full lambda-12 eigenspace is the kernel of the complete one-cochain
+Hodge Laplacian
 [
-D_1^T D_1-12I_{192}
+Delta_1 = D_0 D_0^T + D_1^T D_1
 ]
-without imposing the Coulomb condition (D_0^T x=0). Its dimension is
-six. The exact summand is the image under (D_0) of the unique
+minus 12 I_192. Its dimension is six. On the coexact subspace
+ker(D_0^T), the exact-sector term D_0 D_0^T vanishes, so the full
+operator restricts to the previously used D_1^T D_1. The exact summand is the image under (D_0) of the unique
 lambda-12 vertex eigenmode; it is a one-dimensional representation of
 (A_5), hence trivial. The coexact summand is the irreducible (V_5)
 already certified by the character theorem.
