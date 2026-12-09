@@ -33,8 +33,10 @@ def hodge12_representation_matrix():
 def full_hodge12_representation_matrix():
     """Exact 192-by-6 representation of the full lambda=12 cochain eigenspace."""
     c = build_q6_cochain_complex()
+    d0 = sp.Matrix(np.asarray(c["D0"], dtype=np.int64).tolist())
     d1 = sp.Matrix(np.asarray(c["D1"], dtype=np.int64).tolist())
-    laplacian = d1.T * d1
+    # Full one-cochain Hodge Laplacian: exact + coexact sectors.
+    laplacian = d0 * d0.T + d1.T * d1
     nullspace = (laplacian - 12 * sp.eye(192)).nullspace()
     if len(nullspace) != 6:
         raise ArithmeticError(
