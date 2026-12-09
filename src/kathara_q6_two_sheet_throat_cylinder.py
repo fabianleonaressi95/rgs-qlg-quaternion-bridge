@@ -62,7 +62,7 @@ def _product_cylinder_boundaries(b1, b2):
     i1 = np.eye(n1, dtype=np.int64)
     i2 = np.eye(n2, dtype=np.int64)
     z01, z12 = _zeros(n0, n1), _zeros(n1, n2)
-    z10 = _zeros(n1, n0)
+    z02 = _zeros(n0, n2)
 
     d1 = _block_matrix([
         [b1, z01, -i0],
@@ -71,7 +71,7 @@ def _product_cylinder_boundaries(b1, b2):
     d2 = _block_matrix([
         [b2, z12, i1],
         [z12, b2, -i1],
-        [z10, z10, b1],
+        [z02, z02, b1],
     ])
     d3 = _block_matrix([
         [_zeros(n2, 0), _zeros(n2, 0), -i2],
@@ -157,8 +157,8 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
         raise AssertionError("product chain map identities failed")
 
     relative_ok = (
-        np.array_equal((-source.b1) @ gate_d.R1, gate_d.R0 @ (-source.b1)),
-        np.array_equal(source.b2 @ gate_d.R2, gate_d.R1 @ source.b2),
+        np.array_equal((-target.boundary_1) @ gate_d.R1, gate_d.R0 @ (-source.b1)),
+        np.array_equal(target.boundary_2 @ gate_d.R2, gate_d.R1 @ source.b2),
     )
     if not all(relative_ok):
         raise AssertionError("relative prism chain map identities failed")
