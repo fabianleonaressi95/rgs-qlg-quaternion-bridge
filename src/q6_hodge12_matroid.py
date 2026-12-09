@@ -225,3 +225,47 @@ def audit_full_hodge12_matroid():
         "this is a Q6-derived rank-six representation, not an adjoined coloop."
     )
     return report
+
+
+def audit_full_hodge12_decomposition():
+    """Certify the exact 1 + 5 = 6 Hodge decomposition and trivial exact line."""
+    c = build_q6_cochain_complex()
+    d0 = sp.Matrix(np.asarray(c["D0"], dtype=np.int64).tolist())
+    d1 = sp.Matrix(np.asarray(c["D1"], dtype=np.int64).tolist())
+    vertex_laplacian = d0.T * d0
+    vertex_modes = (vertex_laplacian - 12 * sp.eye(64)).nullspace()
+    if len(vertex_modes) != 1:
+        raise ArithmeticError("expected one lambda-12 vertex eigenmode")
+    exact_mode = d0 * vertex_modes[0]
+    if exact_mode == sp.zeros(192, 1):
+        raise ArithmeticError("lambda-12 vertex mode has zero exact image")
+
+    _complex, coexact_basis = _exact_integer_mode_basis(12)
+    full_basis = full_hodge12_representation_matrix()
+    combined = coexact_basis.row_join(exact_mode)
+    if combined.rank() != 6 or full_basis.row_join(combined).rank() != 6:
+        raise ArithmeticError("full lambda-12 space is not exact(1) plus coexact(5)")
+
+    group = icosahedral_signed_axis_representation()
+    exact_line_failures = 0
+    for signed in group["signed_permutations"]:
+        _p0, p1, _p2 = induced_cochain_actions(signed, c)
+        moved = sp.Matrix(np.asarray(p1, dtype=np.int64).tolist()) * exact_mode
+        if moved != exact_mode:
+            exact_line_failures += 1
+
+    return {
+        "exact_dimension": 1,
+        "coexact_dimension": int(coexact_basis.rank()),
+        "full_dimension": int(full_basis.rank()),
+        "direct_sum_rank": int(combined.rank()),
+        "full_span_rank": int(full_basis.row_join(combined).rank()),
+        "A5_exact_line_failures": exact_line_failures,
+        "all_checks_passed": (
+            len(vertex_modes) == 1
+            and combined.rank() == 6
+            and full_basis.row_join(combined).rank() == 6
+            and exact_line_failures == 0
+        ),
+        "decomposition": "E12(full) = E12(exact, trivial) direct_sum E12(coexact, V5)",
+    }
