@@ -96,10 +96,14 @@ def _product_map(r0, r1, r2):
 
 
 def _connected(vertex_count, edges):
-    adjacency = [[] for _ in range(vertex_count)]
+    vertices = sorted({v for edge in edges for v in edge})
+    if len(vertices) != vertex_count:
+        return False
+    index = {v: i for i, v in enumerate(vertices)}
+    adjacency = [[] for _ in vertices]
     for u, v in edges:
-        adjacency[u].append(v)
-        adjacency[v].append(u)
+        adjacency[index[u]].append(index[v])
+        adjacency[index[v]].append(index[u])
     seen, stack = set(), [0]
     while stack:
         u = stack.pop()
