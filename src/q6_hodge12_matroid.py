@@ -41,9 +41,11 @@ def _closure_from_generators(rows, generators, ncols=5):
     selected = [rows[i] for i in generators]
     base = sp.Matrix(selected)
     rank = int(base.rank())
+    annihilator = base.nullspace()
     closure = set()
     for i, row in enumerate(rows):
-        if int(base.col_join(sp.Matrix([row])).rank()) == rank:
+        if all(sum(row[j] * normal[j] for j in range(ncols)) == 0
+               for normal in annihilator):
             closure.add(i)
     return frozenset(closure), rank
 
