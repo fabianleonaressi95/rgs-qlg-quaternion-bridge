@@ -145,22 +145,27 @@ def _audit_flat_invariance(data):
     complex_data = build_q6_cochain_complex()
     group = icosahedral_signed_axis_representation()
     failures = 0
+    subspace_failures = 0
+    basis = data["basis"]
     for signed in group["signed_permutations"]:
         _p0, p1, _p2 = induced_cochain_actions(signed, complex_data)
         p = np.asarray(p1, dtype=np.int64)
+        moved_basis = sp.Matrix(p.tolist()) * basis
+        if basis.row_join(moved_basis).rank() != basis.cols:
+            subspace_failures += 1
         permutation = tuple(int(np.flatnonzero(p[:, j])[0]) for j in range(192))
         for flat in flats:
             if frozenset(permutation[i] for i in flat) not in flats:
                 failures += 1
                 break
-    return int(group["group_order"]), failures
+    return int(group["group_order"]), failures, subspace_failures
 
 
 def _audit_data(data, expected_rank, label):
     basis = data["basis"]
     flats = set(data["flats"])
     flat_ranks = data["flat_ranks"]
-    group_order, a5_failures = _audit_flat_invariance(data)
+    group_order, a5_failures, subspace_failures = _audit_flat_invariance(data)
     rank_distribution = {
         str(r): sum(1 for value in flat_ranks.values() if value == r)
         for r in range(expected_rank + 1)
@@ -184,11 +189,13 @@ def _audit_data(data, expected_rank, label):
         ),
         "A5_group_order": group_order,
         "A5_flat_invariance_failures": a5_failures,
+        "A5_exact_subspace_invariance_failures": subspace_failures,
         "loopless": len(data["zero_rows"]) == 0,
         "all_checks_passed": (
             basis.rank() == expected_rank
             and basis.cols == expected_rank
             and a5_failures == 0
+            and subspace_failures == 0
         ),
     }
 
