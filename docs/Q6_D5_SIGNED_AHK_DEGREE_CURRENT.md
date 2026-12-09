@@ -141,3 +141,36 @@ This is a distributional/current realization supported on a small real slice ins
 5. A derivation from the Q6 Wilson/transfer operator rather than an abstract finite-dimensional extension.
 
 The result therefore closes the **existence** gap for a signed D5-supported representative of the AHK top degree, but not the canonical analytic Bergman-residue problem.
+
+
+## 7. Canonical Riesz representative from the D5 Bergman tangent metric
+
+The Hahn–Banach extension is not unique. There is, however, a canonical choice once the tangent metric is fixed: use the real inner product on \(V\) induced by the D5 Bergman metric at the origin (transported through the fixed intertwiner \(U\)). Let \(S_B(V)\) be its unit sphere and \(d\omega_B\) its normalized round measure.
+
+On the finite-dimensional spline space \(E_5\subset C(S_B(V))\), define
+\[
+\langle f,g\rangle_B=\int_{S_B(V)}f(x)g(x)\,d\omega_B(x).
+\]
+This is positive definite: if a homogeneous spline has zero \(L^2\)-norm on the sphere, continuity makes it vanish on the sphere, and homogeneity makes it vanish on every cone. Therefore the Riesz map is an isomorphism \(E_5\to E_5^*\).
+
+**Canonical Riesz-density theorem.** There is a unique \(h_B\in E_5\) such that
+\[
+T(f)=\langle f,h_B\rangle_B
+=\int_{S_B(V)}f(x)h_B(x)\,d\omega_B(x)
+\qquad\text{for all }f\in E_5.
+\]
+Thus
+\[
+d\sigma_B=h_B\,d\omega_B
+\]
+is a uniquely determined signed measure once the D5 tangent metric and the normalization of the AHK degree are fixed. It annihilates every \(L g\in I_5\) and reproduces the AHK degree. If the chosen A5 action is orthogonal for the Bergman tangent metric, uniqueness of the Riesz representative and invariance of \(T\) imply \(h_B(a x)=h_B(x)\) for every \(a\in A_5\).
+
+Transporting \(\sigma_B\) by the local section \(s_r\) in Section 5 gives a canonical (relative to these fixed choices) signed measure supported on a real sphere inside \(D^{IV}_5\).
+
+**Sign is unavoidable.** The density \(h_B\) cannot be everywhere nonnegative or everywhere nonpositive. If it were nonnegative and nonzero, continuity would give an open set on the sphere where it is positive; choose a linear form \(L\) positive at one point of that open set. Then \(L_+^5\) is positive on a smaller open set and
+\[
+T(L_+^5)=\int L_+^5h_B\,d\omega_B>0,
+\]
+contradicting \(L_+^5=L\max(L,0)^4\in I_5\) and \(T(I_5)=0\). The nonpositive case follows by applying the same argument to \(-T\). Hence \(h_B\) changes sign.
+
+This is more canonical than an arbitrary Hahn–Banach extension: the Riesz representative is the unique minimum-\(L^2\)-norm density among densities in \(E_5\) representing \(T\). Nevertheless, it is **not** the Bergman volume density \(N_5(z)^{-5}d^{10}z\), nor a boundary residue derived from the Bergman kernel. It is the finite-dimensional dual representative selected by the Bergman tangent inner product. Computing its coefficients in an explicit rational spline basis remains the next concrete task.
