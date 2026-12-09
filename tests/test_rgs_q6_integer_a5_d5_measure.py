@@ -28,6 +28,8 @@ def test_a5_preserves_d5_type_iv_norm_and_bergman_density():
     report = audit_q6_integer_a5_d5_measure()
     assert report["A5_type_IV_norm_invariance_max"] < 1e-10
     z = np.array([.01+.02j, -.02+.01j, .015j, .005-.004j, .003+.006j])
+    n = d5_type_iv_norm_polynomial(z)
+    assert d5_bergman_volume_density(z) == pytest.approx(10**5 / n**5, rel=1e-13)
     assert d5_bergman_volume_density(z) > 0
     assert d5_bergman_volume_density(np.zeros(5, dtype=complex)) == pytest.approx(1e5)
     assert d5_type_iv_norm_polynomial(np.zeros(5, dtype=complex)) == pytest.approx(1.0)

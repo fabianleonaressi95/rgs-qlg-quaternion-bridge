@@ -46,7 +46,7 @@ def d5_type_iv_norm_polynomial(z):
 
 def d5_bergman_volume_density(z):
     norm = d5_type_iv_norm_polynomial(z)
-    return float(10.0 ** 5 / norm ** 6)
+    return float(10.0 ** 5 / norm ** 5)
 
 
 def audit_q6_integer_a5_d5_measure():
@@ -100,7 +100,7 @@ def audit_q6_integer_a5_d5_measure():
         "A5_group_order": int(group["group_order"]),
         "A5_orthogonality_max": orthogonality_max,
         "A5_type_IV_norm_invariance_max": norm_invariance_max,
-        "D5_Bergman_density_formula": "10^5*N(z)^(-6)",
+        "D5_Bergman_density_formula": "10^5*N(z)^(-5)",
         "Bergman_density_at_origin": density_origin,
         "tangent_coordinate_real_jacobian": real_jacobian,
         "normalized_tangent_measure_at_origin": density_origin * real_jacobian,

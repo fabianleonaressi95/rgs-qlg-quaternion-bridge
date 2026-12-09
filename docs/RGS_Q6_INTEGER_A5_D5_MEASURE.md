@@ -56,11 +56,11 @@ N(z)=1-2 z_bar.z+|z.z|^2,  z in C^5.
 The Bergman kernel has the form K(z,z)=C N(z)^(-5). With the standard
 Bergman metric g_i_barj=partial_i partial_barj log K, its determinant is
 
-det(g_i_barj)=10^5 N(z)^(-6).
+det(g_i_barj)=10^5 N(z)^(-5).
 
 Therefore the Bergman volume density is A5-invariant because A5 preserves
 both z_bar.z and z.z. The implementation audits the generic norm directly
-under all 60 group elements and reports the density 10^5 N^-6.
+under all 60 group elements and reports the density 10^5 N^-5.
 
 At the origin, g=10 I_5, so det(g)=10^5. Under the tangent normalization
 z_D=z/sqrt(10), the real ten-dimensional coordinate Jacobian is 10^-5.
