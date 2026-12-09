@@ -191,6 +191,6 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
         gate_d_face_count=gate_d.R2.shape[1],
         status=(
             "EXACT FINITE TWO-SHEET COLLAR CHAIN MAP; relative H1 isomorphism; "
-            "not a Lorentzian 4-manifold or a physical PSU solution."
+            "not a Lorentzian 4-manifold and not a physical PSU solution."
         ),
     )
