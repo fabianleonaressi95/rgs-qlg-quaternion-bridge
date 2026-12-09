@@ -42,5 +42,6 @@ def test_full_hodge12_rank_six_flats_are_a5_invariant():
     report = audit_full_hodge12_matroid()
     assert report["A5_group_order"] == 60
     assert report["A5_flat_invariance_failures"] == 0
+    assert report["A5_exact_subspace_invariance_failures"] == 0
     assert report["AHK_top_degree_if_loopless"] == 5
     assert report["degree_matches_D5_complex_dimension"] is True
