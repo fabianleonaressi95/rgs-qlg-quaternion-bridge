@@ -30,7 +30,7 @@ and the target ranks are
 \]
 The product chain map in degrees 0–3 is block diagonal with blocks \((R_0,R_0)\), \((R_1,R_1,R_0)\), \((R_2,R_2,R_1)\), and \((0,0,R_2)\).
 
-## Theorem — relative fundamental collar class
+## Theorem — relative interval class
 
 For the pairs
 \[
@@ -47,7 +47,7 @@ Both \(K\) and \(Q_6^{(2)}\) are connected. Gate-D \(R_0\) is a one-hot vertex m
 F_*:H_1(X,\partial_I X;\mathbb Z)\xrightarrow{\cong}
 H_1(Y,\partial_I Y;\mathbb Z)
 \]
-is an isomorphism. In particular, the relative collar fundamental class is carried to the target collar generator with degree \(+1\), under the product orientation convention \(I=[0,1]\).
+is an isomorphism. In particular, the relative interval generator is carried to the target interval generator with degree \(+1\), under the product orientation convention \(I=[0,1]\).
 
 ## Exact finite checks
 
