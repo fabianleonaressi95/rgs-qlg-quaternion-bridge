@@ -210,3 +210,62 @@ a rank-six physical extension, or a global Q6 Wilson-to-D5 measure map.
 - Repository source: `docs/Q6_A5_TOP_COEXACT_CHARACTER_THEOREM.md`.
 - Repository source: `docs/Q6_D5_BERGMAN_LIOUVILLE_PULLBACK_THEOREM.md`.
 - Repository source: `docs/Q6_D5_HUA_NORMALIZATION_OBSTRUCTION.md`.
+
+
+## 10. Canonical rank-six Q6 candidate: use the full lambda-12 eigenspace
+
+The rank-five coexact matroid is not the only natural construction. The
+repository's exact spectral decomposition gives
+[
+E_{12}^{\mathrm{full}}=E_{12}^{\mathrm{exact}}\oplus
+E_{12}^{\mathrm{coexact}},\qquad
+\dim E_{12}^{\mathrm{exact}}=1,\quad
+\dim E_{12}^{\mathrm{coexact}}=5.
+]
+The full lambda-12 eigenspace is the kernel of
+[
+D_1^T D_1-12I_{192}
+]
+without imposing the Coulomb condition (D_0^T x=0). Its dimension is
+six. The exact summand is the image under (D_0) of the unique
+lambda-12 vertex eigenmode; it is a one-dimensional representation of
+(A_5), hence trivial. The coexact summand is the irreducible (V_5)
+already certified by the character theorem.
+
+Choose an exact rational basis
+(U_{\mathrm{full}}\in\mathbb Q^{192\times6}) and take its 192 rows
+as representing vectors. This defines a canonical rank-six vector
+matroid (M_{12}^{\mathrm{full}}) on the same Q6 edge-coordinate ground
+set. It is not obtained by adjoining an abstract coloop: the extra
+dimension is the actual exact Hodge mode already present in Q6.
+
+### Degree alignment
+
+For a loopless rank-six matroid, the AHK Chow ring has top degree
+[
+r-1=5.
+]
+This matches the complex dimension of (D^{IV}_5). It removes the
+numerical grading mismatch of the coexact rank-five candidate.
+
+It does **not** by itself identify the Chow degree with the D5 Bergman
+volume. Nor does it prove that the exact summand acts as a coloop in the
+matroid-theoretic sense. The full rank-six matroid must be computed from
+its six-dimensional representation, and its loops, parallel classes,
+flats, and A5 action must be audited independently.
+
+The implementation now provides:
+- `full_hodge12_representation_matrix()`;
+- `enumerate_full_hodge12_flats()`;
+- `audit_full_hodge12_matroid()`.
+
+It also retains the coexact rank-five matroid as a separate object. The
+full rank-six candidate is the preferred object for the D5 degree
+comparison; the rank-five object records the pure coexact sector.
+
+**Current proof boundary:** the rank-six representation and its rank
+follow from the exact six-dimensional eigenspace. The A5-invariant flat
+lattice is checked by exact rational closure plus the 60 induced signed
+permutations. Looplessness and the actual flat counts are reported by the
+CI audit, not assumed in advance. AHK applies only after the loopless
+condition (or deletion of loops) is established.
