@@ -342,3 +342,48 @@ degree/pairing. The combinatorial side is now identified.
 and projective-class count; rank-six independence of class representatives;
 and the standard identification of the Boolean flat lattice's flag fan
 with the braid fan.
+
+
+## 12. Explicit six-axis eigenbasis
+
+The six parallel classes also admit a direct cubical description. Write
+a vertex as (x=(x_1,\ldots,x_6)\in\{0,1\}^6). For each axis (a),
+define a 1-cochain (omega_a) supported on edges parallel to axis (a),
+with value on the edge whose initial vertex has (x_a=0):
+[
+\omega_a(e_x)=(-1)^{\sum_{b\ne a}x_b}.
+]
+It vanishes on edges in the other five directions.
+
+The tensor-product spectrum of the cube gives
+[
+\Delta_1\omega_a=12\omega_a.
+]
+The six supports are disjoint, so the (omega_a) are independent. Every
+edge coordinate in direction (a) evaluates on the six-dimensional
+eigenspace as a nonzero multiple of the (a)-th coordinate functional.
+There are 32 such edges per axis. This proves directly that the row
+matroid has six parallel classes of size 32 and that their six class
+representatives are independent.
+
+Let (f(x)=(-1)^{x_1+\cdots+x_6}) be the top vertex eigenfunction. With
+the canonical edge orientation,
+[
+D_0f=-2\sum_{a=1}^6\omega_a.
+]
+Thus the exact lambda-12 line is the diagonal line spanned by
+(sum_a\omega_a), while its orthogonal complement in the full
+six-mode space is
+[
+E_{12}^{\mathrm{coexact}}
+=
+\left\{\sum_{a=1}^6 c_a\omega_a:
+\sum_{a=1}^6c_a=0\right\}.
+]
+This is the five-dimensional standard component of the six-point
+icosahedral (A_5)-permutation representation.
+
+This gives a structural proof of the (1+5) splitting and the
+six-parallel-class matroid, independently of numerical eigenvectors.
+The exact rational nullspace and flat-enumeration tests are finite
+computational certificates of the same construction.
