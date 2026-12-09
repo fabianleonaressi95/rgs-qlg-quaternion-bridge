@@ -137,12 +137,12 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
     source_d = (s1, s2, s3)
     target_d = (t1, t2, t3)
     source_sq = all(
-        np.count_nonzero(source_d[n-1] @ source_d[n]) == 0
-        for n in (2, 3)
+        np.count_nonzero(left @ right) == 0
+        for left, right in zip(source_d, source_d[1:])
     )
     target_sq = all(
-        np.count_nonzero(target_d[n-1] @ target_d[n]) == 0
-        for n in (2, 3)
+        np.count_nonzero(left @ right) == 0
+        for left, right in zip(target_d, target_d[1:])
     )
     if not source_sq or not target_sq:
         raise AssertionError("product-cylinder boundary does not square to zero")
