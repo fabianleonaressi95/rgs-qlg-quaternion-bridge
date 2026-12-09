@@ -50,6 +50,7 @@ def _closure_from_generators(rows, generators, ncols=5):
     return frozenset(closure), rank
 
 
+@lru_cache(maxsize=1)
 def enumerate_hodge12_flats():
     """Enumerate every flat by closure-generation, not subset brute force."""
     basis = hodge12_representation_matrix()
