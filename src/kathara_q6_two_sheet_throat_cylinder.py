@@ -157,7 +157,7 @@ def audit_two_sheet_throat_cylinder() -> TwoSheetThroatCylinderAudit:
         raise AssertionError("product chain map identities failed")
 
     relative_ok = (
-        np.array_equal((-target.boundary_1) @ gate_d.R1, gate_d.R0 @ (-source.b1)),
+        np.array_equal(target.boundary_1 @ gate_d.R1, gate_d.R0 @ source.b1),
         np.array_equal(target.boundary_2 @ gate_d.R2, gate_d.R1 @ source.b2),
     )
     if not all(relative_ok):
