@@ -49,6 +49,12 @@ def test_full_hodge12_rank_six_flats_are_a5_invariant():
     assert report["parallel_class_sizes"] == [32, 32, 32, 32, 32, 32]
     assert report["simplification_rank"] == 6
     assert report["parallel_extension_of_free_matroid"] is True
+    assert report["loopless"] is True
+    assert report["flat_count_including_bottom_and_top"] == 64
+    assert report["flat_rank_distribution"] == {
+        "0": 1, "1": 6, "2": 15, "3": 20, "4": 15, "5": 6, "6": 1
+    }
+    assert report["proper_nonempty_flat_count"] == 62
 
 
 from src.q6_hodge12_matroid import audit_full_hodge12_decomposition
