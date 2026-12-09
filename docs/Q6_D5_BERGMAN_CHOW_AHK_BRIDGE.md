@@ -210,3 +210,180 @@ a rank-six physical extension, or a global Q6 Wilson-to-D5 measure map.
 - Repository source: `docs/Q6_A5_TOP_COEXACT_CHARACTER_THEOREM.md`.
 - Repository source: `docs/Q6_D5_BERGMAN_LIOUVILLE_PULLBACK_THEOREM.md`.
 - Repository source: `docs/Q6_D5_HUA_NORMALIZATION_OBSTRUCTION.md`.
+
+
+## 10. Canonical rank-six Q6 candidate: use the full lambda-12 eigenspace
+
+The rank-five coexact matroid is not the only natural construction. The
+repository's exact spectral decomposition gives
+[
+E_{12}^{\mathrm{full}}=E_{12}^{\mathrm{exact}}\oplus
+E_{12}^{\mathrm{coexact}},\qquad
+\dim E_{12}^{\mathrm{exact}}=1,\quad
+\dim E_{12}^{\mathrm{coexact}}=5.
+]
+The full lambda-12 eigenspace is the kernel of the complete one-cochain
+Hodge Laplacian
+[
+Delta_1 = D_0 D_0^T + D_1^T D_1
+]
+minus 12 I_192. Its dimension is six. On the coexact subspace
+ker(D_0^T), the exact-sector term D_0 D_0^T vanishes, so the full
+operator restricts to the previously used D_1^T D_1. The exact summand is the image under (D_0) of the unique
+lambda-12 vertex eigenmode; it is a one-dimensional representation of
+(A_5), hence trivial. The coexact summand is the irreducible (V_5)
+already certified by the character theorem.
+
+Choose an exact rational basis
+(U_{\mathrm{full}}\in\mathbb Q^{192\times6}) and take its 192 rows
+as representing vectors. This defines a canonical rank-six vector
+matroid (M_{12}^{\mathrm{full}}) on the same Q6 edge-coordinate ground
+set. It is not obtained by adjoining an abstract coloop: the extra
+dimension is the actual exact Hodge mode already present in Q6.
+
+### Degree alignment
+
+For a loopless rank-six matroid, the AHK Chow ring has top degree
+[
+r-1=5.
+]
+This matches the complex dimension of (D^{IV}_5). It removes the
+numerical grading mismatch of the coexact rank-five candidate.
+
+It does **not** by itself identify the Chow degree with the D5 Bergman
+volume. Nor does it prove that the exact summand acts as a coloop in the
+matroid-theoretic sense. The full rank-six matroid must be computed from
+its six-dimensional representation, and its loops, parallel classes,
+flats, and A5 action must be audited independently.
+
+The implementation now provides:
+- `full_hodge12_representation_matrix()`;
+- `enumerate_full_hodge12_flats()`;
+- `audit_full_hodge12_matroid()`.
+
+It also retains the coexact rank-five matroid as a separate object. The
+full rank-six candidate is the preferred object for the D5 degree
+comparison; the rank-five object records the pure coexact sector.
+
+**Current proof boundary:** the rank-six representation and its rank
+follow from the exact six-dimensional eigenspace. The A5-invariant flat
+lattice is checked by exact rational closure plus the 60 induced signed
+permutations. Looplessness and the actual flat counts are reported by the
+CI audit, not assumed in advance. AHK applies only after the loopless
+condition (or deletion of loops) is established.
+
+
+## 11. Exact simplification: six parallel classes and the type-A5 braid fan
+
+An exact rational computation of the rows of
+\(U_{\mathrm{full}}\in\mathbb Q^{192\times6}\) gives a much stronger
+description than rank six alone:
+
+- there are no zero rows (no loops);
+- there are exactly six projective row classes;
+- each class contains exactly 32 edge coordinates;
+- one representative from each class has rank six.
+
+Thus the represented matroid is exactly
+\[
+M_{12}^{\mathrm{full}}\cong
+U_{1,32}\oplus U_{1,32}\oplus U_{1,32}
+\oplus U_{1,32}\oplus U_{1,32}\oplus U_{1,32}.
+\]
+Equivalently, it is the parallel extension of the free rank-six matroid
+\(U_{6,6}\), with six independent parallel classes of size 32.
+
+This immediately identifies its lattice of flats with the Boolean lattice
+\(B_6\): each flat is the union of a subset of the six parallel classes.
+There are exactly \(2^6=64\) flats, with rank distribution
+\[
+\#\{F:r(F)=k\}=\binom 6k,\qquad k=0,\ldots,6.
+\]
+In particular, there are 62 nonempty proper flats and the matroid is
+loopless, so the standard AHK Chow construction applies without deleting
+any ground-set elements.
+
+### The Bergman fan is the braid fan
+
+Flags of nonempty proper flats of \(B_6\) are precisely flags of
+nonempty proper subsets of \([6]\). Their cones form the type-\(A_5\)
+braid fan, equivalently the normal fan of the six-dimensional permutohedron
+in its five-dimensional affine span.
+
+Consequently, the AHK Chow presentation for this Q6 matroid is exactly
+the toric Chow presentation of the type-\(A_5\) permutohedral variety:
+the variables are indexed by the 62 nonempty proper subsets of \([6]\);
+incomparability gives the Stanley–Reisner relations; and the AHK linear
+relations are the braid-fan toric linear relations.
+
+Its graded dimensions are the Eulerian numbers for \(S_6\):
+\[
+\boxed{(\dim A^0,\ldots,\dim A^5)
+=(1,57,302,302,57,1).}
+\]
+The top degree is five, as required for the D5 dimension match.
+
+### Consequence: the AHK theorem is now a concrete Q6 theorem
+
+Let \(\ell_{P_6}\) be the ample divisor class of the permutohedron.
+The type-\(A_5\) permutohedral variety is smooth and projective. Its
+Chow ring therefore has Poincaré duality, hard Lefschetz for
+\(\ell_{P_6}\), and the Hodge–Riemann bilinear relations. Equivalently,
+these are the AHK properties for the explicit loopless Q6 matroid
+\(M_{12}^{\mathrm{full}}\).
+
+This is a genuine specialization of Adiprasito–Huh–Katz, not a claim that
+the D5 Bergman metric volume equals the AHK degree. The remaining analytic
+problem is to construct a graded comparison map from this permutohedral
+Chow ring to the D5 Bergman observables and prove compatibility with
+degree/pairing. The combinatorial side is now identified.
+
+**Proof inputs:** exact full Hodge-12 nullspace; exact row normalization
+and projective-class count; rank-six independence of class representatives;
+and the standard identification of the Boolean flat lattice's flag fan
+with the braid fan.
+
+
+## 12. Explicit six-axis eigenbasis
+
+The six parallel classes also admit a direct cubical description. Write
+a vertex as (x=(x_1,\ldots,x_6)\in\{0,1\}^6). For each axis (a),
+define a 1-cochain (omega_a) supported on edges parallel to axis (a),
+with value on the edge whose initial vertex has (x_a=0):
+[
+\omega_a(e_x)=(-1)^{\sum_{b\ne a}x_b}.
+]
+It vanishes on edges in the other five directions.
+
+The tensor-product spectrum of the cube gives
+[
+\Delta_1\omega_a=12\omega_a.
+]
+The six supports are disjoint, so the (omega_a) are independent. Every
+edge coordinate in direction (a) evaluates on the six-dimensional
+eigenspace as a nonzero multiple of the (a)-th coordinate functional.
+There are 32 such edges per axis. This proves directly that the row
+matroid has six parallel classes of size 32 and that their six class
+representatives are independent.
+
+Let (f(x)=(-1)^{x_1+\cdots+x_6}) be the top vertex eigenfunction. With
+the canonical edge orientation,
+[
+D_0f=-2\sum_{a=1}^6\omega_a.
+]
+Thus the exact lambda-12 line is the diagonal line spanned by
+(sum_a\omega_a), while its orthogonal complement in the full
+six-mode space is
+[
+E_{12}^{\mathrm{coexact}}
+=
+\left\{\sum_{a=1}^6 c_a\omega_a:
+\sum_{a=1}^6c_a=0\right\}.
+]
+This is the five-dimensional standard component of the six-point
+icosahedral (A_5)-permutation representation.
+
+This gives a structural proof of the (1+5) splitting and the
+six-parallel-class matroid, independently of numerical eigenvectors.
+The exact rational nullspace and flat-enumeration tests are finite
+computational certificates of the same construction.
