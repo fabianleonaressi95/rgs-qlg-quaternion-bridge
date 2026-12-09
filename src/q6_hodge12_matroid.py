@@ -61,6 +61,9 @@ def enumerate_hodge12_flats():
     queue = deque([empty_closure])
     seen = {empty_closure}
     flat_ranks = {empty_closure: 0}
+    # Store a rank-sized independent generator for each flat. This avoids
+    # repeatedly row-reducing all (possibly very large) elements of a flat.
+    flat_generators = {empty_closure: tuple()}
 
     while queue:
         flat = queue.popleft()
@@ -70,17 +73,21 @@ def enumerate_hodge12_flats():
         for element in range(192):
             if element in flat:
                 continue
-            closure, rank = _closure_from_generators(rows, tuple(flat) + (element,))
-            if rank <= current_rank:
-                raise ArithmeticError("flat closure failed to increase rank")
+            generators = flat_generators[flat] + (element,)
+            closure, rank = _closure_from_generators(rows, generators)
+            if rank != current_rank + 1:
+                raise ArithmeticError("flat extension failed to increase rank by one")
             if closure not in seen:
                 seen.add(closure)
                 flat_ranks[closure] = rank
+                flat_generators[closure] = generators
                 queue.append(closure)
 
     # Every enumerated set must be closed and have the recorded rank.
     for flat, rank in flat_ranks.items():
-        closure, checked_rank = _closure_from_generators(rows, tuple(flat))
+        closure, checked_rank = _closure_from_generators(
+            rows, flat_generators[flat]
+        )
         if closure != flat or checked_rank != rank:
             raise ArithmeticError("enumerated set is not an exact matroid flat")
 
@@ -89,6 +96,7 @@ def enumerate_hodge12_flats():
         "rows": rows,
         "flats": tuple(sorted(seen, key=lambda f: (flat_ranks[f], tuple(f)))),
         "flat_ranks": flat_ranks,
+        "flat_generators": flat_generators,
         "zero_rows": zero_rows,
     }
 
